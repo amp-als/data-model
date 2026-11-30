@@ -1,0 +1,17 @@
+# Baseline header-only PHI/PII policy for the opt-in staged-tabular preflight.
+# Copy and review this policy for each dataset; add dataset-specific sensitive
+# fields rather than reusing an unrelated release's exceptions or restrictions.
+version: 1
+forbidden_columns:
+  - first_name
+  - last_name
+  - full_name
+  - date_of_birth
+  - dob
+  - address
+  - email
+  - phone
+  - medical_record_number
+  - mrn
+  - social_security_number
+  - ssn

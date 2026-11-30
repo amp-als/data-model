@@ -40,6 +40,19 @@ ai:
   model: "gemini-1.5-flash"  # or "gemini-1.5-pro"
   max_file_lines: 100
 
+# Opt-in staged-tabular preflight profiles. A dataset runs one only when its
+# preflight_profile names it (or CREATE/UPDATE passes --preflight-profile).
+# This universal gate checks forbidden headers and complete dates without requiring
+# any view names or a data dictionary.
+preflight_profiles:
+  staged_tabular:
+    # Start with this baseline, then use a reviewed dataset-specific copy.
+    phi_pii_columns_file: configs/staged_tabular_phi_pii_columns.yaml
+    date_screening_policy_file: configs/staged_tabular_date_screening.yaml
+    # allowed_date_columns: [collection_date]  # Explicit universal exceptions only
+    # allow_leading_empty_index: true
+    # preflight_report: annotations/staged_tabular_preflight.md
+
 # Dataset-Specific Settings (optional)
 # Uncomment and customize as needed
 datasets:
@@ -57,6 +70,15 @@ datasets:
 
   # Example: Custom dataset with all features
   # my_dataset:
+  #   # Opt in to the profile above; no dataset is checked by default.
+  #   preflight_profile: staged_tabular
+  #   preflight:
+  #     preflight_report: annotations/my_dataset_preflight.md
+  #     # Optional discovery creates a draft JSON scaffold and stops. Manually
+  #     # assign every file to an exact dictionary view and set status: approved;
+  #     # only then are exact dictionary header checks enforced.
+  #     dictionary_path: metadata/data_dictionary.csv
+  #     view_manifest: annotations/my_dataset_view_manifest.json
   #   update:
   #     workflow: general  # Use all_als explicitly for form/view matching
   #     identity_manifest: metadata/file_identity.csv  # Optional

@@ -3550,12 +3550,18 @@ def apply_annotations_to_files(syn, file_annotations_dict, dry_run=True, verbose
         try:
             cleaned = clean_annotations_for_synapse(annotations)
 
+            # Description is an entity property in Synapse, not an annotation.
+            entity_description = cleaned.pop('description', None)
+
             # Fetch current annotations to compare
             entity = syn.get(syn_id, downloadFile=False)
             current_annotations = dict(entity.annotations)
 
-            # Check if annotations differ
-            has_changes = annotations_differ(current_annotations, cleaned)
+            # Apply a description-only edit even when annotations are unchanged.
+            annotations_changed = annotations_differ(current_annotations, cleaned)
+            description_changed = (entity_description is not None
+                                   and getattr(entity, 'description', None) != entity_description)
+            has_changes = annotations_changed or description_changed
 
             if not has_changes and skip_unchanged:
                 if verbose or dry_run:
@@ -3567,11 +3573,15 @@ def apply_annotations_to_files(syn, file_annotations_dict, dry_run=True, verbose
                 label_str = f" with label '{version_label}'" if version_label else ""
                 change_str = "changes" if has_changes else "no changes"
                 print(f"  [DRY_RUN] Would apply {len(cleaned)} annotations ({change_str}) to {filename}{label_str}")
+                if entity_description:
+                    print(f"  [DRY_RUN] Would set description: {entity_description[:80]}{'...' if len(entity_description) > 80 else ''}")
                 success_count += 1
             else:
                 if version_label:
                     # Use syn.store() only when versioning is requested
                     entity.annotations = cleaned
+                    if entity_description:
+                        entity.description = entity_description
                     if version_comment:
                         entity['versionComment'] = version_comment
                     syn.store(entity, forceVersion=True,
@@ -3585,6 +3595,9 @@ def apply_annotations_to_files(syn, file_annotations_dict, dry_run=True, verbose
                     annos.clear()
                     annos.update(cleaned)
                     syn.set_annotations(annos)
+                    if entity_description:
+                        entity.description = entity_description
+                        syn.store(entity, forceVersion=False)
 
                 if verbose:
                     print(f"  ✓ Applied annotations to {filename}")
@@ -5721,6 +5734,93 @@ def download_file_for_analysis(syn, syn_id, download_dir):
         return None
 
 
+def _resolve_staged_tabular_preflight(args, config, dataset_config):
+    """Return one opt-in profile's settings, or ``None`` when no profile is selected."""
+    selected = getattr(args, 'preflight_profile', None) or dataset_config.get('preflight_profile')
+    if not selected:
+        return None
+    full_config = getattr(config, 'full_config', {})
+    if not isinstance(full_config, dict):
+        full_config = {}
+    profiles = dict(full_config.get('preflight_profiles') or {})
+    profiles.update(dataset_config.get('preflight_profiles') or {})
+    profile = profiles.get(selected)
+    if not isinstance(profile, dict):
+        raise ValueError(f'Unknown staged-tabular preflight profile {selected!r}')
+    settings = {**profile, **dict(dataset_config.get('preflight') or {})}
+    for argument, setting in (('preflight_report', 'preflight_report'),
+                              ('preflight_data_dict', 'dictionary_path'),
+                              ('preflight_discovery_manifest', 'view_manifest')):
+        value = getattr(args, argument, None)
+        if value:
+            settings[setting] = value
+    base_dir = getattr(config, 'BASE_DIR', os.getcwd())
+    for key in ('phi_pii_columns_file', 'date_screening_policy_file', 'preflight_report',
+                'dictionary_path', 'view_manifest'):
+        if settings.get(key) and not os.path.isabs(settings[key]):
+            settings[key] = os.path.join(base_dir, settings[key])
+    required = ('phi_pii_columns_file', 'date_screening_policy_file')
+    missing = [key for key in required if not settings.get(key)]
+    if missing:
+        raise ValueError(f'Staged-tabular preflight profile {selected!r} missing: {", ".join(missing)}')
+    return settings
+
+
+def run_staged_tabular_preflight(args, config, dataset_config, syn, staged_files):
+    """Run an explicitly selected universal preflight before mapping/template work.
+
+    ``staged_files`` accepts CREATE's entity dictionaries and UPDATE's nested
+    annotation dictionaries. Dictionary discovery is intentionally a stop point:
+    the generated draft must be explicitly approved before strict coverage runs.
+    """
+    settings = _resolve_staged_tabular_preflight(args, config, dataset_config)
+    if not settings:
+        return
+    from synapse_dataset_manager.updates import staged_tabular_preflight as preflight
+
+    tabular = {}
+    for syn_id, file_data in staged_files.items():
+        filename = file_data.get('name') if isinstance(file_data, dict) and 'name' in file_data else next(iter(file_data), '')
+        if not preflight.is_tabular(filename):
+            continue
+        tabular[syn_id] = filename
+    if not tabular:
+        print('✓ Staged-tabular preflight profile selected; no CSV/TSV/TXT/XLSX files to inspect')
+        return
+    download_dir = os.path.join(config.BASE_DIR, 'preflight_source', sanitize_filename(getattr(args, 'dataset_name', None) or 'update'))
+    local_paths = {}
+    for syn_id, filename in tabular.items():
+        local_path = download_file_for_analysis(syn, syn_id, download_dir)
+        if not local_path:
+            raise ValueError(f'Staged-tabular preflight could not download {filename}')
+        local_paths[syn_id] = local_path
+    warnings = preflight.validate(local_paths, settings)
+    for warning in warnings:
+        print(f'⚠️  Staged-tabular preflight warning: {warning}')
+
+    dictionary_path, manifest_path = settings.get('dictionary_path'), settings.get('view_manifest')
+    if dictionary_path or manifest_path:
+        if not dictionary_path or not manifest_path:
+            raise ValueError('Staged-tabular dictionary discovery requires both dictionary_path and view_manifest')
+        if not os.path.exists(manifest_path):
+            preflight.write_discovery_manifest(local_paths, dictionary_path, manifest_path)
+            raise ValueError(f'Wrote dictionary discovery manifest: {manifest_path}. Review exact file-to-view mappings, set status to "approved", then rerun.')
+        try:
+            preflight.validate_approved_manifest(local_paths, dictionary_path, manifest_path)
+        except ValueError as error:
+            # The universal report is written before the optional strict check.
+            # Mark it failed and record the header-only dictionary result so the
+            # local artifact cannot be mistaken for approval.
+            report = settings.get('preflight_report')
+            if report and os.path.exists(report):
+                text = Path(report).read_text(encoding='utf-8').replace('**Status:** Passed', '**Status:** Failed')
+                finding = str(error).replace('\n', '\n  ')
+                text += f'\n## Dictionary mapping findings\n\n- {finding}\n'
+                Path(report).write_text(text, encoding='utf-8')
+            raise
+    print(f'✓ Staged-tabular preflight passed: {len(local_paths)} file(s)')
+
+
 def download_supported_staging_files(syn, files_dict: dict, download_dir: str) -> dict:
     """Download CSV, Excel, and ADAT staging files for mapping/content annotation."""
     supported = {'.csv', '.xlsx', '.xls', '.adat'}
@@ -6761,6 +6861,11 @@ def handle_create_workflow(args, config):
         print("🔗 Link datasets reference external URLs only")
         files_dict = {}
 
+    # An opt-in universal profile runs before mapping downloads, annotation templates,
+    # AI output, or any later Synapse write. It is never a global CREATE default.
+    if not is_link_dataset:
+        run_staged_tabular_preflight(args, config, dataset_config, syn, files_dict)
+
     # Optional mapping setup. A generated mapping is a reviewable scaffold; only
     # entries that already have targets are applied to annotations in this run.
     mapping = {}
@@ -7597,6 +7702,11 @@ def handle_update_workflow(args, config):
                 print(f"Found {len(staging_annotations)} files in staging (total across {len(folder_ids)} folders)")
             else:
                 print(f"Found {len(staging_annotations)} files in staging")
+
+        # General updates can opt into the same view-independent safety gate. ALL ALS
+        # retains its existing mandatory dictionary-aware preflight in its workflow.
+        if workflow_name != 'all_als':
+            run_staged_tabular_preflight(args, config, dataset_config, syn, staging_annotations)
 
         # Identity and matching are selected explicitly, never inferred from metadata.
         import tempfile
@@ -11335,6 +11445,14 @@ Examples:
                               help='Create link dataset (no files, external URL reference only)')
     create_parser.add_argument('--skip-ai', action='store_true',
                               help='Skip AI-assisted annotation (use Gemini by default)')
+    create_parser.add_argument('--preflight-profile',
+                              help='Named staged-tabular preflight profile from config.yaml; opt-in only')
+    create_parser.add_argument('--preflight-report',
+                              help='Local Markdown report path for the selected staged-tabular preflight profile')
+    create_parser.add_argument('--preflight-data-dict',
+                              help='CSV/XLSX dictionary for explicit staged-tabular view discovery (selected profile only)')
+    create_parser.add_argument('--preflight-discovery-manifest',
+                              help='JSON file→view review manifest for selected staged-tabular dictionary discovery')
     create_parser.add_argument('--mapping',
                               help='Existing mapping dict to apply while generating file annotations')
     create_parser.add_argument('--metadata', nargs='+',
@@ -11398,8 +11516,14 @@ Examples:
                                help='Reviewed update plan to validate/replay; required with --execute')
     update_parser.add_argument('--write-plan',
                                help='Dry-run plan output (default: annotations path with .plan.json suffix); refuses overwrite')
+    update_parser.add_argument('--preflight-profile',
+                               help='Named opt-in staged-tabular preflight profile from config.yaml (Phase 1 general workflow)')
     update_parser.add_argument('--preflight-report',
-                               help='Write an ALL ALS preflight Markdown report (Phase 1 only)')
+                               help='Write a local Markdown preflight report (ALL ALS or selected general profile; Phase 1 only)')
+    update_parser.add_argument('--preflight-data-dict',
+                               help='CSV/XLSX dictionary for selected general staged-tabular view discovery (Phase 1 only)')
+    update_parser.add_argument('--preflight-discovery-manifest',
+                               help='JSON file→view review manifest for selected general staged-tabular discovery (Phase 1 only)')
     update_parser.add_argument('--include-violation-values', action='store_true', default=None,
                                help='DANGEROUS: include raw date violations in ALL ALS terminal/report output')
     update_parser.add_argument('--workflow', choices=['general', 'all_als'],

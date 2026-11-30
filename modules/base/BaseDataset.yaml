@@ -53,7 +53,7 @@ classes:
         range: DataCategoryEnum
         description: Broad data category derived from the dataset's granular data types and assessment types.
         multivalued: true
-        required: false
+        required: true
       cohortType:
         title: Cohort Type
         range: CohortTypeEnum

@@ -50,6 +50,18 @@ classes:
         description: Vendor-supplied assay or panel version, such as a SomaScan 7k or 9.5k assay version.
         multivalued: true
         required: false
+      assayKitCatalogNumber:
+        title: Assay Kit Catalog Number
+        range: string
+        description: Manufacturer catalog number for the assay kit or reagent used to generate the biomarker data.
+        multivalued: true
+        required: false
+      performingLaboratory:
+        title: Performing Laboratory
+        range: string
+        description: Laboratory or facility that performed the biomarker assay.
+        multivalued: true
+        required: false
       adatVersion:
         title: ADAT Format Version
         range: string

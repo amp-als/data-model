@@ -1542,6 +1542,10 @@
     }, {
       "@id" : "bts:assayVersion"
     }, {
+      "@id" : "bts:assayKitCatalogNumber"
+    }, {
+      "@id" : "bts:performingLaboratory"
+    }, {
       "@id" : "bts:adatVersion"
     } ],
     "sms:displayName" : "BiomarkerDataMixin"
@@ -6001,6 +6005,8 @@
     }, {
       "@id" : "bts:Broad"
     }, {
+      "@id" : "bts:Fujirebio"
+    }, {
       "@id" : "bts:ICON"
     }, {
       "@id" : "bts:JHU"
@@ -6590,6 +6596,8 @@
       "@id" : "bts:pT181"
     }, {
       "@id" : "bts:miR-206"
+    }, {
+      "@id" : "bts:Neurofilamentlightchain(NfL)"
     } ],
     "rdfs:label" : "assayTarget",
     "rdfs:comment" : "Gene, gene product, or biomarker targeted by the assay (for example, TDP-43, HDGFL2-CE, or Total Tau).\n",
@@ -8335,6 +8343,8 @@
     }, {
       "@id" : "bts:proximityextensionassay"
     }, {
+      "@id" : "bts:FujirebioLumipulseGNfLassay"
+    }, {
       "@id" : "bts:puretoneaverage"
     }, {
       "@id" : "bts:quantitativePCR"
@@ -8615,6 +8625,8 @@
       "@id" : "bts:SomaScan"
     }, {
       "@id" : "bts:LC-MS"
+    }, {
+      "@id" : "bts:LumipulseG1200"
     }, {
       "@id" : "bts:MESOQuickPlexSQ120MM"
     }, {
@@ -14366,6 +14378,17 @@
       "@id" : "http://schema.biothings.io/"
     },
     "sms:displayName" : "ELP3-ALS",
+    "sms:required" : "sms:false"
+  }, {
+    "@id" : "bts:Neurofilamentlightchain(NfL)",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "Neurofilamentlightchain(NfL)",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "Neurofilament light chain (NfL)",
     "sms:required" : "sms:false"
   }, {
     "@id" : "bts:Three_Times_Daily",
@@ -26281,6 +26304,17 @@
     "sms:displayName" : "multi-electrode array",
     "sms:required" : "sms:false"
   }, {
+    "@id" : "bts:Fujirebio",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "Fujirebio",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "Fujirebio",
+    "sms:required" : "sms:false"
+  }, {
     "@id" : "bts:idx",
     "@type" : "rdfs:Class",
     "rdfs:comment" : "TBD",
@@ -28008,6 +28042,17 @@
     "sms:displayName" : "data_quality",
     "sms:required" : "sms:false"
   }, {
+    "@id" : "bts:LumipulseG1200",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "LumipulseG1200",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "Lumipulse G1200",
+    "sms:required" : "sms:false"
+  }, {
     "@id" : "bts:AFTD",
     "@type" : "rdfs:Class",
     "rdfs:comment" : "TBD",
@@ -28633,6 +28678,17 @@
       "@id" : "http://schema.biothings.io/"
     },
     "sms:displayName" : "PICALS",
+    "sms:required" : "sms:false"
+  }, {
+    "@id" : "bts:FujirebioLumipulseGNfLassay",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "FujirebioLumipulseGNfLassay",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "Fujirebio Lumipulse G NfL assay",
     "sms:required" : "sms:false"
   }, {
     "@id" : "bts:ChIP-seq",

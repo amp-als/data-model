@@ -30,8 +30,22 @@ ai:
   model: "gemini-1.5-flash" # or "gemini-1.5-pro"
   max_file_lines: 100 # Lines to send to AI for analysis
 
+# Opt-in staged-tabular PHI/date preflight profiles.
+preflight_profiles:
+  trehalose_expanded_access:
+    phi_pii_columns_file: configs/trehalose_phi_pii_columns.yaml
+    # No date columns are allowlisted until they are reviewed.
+    date_screening_policy_file: configs/staged_tabular_date_screening.yaml
+
 # Dataset-Specific Settings (optional)
 datasets:
+  TREHALOSE_EAP:
+    staging_folder: "syn78798977"
+    dataset_name: "Trehalose Expanded Access Protocol Dataset"
+    preflight_profile: trehalose_expanded_access
+    preflight:
+      preflight_report: annotations/trehalose/trehalose_expanded_access_preflight.md
+
   # ALL-ALS specific settings
   # all_als:
   #   assess_dataset_id: "syn69694463"

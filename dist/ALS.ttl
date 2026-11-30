@@ -8,14 +8,14 @@
 <https://w3id.org/synapse/amp-als/vocab/metadata-schema> a linkml:SchemaDefinition ;
     dcterms:license "https://creativecommons.org/publicdomain/zero/1.0/" ;
     dcterms:title "Metadata Schema Template" ;
-    sh:declare [ sh:namespace "http://schema.org/"^^xsd:anyURI ;
-            sh:prefix "schema" ],
-        [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
-            sh:prefix "prov" ],
-        [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+    sh:declare [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
             sh:prefix "rdfs" ],
         [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
             sh:prefix "skos" ],
+        [ sh:namespace "http://schema.org/"^^xsd:anyURI ;
+            sh:prefix "schema" ],
+        [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+            sh:prefix "prov" ],
         [ sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
             sh:prefix "linkml" ],
         [ sh:namespace "https://w3id.org/synapse/amp-als/vocab/"^^xsd:anyURI ;
@@ -245,7 +245,7 @@
         <https://w3id.org/synapse/amp-als/vocab/WithdrawalReasonEnum>,
         <https://w3id.org/synapse/amp-als/vocab/WorkflowEnum>,
         <https://w3id.org/synapse/amp-als/vocab/WorkingDistanceUnitEnum> ;
-    linkml:generation_date "2026-10-20T17:04:58"^^xsd:dateTime ;
+    linkml:generation_date "2026-11-30T22:44:46"^^xsd:dateTime ;
     linkml:id "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:imports "linkml:types"^^xsd:anyURI ;
     linkml:metamodel_version "1.7.0" ;
@@ -328,9 +328,11 @@
         <https://w3id.org/synapse/amp-als/vocab/batchID>,
         <https://w3id.org/synapse/amp-als/vocab/benefactorId>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__adatVersion>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayKitCatalogNumber>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayVersion>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__normalization>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__panel>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__performingLaboratory>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__processingLevel>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__sampleType>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__software>,
@@ -943,8 +945,8 @@
         <https://w3id.org/synapse/amp-als/vocab/visit__visitStatus>,
         <https://w3id.org/synapse/amp-als/vocab/visit__visitType> ;
     linkml:source_file "ALS.yaml" ;
-    linkml:source_file_date "2026-10-20T17:04:57"^^xsd:dateTime ;
-    linkml:source_file_size 405698 ;
+    linkml:source_file_date "2026-11-30T22:44:41"^^xsd:dateTime ;
+    linkml:source_file_size 407145 ;
     linkml:types <https://w3id.org/synapse/amp-als/vocab/boolean>,
         <https://w3id.org/synapse/amp-als/vocab/curie>,
         <https://w3id.org/synapse/amp-als/vocab/date>,
@@ -1080,6 +1082,8 @@
 <https://w3id.org/synapse/amp-als/vocab/ATXN2> linkml:description "Ataxin 2 gene" .
 
 <https://w3id.org/synapse/amp-als/vocab/ATXN2-ALS> linkml:description "ATXN2 ALS" .
+
+<https://w3id.org/synapse/amp-als/vocab/Abbvie%20Inc.> linkml:description "AbbVie laboratory that generated Olink HT data." .
 
 <https://w3id.org/synapse/amp-als/vocab/Abnormal> linkml:description "Abnormal result (non-numeric)" .
 
@@ -1955,6 +1959,10 @@
 
 <https://w3id.org/synapse/amp-als/vocab/French> linkml:description "French language" .
 
+<https://w3id.org/synapse/amp-als/vocab/Fujirebio> linkml:description "Fujirebio manufacturer of Lumipulse G in vitro diagnostic assays and analyzers." .
+
+<https://w3id.org/synapse/amp-als/vocab/Fujirebio%20Lumipulse%20G%20NfL%20assay> linkml:description "Automated chemiluminescent immunoassay for quantitative measurement of neurofilament light chain in plasma." .
+
 <https://w3id.org/synapse/amp-als/vocab/Functional%20Assessment> linkml:description "Measures of physical function, performance, or functional capacity." .
 
 <https://w3id.org/synapse/amp-als/vocab/GATK%20BaseRecalibration> dcterms:source "https://gatk.broadinstitute.org/hc/en-us/articles/360036898312-BaseRecalibrator"^^xsd:anyURI .
@@ -2532,6 +2540,8 @@
 
 <https://w3id.org/synapse/amp-als/vocab/Lumbar_Puncture> linkml:description "CSF collection via lumbar puncture" .
 
+<https://w3id.org/synapse/amp-als/vocab/Lumipulse%20G1200> linkml:description "Fujirebio automated immunoassay analyzer used for Lumipulse G assays." .
+
 <https://w3id.org/synapse/amp-als/vocab/M-Cubed%20Program> linkml:description "M-Cubed Program (University of Michigan)" .
 
 <https://w3id.org/synapse/amp-als/vocab/MAPT-ALS> linkml:description "MAPT (Tau) ALS" .
@@ -2816,6 +2826,8 @@
 
 <https://w3id.org/synapse/amp-als/vocab/NeuN%2B%20neurons> linkml:description "NeuN-positive neurons" .
 
+<https://w3id.org/synapse/amp-als/vocab/Neurofilament%20light%20chain%20%28NfL%29> linkml:description "Neurofilament light chain protein biomarker target." .
+
 <https://w3id.org/synapse/amp-als/vocab/Neurological> linkml:description "Neurological examination" .
 
 <https://w3id.org/synapse/amp-als/vocab/Never> linkml:description "Never smoked" .
@@ -3073,6 +3085,10 @@
 
 <https://w3id.org/synapse/amp-als/vocab/Pharmacy_Records> linkml:description "Pharmacy dispensing records" .
 
+<https://w3id.org/synapse/amp-als/vocab/Phase%201> linkml:description "First study phase or cohort." .
+
+<https://w3id.org/synapse/amp-als/vocab/Phase%202> linkml:description "Second study phase or cohort." .
+
 <https://w3id.org/synapse/amp-als/vocab/Phase%20I%20Trial> linkml:description "Phase I clinical trial." .
 
 <https://w3id.org/synapse/amp-als/vocab/Phase%20II%20Trial> linkml:description "Phase II clinical trial." .
@@ -3185,6 +3201,8 @@
 
 <https://w3id.org/synapse/amp-als/vocab/Proteomics> linkml:description "Protein or peptide identification, abundance, or modification data." .
 
+<https://w3id.org/synapse/amp-als/vocab/Protocol> linkml:description "Documentation of study, assay, sample-processing, or analysis procedures." .
+
 <https://w3id.org/synapse/amp-als/vocab/Protocol_Violation> linkml:description "Terminated due to protocol violation" .
 
 <https://w3id.org/synapse/amp-als/vocab/Pseudopolyneuritic%20form%20of%20ALS> linkml:description "ALS presenting with a pseudopolyneuritic pattern" .
@@ -3222,6 +3240,8 @@
 
 <https://w3id.org/synapse/amp-als/vocab/RData> dcterms:source "https://www.loc.gov/preservation/digital/formats/fdd/fdd000470.shtml"^^xsd:anyURI ;
     linkml:description "The RData format (usually with extension .rdata or .rda) is a format designed for use with R, a system for statistical computation and related graphics, for storing a complete R workspace or selected 'objects' from a workspace in a form that can be loaded back by R." .
+
+<https://w3id.org/synapse/amp-als/vocab/README> linkml:description "Human-readable documentation that explains a dataset, its files, or their use." .
 
 <https://w3id.org/synapse/amp-als/vocab/REC> dcterms:source "https://nipy.org/nibabel/reference/nibabel.parrec.html"^^xsd:anyURI ;
     linkml:description "This is yet another MRI image format generated by Philips scanners. It is an ASCII header (PAR) plus a binary blob (REC)." .
@@ -3892,7 +3912,7 @@
 
 <https://w3id.org/synapse/amp-als/vocab/activities_of_daily_living> linkml:description "Functional ability in daily self-care and activities" .
 
-<https://w3id.org/synapse/amp-als/vocab/activities_of_daily_living%20%28ADL%29> linkml:description "tasks like bathing, dressing, eating, and mobility that become challenging with ALS, and can be classified into basic ADLs (physical self-care) and instrumental ADLs (complex life management)" .
+<https://w3id.org/synapse/amp-als/vocab/activities_of_daily_living%20%28ADL%29> linkml:description "Tasks such as bathing, dressing, eating, and mobility that become challenging with ALS." .
 
 <https://w3id.org/synapse/amp-als/vocab/adatVersion> a linkml:SlotDefinition ;
     dcterms:title "ADAT Format Version" ;
@@ -4065,6 +4085,12 @@
 
 <https://w3id.org/synapse/amp-als/vocab/array> linkml:description "" .
 
+<https://w3id.org/synapse/amp-als/vocab/assayKitCatalogNumber> a linkml:SlotDefinition ;
+    dcterms:title "Assay Kit Catalog Number" ;
+    linkml:description "Manufacturer catalog number for the assay kit or reagent used to generate the biomarker data." ;
+    linkml:multivalued true ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> .
+
 <https://w3id.org/synapse/amp-als/vocab/assayVersion> a linkml:SlotDefinition ;
     dcterms:title "Assay Version" ;
     linkml:description "Vendor-supplied assay or panel version, such as a SomaScan 7k or 9.5k assay version." ;
@@ -4201,7 +4227,7 @@
     linkml:description "Urine bilirubin level" ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/UrineBilirubinEnum> .
 
-<https://w3id.org/synapse/amp-als/vocab/biomarkers> linkml:description "Biomarker measurements and analysis" .
+<https://w3id.org/synapse/amp-als/vocab/biomarkers> linkml:description "Biomarker analysis and discovery" .
 
 <https://w3id.org/synapse/amp-als/vocab/biospecimenType> a linkml:SlotDefinition ;
     dcterms:title "Biospecimen Type" ;
@@ -4209,7 +4235,7 @@
     linkml:multivalued true ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/BiospecimenTypeEnum> .
 
-<https://w3id.org/synapse/amp-als/vocab/biospecimen_collection> linkml:description "Collection of biological specimens such as serum, plasma, CSF" .
+<https://w3id.org/synapse/amp-als/vocab/biospecimen_collection> linkml:description "Collection of biological specimens such as serum, plasma, or CSF" .
 
 <https://w3id.org/synapse/amp-als/vocab/biospecimen_tracking> linkml:description "Biospecimen collection and processing tracking" .
 
@@ -4762,7 +4788,8 @@
     dcterms:title "Data Category" ;
     linkml:description "Broad data category derived from the dataset's granular data types and assessment types." ;
     linkml:multivalued true ;
-    linkml:range <https://w3id.org/synapse/amp-als/vocab/DataCategoryEnum> .
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/DataCategoryEnum> ;
+    linkml:required true .
 
 <https://w3id.org/synapse/amp-als/vocab/dataEntryDate> a linkml:SlotDefinition ;
     dcterms:title "Data Entry Date" ;
@@ -5117,7 +5144,7 @@
 <https://w3id.org/synapse/amp-als/vocab/drugScreen> dcterms:source "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3531057/"^^xsd:anyURI ;
     linkml:description "Information on drug sensitivity and molecular markers of drug response" .
 
-<https://w3id.org/synapse/amp-als/vocab/drug_exposure> linkml:description "Exposure to investigational or concomitant medications" .
+<https://w3id.org/synapse/amp-als/vocab/drug_exposure> linkml:description "Drug exposure and pharmacokinetics" .
 
 <https://w3id.org/synapse/amp-als/vocab/drug_treatment> linkml:description "Chemical or pharmaceutical treatment" .
 
@@ -6761,6 +6788,12 @@
     linkml:description "Laboratory that performed the test" ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/string> .
 
+<https://w3id.org/synapse/amp-als/vocab/performingLaboratory> a linkml:SlotDefinition ;
+    dcterms:title "Performing Laboratory" ;
+    linkml:description "Laboratory or facility that performed the biomarker assay." ;
+    linkml:multivalued true ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> .
+
 <https://w3id.org/synapse/amp-als/vocab/perineurial%20cell%20thickness> linkml:description "Measuring the thickness of the cells in the perineurium, e.g. in developing Drosophila melanogaster." ;
     linkml:meaning "http://purl.obolibrary.org/obo/MI_0410"^^xsd:anyURI .
 
@@ -7592,7 +7625,7 @@
     linkml:minimum_value "0"^^<https://w3id.org/linkml/@id> ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/integer> .
 
-<https://w3id.org/synapse/amp-als/vocab/speech_function> linkml:description "measuring the patient's ability to communicate across five levels, from normal speaking ability to a complete loss of useful speech" .
+<https://w3id.org/synapse/amp-als/vocab/speech_function> linkml:description "Patient ability to communicate across five levels, from normal speaking ability to complete loss of useful speech." .
 
 <https://w3id.org/synapse/amp-als/vocab/speech_monitoring> linkml:description "Speech function monitoring and analysis" .
 
@@ -7777,7 +7810,7 @@
 
 <https://w3id.org/synapse/amp-als/vocab/supplemental_questionnaire> linkml:description "Supplemental participant questionnaire records." .
 
-<https://w3id.org/synapse/amp-als/vocab/supportive_interventions> linkml:description "Medical devices or supportive procedures such as ventilation, feeding tubes, tracheostomy" .
+<https://w3id.org/synapse/amp-als/vocab/supportive_interventions> linkml:description "Medical devices or supportive procedures such as ventilation, feeding tubes, or tracheostomy" .
 
 <https://w3id.org/synapse/amp-als/vocab/surgicalDetails> a linkml:SlotDefinition ;
     dcterms:title "Surgical Details" ;
@@ -7965,7 +7998,7 @@
 
 <https://w3id.org/synapse/amp-als/vocab/treatment_phase> linkml:description "Active treatment phase." .
 
-<https://w3id.org/synapse/amp-als/vocab/treatment_response> linkml:description "Physiological response to study drug infusion as measured by changes in vital signs (blood pressure, heart rate, respiratory rate) taken pre-dose, during infusion, and post-infusion to assess tolerance and acute treatment effects." .
+<https://w3id.org/synapse/amp-als/vocab/treatment_response> linkml:description "Physiological response to study drug infusion measured through vital-sign changes." .
 
 <https://w3id.org/synapse/amp-als/vocab/tsv> linkml:description "Tabular data represented as tab-separated values in a text file" ;
     linkml:meaning "http://edamontology.org/format_3475"^^xsd:anyURI .
@@ -8280,8 +8313,6 @@
         <https://w3id.org/synapse/amp-als/vocab/bowtie2>,
         <https://w3id.org/synapse/amp-als/vocab/minimap2> .
 
-<https://w3id.org/synapse/amp-als/vocab/Answer%20ALS> linkml:description "Answer ALS Foundation" .
-
 <https://w3id.org/synapse/amp-als/vocab/AssayEnum> dcterms:title "Assay" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/AssayEnum"^^xsd:anyURI ;
@@ -8324,6 +8355,7 @@
         <https://w3id.org/synapse/amp-als/vocab/FTIR%20spectroscopy>,
         <https://w3id.org/synapse/amp-als/vocab/Fluorescence%20In%20Situ%20Hybridization>,
         <https://w3id.org/synapse/amp-als/vocab/Focus%20group>,
+        <https://w3id.org/synapse/amp-als/vocab/Fujirebio%20Lumipulse%20G%20NfL%20assay>,
         <https://w3id.org/synapse/amp-als/vocab/HI-C>,
         <https://w3id.org/synapse/amp-als/vocab/HILIC-neg%20LC-MS>,
         <https://w3id.org/synapse/amp-als/vocab/HILIC-pos%20LC-MS>,
@@ -8505,6 +8537,7 @@
     linkml:description "Genes, gene products, or biomarkers targeted by an assay." ;
     linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/HDGFL2>,
         <https://w3id.org/synapse/amp-als/vocab/HDGFL2-CE>,
+        <https://w3id.org/synapse/amp-als/vocab/Neurofilament%20light%20chain%20%28NfL%29>,
         <https://w3id.org/synapse/amp-als/vocab/TDP-43>,
         <https://w3id.org/synapse/amp-als/vocab/Total%20Tau>,
         <https://w3id.org/synapse/amp-als/vocab/bile%20acids>,
@@ -9050,6 +9083,7 @@
         <https://w3id.org/synapse/amp-als/vocab/Leica%20S9%20Stereomicroscope>,
         <https://w3id.org/synapse/amp-als/vocab/LifeViz%20Infinity%20System>,
         <https://w3id.org/synapse/amp-als/vocab/LifeViz%20Micro%20System>,
+        <https://w3id.org/synapse/amp-als/vocab/Lumipulse%20G1200>,
         <https://w3id.org/synapse/amp-als/vocab/MESO%20QuickPlex%20SQ%20120MM>,
         <https://w3id.org/synapse/amp-als/vocab/MGI%20T-series>,
         <https://w3id.org/synapse/amp-als/vocab/Malvern%20Zetasizer>,
@@ -9116,6 +9150,7 @@
     linkml:description "Repository or platform where data was originally housed before ingestion into the AMP-ALS portal." ;
     linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/ALL%20ALS>,
         <https://w3id.org/synapse/amp-als/vocab/ALS%20Compute>,
+        <https://w3id.org/synapse/amp-als/vocab/Answer%20ALS>,
         <https://w3id.org/synapse/amp-als/vocab/Critical%20Path%20Institute>,
         <https://w3id.org/synapse/amp-als/vocab/Gene%20Expression%20Omnibus>,
         <https://w3id.org/synapse/amp-als/vocab/Linus%20Health>,
@@ -9309,7 +9344,9 @@
 <https://w3id.org/synapse/amp-als/vocab/StudyPhaseEnum> skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/StudyPhaseEnum"^^xsd:anyURI ;
     linkml:description "Phase or timepoint in a study when data were collected." ;
-    linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/baseline>,
+    linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/Phase%201>,
+        <https://w3id.org/synapse/amp-als/vocab/Phase%202>,
+        <https://w3id.org/synapse/amp-als/vocab/baseline>,
         <https://w3id.org/synapse/amp-als/vocab/endpoint>,
         <https://w3id.org/synapse/amp-als/vocab/follow_up>,
         <https://w3id.org/synapse/amp-als/vocab/longitudinal>,
@@ -9327,8 +9364,10 @@
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/VendorEnum"^^xsd:anyURI ;
     linkml:description "Vendor, laboratory, or device that generated the data." ;
-    linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/Aural%20Analytics>,
+    linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/Abbvie%20Inc.>,
+        <https://w3id.org/synapse/amp-als/vocab/Aural%20Analytics>,
         <https://w3id.org/synapse/amp-als/vocab/Broad>,
+        <https://w3id.org/synapse/amp-als/vocab/Fujirebio>,
         <https://w3id.org/synapse/amp-als/vocab/ICON>,
         <https://w3id.org/synapse/amp-als/vocab/JHU>,
         <https://w3id.org/synapse/amp-als/vocab/Protavio>,
@@ -9554,7 +9593,7 @@
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/severity"^^xsd:anyURI .
 
 <https://w3id.org/synapse/amp-als/vocab/adverse_events> linkml:description "Adverse event and safety data",
-        "Adverse events, side effects, and serious adverse events (SAEs) related to study participation" .
+        "Adverse events, side effects, and serious adverse events related to study participation" .
 
 <https://w3id.org/synapse/amp-als/vocab/analyzed_results> linkml:description "Analysis results and interpretations",
         "Biomarker analysis results and interpretations." .
@@ -13036,7 +13075,7 @@
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/thyroidDisease"^^xsd:anyURI .
 
 <https://w3id.org/synapse/amp-als/vocab/medical_history> linkml:description "Patient medical history data",
-        "Subject’s past and current medical history" .
+        "Subject's past and current medical history" .
 
 <https://w3id.org/synapse/amp-als/vocab/meta_analysis> linkml:description "Meta-analysis across studies",
         "Meta-analysis results" .
@@ -13720,8 +13759,8 @@
     linkml:range <https://w3id.org/synapse/amp-als/vocab/float> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/svcPercent"^^xsd:anyURI .
 
-<https://w3id.org/synapse/amp-als/vocab/quality_of_life> linkml:description "Quality of life and functional impact",
-        "Quality of life assessment data" .
+<https://w3id.org/synapse/amp-als/vocab/quality_of_life> linkml:description "Quality of life assessment data",
+        "Quality of life measures" .
 
 <https://w3id.org/synapse/amp-als/vocab/raw> linkml:description "A data file produced by an instrument, or one with very little subsequent processing.",
         "Proprietary file format for mass spectrometry data from Thermo Scientific" ;
@@ -13765,11 +13804,11 @@
     dcterms:title "Sex" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:any_of [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/UnknownEnum> ],
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/SexEnum> ],
         [ a linkml:AnonymousSlotExpression ;
             linkml:range <https://w3id.org/synapse/amp-als/vocab/NotApplicableEnum> ],
         [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/SexEnum> ] ;
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/UnknownEnum> ] ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/sex"^^xsd:anyURI ;
     linkml:description "Biological sex of subject.",
         "Phenotypic expression of chromosomal makeup that defines a study subject as male, female, or other." ;
@@ -14242,7 +14281,7 @@
     linkml:range <https://w3id.org/synapse/amp-als/vocab/WithdrawalReasonEnum> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/withdrawalReason"^^xsd:anyURI .
 
-<https://w3id.org/synapse/amp-als/vocab/study_completion> linkml:description "End of study disposition, early termination, or completion",
+<https://w3id.org/synapse/amp-als/vocab/study_completion> linkml:description "End-of-study disposition, early termination, or completion",
         "Study completion and withdrawal data" .
 
 <https://w3id.org/synapse/amp-als/vocab/study_report> linkml:description "Study Report given by testing services. Generally a summary report of all services carried out including methods and results.",
@@ -15094,6 +15133,9 @@
         <https://w3id.org/synapse/amp-als/vocab/subject_profile_review>,
         <https://w3id.org/synapse/amp-als/vocab/survival_analysis>,
         <https://w3id.org/synapse/amp-als/vocab/visit_scheduling> .
+
+<https://w3id.org/synapse/amp-als/vocab/Answer%20ALS> linkml:description "Answer ALS Foundation",
+        "Answer ALS Neuromine data repository" .
 
 <https://w3id.org/synapse/amp-als/vocab/AnticoagulantEnum> skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/AnticoagulantEnum"^^xsd:anyURI ;
@@ -16734,6 +16776,17 @@
     linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/adatVersion"^^xsd:anyURI .
 
+<https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayKitCatalogNumber> a linkml:SlotDefinition ;
+    dcterms:title "Assay Kit Catalog Number" ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    skos:prefLabel "assayKitCatalogNumber" ;
+    linkml:description "Manufacturer catalog number for the assay kit or reagent used to generate the biomarker data." ;
+    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin> ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
+    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/assayKitCatalogNumber"^^xsd:anyURI .
+
 <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayVersion> a linkml:SlotDefinition ;
     dcterms:title "Assay Version" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
@@ -16766,6 +16819,17 @@
     linkml:owner <https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin> ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/panel"^^xsd:anyURI .
+
+<https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__performingLaboratory> a linkml:SlotDefinition ;
+    dcterms:title "Performing Laboratory" ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    skos:prefLabel "performingLaboratory" ;
+    linkml:description "Laboratory or facility that performed the biomarker assay." ;
+    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin> ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
+    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/performingLaboratory"^^xsd:anyURI .
 
 <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__processingLevel> a linkml:SlotDefinition ;
     dcterms:title "Processing Level" ;
@@ -16996,6 +17060,8 @@
         <https://w3id.org/synapse/amp-als/vocab/Descriptive%20Metadata>,
         <https://w3id.org/synapse/amp-als/vocab/Legal%20Metadata>,
         <https://w3id.org/synapse/amp-als/vocab/Mapping%20File>,
+        <https://w3id.org/synapse/amp-als/vocab/Protocol>,
+        <https://w3id.org/synapse/amp-als/vocab/README>,
         <https://w3id.org/synapse/amp-als/vocab/Reference%20Metadata>,
         <https://w3id.org/synapse/amp-als/vocab/Statistical%20Metadata>,
         <https://w3id.org/synapse/amp-als/vocab/Structural%20Metadata>,
@@ -17975,6 +18041,7 @@
     linkml:multivalued true ;
     linkml:owner <https://w3id.org/synapse/amp-als/vocab/BaseDataset> ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/DataCategoryEnum> ;
+    linkml:required true ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/dataCategory"^^xsd:anyURI .
 
 <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers> a linkml:SlotDefinition ;
@@ -18303,9 +18370,11 @@
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__adatVersion>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayKitCatalogNumber>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayVersion>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__normalization>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__panel>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__performingLaboratory>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__processingLevel>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__sampleType>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__software>,
@@ -18613,9 +18682,9 @@
     dcterms:title "Data Type" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:any_of [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/Metadata> ],
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/Data> ],
         [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/Data> ] ;
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/Metadata> ] ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/dataType"^^xsd:anyURI ;
     linkml:description "Biomarker data types and processing levels contained in this file.",
         "Biomarker data types and processing levels included in this dataset.",
@@ -18726,9 +18795,11 @@
         <https://w3id.org/synapse/amp-als/vocab/assessmentType>,
         <https://w3id.org/synapse/amp-als/vocab/baseFile__title>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__adatVersion>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayKitCatalogNumber>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayVersion>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__normalization>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__panel>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__performingLaboratory>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__processingLevel>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__sampleType>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__software>,
@@ -19069,30 +19140,6 @@
         <https://w3id.org/synapse/amp-als/vocab/visit__visitStatus>,
         <https://w3id.org/synapse/amp-als/vocab/visit__visitType> .
 
-<https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin> a linkml:ClassDefinition ;
-    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
-    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/adatVersion>,
-        <https://w3id.org/synapse/amp-als/vocab/assayVersion>,
-        <https://w3id.org/synapse/amp-als/vocab/normalization>,
-        <https://w3id.org/synapse/amp-als/vocab/panel>,
-        <https://w3id.org/synapse/amp-als/vocab/processingLevel>,
-        <https://w3id.org/synapse/amp-als/vocab/sampleType>,
-        <https://w3id.org/synapse/amp-als/vocab/software>,
-        <https://w3id.org/synapse/amp-als/vocab/standardizationLevel> ;
-    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin"^^xsd:anyURI ;
-    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin"^^xsd:anyURI ;
-    linkml:description "Mixin for aggregate biomarker data attributes." ;
-    linkml:mixin true ;
-    linkml:slot_usage [ ] ;
-    linkml:slots <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__adatVersion>,
-        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayVersion>,
-        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__normalization>,
-        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__panel>,
-        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__processingLevel>,
-        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__sampleType>,
-        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__software>,
-        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__standardizationLevel> .
-
 <https://w3id.org/synapse/amp-als/vocab/RecordSetFileMixin> a linkml:ClassDefinition ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/RecordSetFileMixin"^^xsd:anyURI ;
@@ -19314,6 +19361,34 @@
     linkml:owner <https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin> ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/SpeciesEnum> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/species"^^xsd:anyURI .
+
+<https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin> a linkml:ClassDefinition ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/adatVersion>,
+        <https://w3id.org/synapse/amp-als/vocab/assayKitCatalogNumber>,
+        <https://w3id.org/synapse/amp-als/vocab/assayVersion>,
+        <https://w3id.org/synapse/amp-als/vocab/normalization>,
+        <https://w3id.org/synapse/amp-als/vocab/panel>,
+        <https://w3id.org/synapse/amp-als/vocab/performingLaboratory>,
+        <https://w3id.org/synapse/amp-als/vocab/processingLevel>,
+        <https://w3id.org/synapse/amp-als/vocab/sampleType>,
+        <https://w3id.org/synapse/amp-als/vocab/software>,
+        <https://w3id.org/synapse/amp-als/vocab/standardizationLevel> ;
+    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/BiomarkerDataMixin"^^xsd:anyURI ;
+    linkml:description "Mixin for aggregate biomarker data attributes." ;
+    linkml:mixin true ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__adatVersion>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayKitCatalogNumber>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayVersion>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__normalization>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__panel>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__performingLaboratory>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__processingLevel>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__sampleType>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__software>,
+        <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__standardizationLevel> .
 
 <https://w3id.org/synapse/amp-als/vocab/Phenoconversion> a linkml:ClassDefinition ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;

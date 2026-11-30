@@ -1,0 +1,7 @@
+# Shared default for opt-in staged-tabular preflight profiles.
+# Keep date-bearing columns explicit in a selected profile's allowed_date_columns.
+version: 1
+allowed_columns:
+  all_files: []
+  by_view: {}
+  by_view_prefix: {}

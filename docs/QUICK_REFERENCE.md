@@ -380,6 +380,8 @@ python synapse_dataset_manager.py create \
   --generate-mapping mapping/my_biomarker.dict
 ```
 
+`description` is applied as the Synapse entity description (not as an annotation) for both the Dataset and each File when using `create --from-annotations`; include it in the reviewed annotation JSON templates before execution.
+
 `--generate-mapping` safely merges newly discovered columns/values into an existing
 mapping and never replaces completed mappings. A new scaffold has empty targets, so it
 must be reviewed before it can populate annotations. Its `_views` entries are applied as
@@ -1032,6 +1034,73 @@ returned association ID, target, version and DOI URI passed verification, not th
 independent client race was impossible. Pinned submission is not sandbox-validated.
 See [rebuild notes](REBUILD_FILE_AND_DATASET_ENTITIES.md#doi-policy).
 
+## 23. Opt-in Staged-Tabular Preflight and Dictionary Discovery
+
+A named `preflight_profile` is an opt-in, view-independent safety gate for
+CREATE (and Phase-1 `update --workflow general`). It scans staged CSV, TSV, XLSX,
+and `.txt` files whose header has an unambiguous comma or tab delimiter for configured
+forbidden PHI/PII headers and complete dates
+before mapping generation, templates, AI calls, annotation artifacts, or Synapse
+writes. No profile is selected by default. Start with the baseline
+`configs/staged_tabular_phi_pii_columns.yaml`, then make a governance-reviewed,
+dataset-specific policy; do not reuse the ALL ALS policy. The existing ALL ALS
+workflow keeps its own mandatory dictionary-aware gate unchanged.
+
+```yaml
+# config.yaml
+preflight_profiles:
+  staged_tabular:
+    # Use a reviewed dataset-specific copy of the baseline policy.
+    phi_pii_columns_file: configs/staged_tabular_phi_pii_columns.yaml
+    date_screening_policy_file: configs/staged_tabular_date_screening.yaml
+    # Optional universal date exceptions; do not use view-specific names here.
+    allowed_date_columns: [collection_date]
+
+datasets:
+  MY_DATASET:
+    preflight_profile: staged_tabular
+    preflight:
+      preflight_report: annotations/my_dataset_preflight.md
+      # Optional reviewed dictionary workflow:
+      dictionary_path: metadata/data_dictionary.csv
+      view_manifest: annotations/my_dataset_view_manifest.json
+```
+
+Run the selected profile directly, overriding only the output/config paths when
+needed:
+
+```bash
+mamba run -n amp-als python -m synapse_dataset_manager -c config.yaml create \
+  --dataset-name "My Dataset" --staging-folder syn123 \
+  --preflight-profile staged_tabular \
+  --preflight-report annotations/my_dataset_preflight.md
+```
+
+To discover dictionary assignments, provide a CSV/XLSX dictionary with `View Name` and
+`Field` columns plus a manifest path (in config as above, or with the two flags
+below). CREATE writes a non-overwriting JSON scaffold and stops before mapping or
+template output. It lists every dictionary view's missing/extra header sets, but
+never chooses a candidate automatically or fuzzily:
+
+```bash
+mamba run -n amp-als python -m synapse_dataset_manager -c config.yaml create \
+  --dataset-name "My Dataset" --staging-folder syn123 \
+  --preflight-profile staged_tabular \
+  --preflight-data-dict metadata/data_dictionary.csv \
+  --preflight-discovery-manifest annotations/my_dataset_view_manifest.json
+```
+
+Manually fill every `view` in `mappings` with an exact dictionary view and set
+`"status": "approved"`; rerun the same command. Only an approved explicit
+file→view mapping enables exact dictionary-header checks. Draft, missing, duplicate,
+or stale mappings fail closed. `--preflight-report` is local Markdown and is written
+for universal PHI/date pass or fail outcomes; it omits source values unless the
+profile explicitly enables `include_violation_values` (avoid that setting outside an
+approved PHI environment). The same `--preflight-profile`, `--preflight-report`,
+`--preflight-data-dict`, and `--preflight-discovery-manifest` flags are available for
+Phase-1 general updates. ALL ALS accepts `--preflight-report` as documented in §19;
+it does not use the generic profile.
+
 ## Help Commands
 
 ```bash
@@ -1045,7 +1114,7 @@ python synapse_dataset_manager.py update --help  # workflow, identity, dictionar
 python synapse_dataset_manager.py generate-template --help
 python synapse_dataset_manager.py generate-mapping --help
 python synapse_dataset_manager.py generate-file-templates --help
-python synapse_dataset_manager.py create --help  # includes mapping flags
+python synapse_dataset_manager.py create --help  # includes mapping and staged-tabular preflight flags
 python synapse_dataset_manager.py add-link-file --help
 python synapse_dataset_manager.py create-entity-view --help
 python synapse_dataset_manager.py reorder-columns --help

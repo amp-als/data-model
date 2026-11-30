@@ -1072,6 +1072,8 @@ enums:
         description: Tau phosphorylated at threonine 181 target.
       miR-206:
         description: MicroRNA-206 target.
+      Neurofilament light chain (NfL):
+        description: Neurofilament light chain protein biomarker target.
   BiomarkerDataTypeEnum:
     title: Biomarker Data Type
     description: Types and processing levels of biomarker data.
@@ -3613,6 +3615,8 @@ enums:
         source: https://olink.com/technology/what-is-pea
       proximity extension assay:
         description: Generic proximity extension assay used for multiplex protein biomarker analysis.
+      Fujirebio Lumipulse G NfL assay:
+        description: Automated chemiluminescent immunoassay for quantitative measurement of neurofilament light chain in plasma.
       pure tone average:
         description: Metric used to summarize hearing sensitivity at specific frequencies to assess hearing impairment. As PTA increases, hearing ability decreases.
       quantitative PCR:
@@ -4454,6 +4458,8 @@ enums:
         description: SomaLogic aptamer-based proteomic biomarker measurement platform.
       LC-MS:
         description: Liquid chromatography-mass spectrometry platform.
+      Lumipulse G1200:
+        description: Fujirebio automated immunoassay analyzer used for Lumipulse G assays.
       MESO QuickPlex SQ 120MM:
         description: Meso Scale Discovery electrochemiluminescence immunoassay analyzer for single- and multiplex biomarker quantitation.
       Other Platform:
@@ -5100,6 +5106,8 @@ enums:
         description: Aural Analytics digital speech data platform.
       Broad:
         description: Broad Institute biomarker data vendor.
+      Fujirebio:
+        description: Fujirebio manufacturer of Lumipulse G in vitro diagnostic assays and analyzers.
       ICON:
         description: ICON laboratory biomarker data vendor.
       JHU:
@@ -5323,7 +5331,7 @@ classes:
         range: DataCategoryEnum
         description: Broad data category derived from the dataset's granular data types and assessment types.
         multivalued: true
-        required: false
+        required: true
       cohortType:
         title: Cohort Type
         range: CohortTypeEnum
@@ -5415,6 +5423,18 @@ classes:
         title: Assay Version
         range: string
         description: Vendor-supplied assay or panel version, such as a SomaScan 7k or 9.5k assay version.
+        multivalued: true
+        required: false
+      assayKitCatalogNumber:
+        title: Assay Kit Catalog Number
+        range: string
+        description: Manufacturer catalog number for the assay kit or reagent used to generate the biomarker data.
+        multivalued: true
+        required: false
+      performingLaboratory:
+        title: Performing Laboratory
+        range: string
+        description: Laboratory or facility that performed the biomarker assay.
         multivalued: true
         required: false
       adatVersion:

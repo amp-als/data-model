@@ -1,0 +1,139 @@
+# Mapping dict: source_column -> target_data_model_field
+# Fill in "target" with the data model field name for each column.
+# For value-mapped columns, fill in the data model value for each source value.
+# Entries with empty string values are ignored during annotation.
+{
+  "_assay_const": {
+    "target": "assay",
+    "value": "Fujirebio Lumipulse G NfL assay"
+  },
+  "_assay_target_const": {
+    "target": "assayTarget",
+    "value": "Neurofilament light chain (NfL)"
+  },
+  "_platform_const": {
+    "target": "platform",
+    "value": "Lumipulse G1200"
+  },
+  "_vendor_const": {
+    "target": "vendor",
+    "value": "Fujirebio"
+  },
+  "_assay_kit_catalog_number_const": {
+    "target": "assayKitCatalogNumber",
+    "value": "81215"
+  },
+  "_clinical_domain_const": {
+    "target": "clinicalDomain",
+    "value": "biomarkers"
+  },
+  "_assessment_type_const": {
+    "target": "assessmentType",
+    "value": "Laboratory"
+  },
+  "_data_type_const": {
+    "target": "dataType",
+    "value": [
+      "biomarker_data",
+      "protein_abundance",
+      "laboratory_results"
+    ]
+  },
+  "_has_longitudinal_data_const": {
+    "target": "hasLongitudinalData",
+    "value": true
+  },
+  "_creator_const": {
+    "target": "creator",
+    "value": "Access for All in ALS (ALL ALS)"
+  },
+  "_contributor_const": {
+    "target": "contributor",
+    "value": "Access for All in ALS (ALL ALS)"
+  },
+  "_program_const": {
+    "target": "program",
+    "value": "ALL ALS"
+  },
+  "_species_const": {
+    "target": "species",
+    "value": "Homo sapiens"
+  },
+  "_repository_const": {
+    "target": "repository",
+    "value": "ALL ALS"
+  },
+  "Sample Barcode": "",
+  "NeuroStamp": "",
+  "Visit Number": {
+    "target": "",
+    "values": {
+      "Unscheduled visit": "",
+      "Visit 1": "",
+      "Visit 2": "",
+      "Visit 3": "",
+      "Visit 4": "",
+      "Visit 5": ""
+    }
+  },
+  "Time since visit 1 (days)": "",
+  "Cohort": {
+    "target": "",
+    "values": {
+      "ASSESS-Case": "",
+      "ASSESS-Control": "",
+      "PREVENT": ""
+    }
+  },
+  "Kit Number": "",
+  "Specimen Quantity": {
+    "target": "",
+    "values": {
+      "150": "",
+      "200": "",
+      "250": ""
+    }
+  },
+  "Unit of Measure": {
+    "target": "",
+    "values": {
+      "ul": ""
+    }
+  },
+  "LAB_ID": {
+    "target": "performingLaboratory",
+    "values": {
+      "NCRAD_BAL": "National Centralized Repository for Alzheimer’s Disease and Related Dementias (NCRAD) Biomarker Assay Laboratory"
+    }
+  },
+  "Analysis Date": {
+    "target": "",
+    "values": {
+      "6/24/2026": "",
+      "6/25/2026": "",
+      "6/30/2026": "",
+      "7/1/2026": "",
+      "7/2/2026": ""
+    }
+  },
+  "Lab Freeze Thaw": {
+    "target": "",
+    "values": {
+      "1": ""
+    }
+  },
+  "Specimen Type": {
+    "target": "biospecimenType",
+    "values": {
+      "Plasma": "plasma"
+    }
+  },
+  "INST ID": {
+    "target": "",
+    "values": {
+      "FL_1": ""
+    }
+  },
+  "NFL (pg/mL)": "",
+  "nihguid": ""
+}

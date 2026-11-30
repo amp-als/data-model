@@ -7,6 +7,8 @@ import re
 
 import yaml
 
+from synapse_dataset_manager.updates import staged_tabular_preflight as universal
+
 
 # Complete dates only. A bare year is handled separately as a review warning.
 _ISO_DATE = re.compile(r'(?<!\d)(?:19|20)\d{2}[-/.](?:0?[1-9]|1[0-2])[-/.](?:0?[1-9]|[12]\d|3[01])(?!\d)')
@@ -316,6 +318,21 @@ def _scan_date_values(path, *, allowed_columns, allow_leading_empty_index,
         if close:
             close()
     return dates, years
+
+
+# ALL ALS keeps its dictionary/view policy below, while sharing all tabular I/O,
+# normalization, PHI policy parsing, and value-level date scanning with the generic
+# profile-selected preflight.
+normalize = universal.normalize
+_unique = universal._unique
+_tabular_rows = universal._tabular_rows
+read_headers = universal.read_headers
+load_policy = universal.load_policy
+load_date_policy = universal.load_date_policy
+_has_complete_date = universal._has_complete_date
+_has_bare_year = universal._has_bare_year
+_format_locations = universal._format_locations
+_scan_date_values = universal._scan_date_values
 
 
 def validate(staging, paths, views, settings):
