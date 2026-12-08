@@ -8,18 +8,18 @@
 <https://w3id.org/synapse/amp-als/vocab/metadata-schema> a linkml:SchemaDefinition ;
     dcterms:license "https://creativecommons.org/publicdomain/zero/1.0/" ;
     dcterms:title "Metadata Schema Template" ;
-    sh:declare [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
-            sh:prefix "rdfs" ],
-        [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+    sh:declare [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
             sh:prefix "skos" ],
-        [ sh:namespace "http://schema.org/"^^xsd:anyURI ;
-            sh:prefix "schema" ],
-        [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
-            sh:prefix "prov" ],
+        [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+            sh:prefix "rdfs" ],
         [ sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
             sh:prefix "linkml" ],
+        [ sh:namespace "http://schema.org/"^^xsd:anyURI ;
+            sh:prefix "schema" ],
         [ sh:namespace "https://w3id.org/synapse/amp-als/vocab/"^^xsd:anyURI ;
-            sh:prefix "als" ] ;
+            sh:prefix "als" ],
+        [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+            sh:prefix "prov" ] ;
     linkml:classes <https://w3id.org/synapse/amp-als/vocab/ALSFRSAssessment>,
         <https://w3id.org/synapse/amp-als/vocab/AdverseEvent>,
         <https://w3id.org/synapse/amp-als/vocab/AssessmentAdministration>,
@@ -245,7 +245,7 @@
         <https://w3id.org/synapse/amp-als/vocab/WithdrawalReasonEnum>,
         <https://w3id.org/synapse/amp-als/vocab/WorkflowEnum>,
         <https://w3id.org/synapse/amp-als/vocab/WorkingDistanceUnitEnum> ;
-    linkml:generation_date "2026-11-30T22:44:46"^^xsd:dateTime ;
+    linkml:generation_date "2026-12-07T23:34:14"^^xsd:dateTime ;
     linkml:id "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:imports "linkml:types"^^xsd:anyURI ;
     linkml:metamodel_version "1.7.0" ;
@@ -945,8 +945,8 @@
         <https://w3id.org/synapse/amp-als/vocab/visit__visitStatus>,
         <https://w3id.org/synapse/amp-als/vocab/visit__visitType> ;
     linkml:source_file "ALS.yaml" ;
-    linkml:source_file_date "2026-11-30T22:44:41"^^xsd:dateTime ;
-    linkml:source_file_size 407145 ;
+    linkml:source_file_date "2026-12-07T23:34:11"^^xsd:dateTime ;
+    linkml:source_file_size 407360 ;
     linkml:types <https://w3id.org/synapse/amp-als/vocab/boolean>,
         <https://w3id.org/synapse/amp-als/vocab/curie>,
         <https://w3id.org/synapse/amp-als/vocab/date>,
@@ -1236,6 +1236,8 @@
 <https://w3id.org/synapse/amp-als/vocab/Behavioral%20Variant%20FTD%20with%20Motor%20Neuron%20Disease%20%28bFTD-MND%29> linkml:description "Behavioral Variant FTD with Motor Neuron Disease (bFTD-MND)" .
 
 <https://w3id.org/synapse/amp-als/vocab/Benign> linkml:description "Benign variant" .
+
+<https://w3id.org/synapse/amp-als/vocab/BioSEND> linkml:description "BioSEND biospecimen repository." .
 
 <https://w3id.org/synapse/amp-als/vocab/BiologicalAnnotationsEnum> skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/BiologicalAnnotationsEnum"^^xsd:anyURI ;
@@ -1577,7 +1579,8 @@
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__globalSubjectId>,
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__nihguid>,
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__originalSubjectId>,
-        <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__sampleType> .
+        <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__sampleType>,
+        <https://w3id.org/synapse/amp-als/vocab/vendor> .
 
 <https://w3id.org/synapse/amp-als/vocab/Clinical_Site> linkml:description "Clinical research site" .
 
@@ -2941,6 +2944,8 @@
 
 <https://w3id.org/synapse/amp-als/vocab/PAXgene_RNA> linkml:description "PAXgene RNA tube" .
 
+<https://w3id.org/synapse/amp-als/vocab/PBMC> linkml:description "Peripheral blood mononuclear cells" .
+
 <https://w3id.org/synapse/amp-als/vocab/PBP> linkml:description "Progressive Bulbar Palsy" .
 
 <https://w3id.org/synapse/amp-als/vocab/PCR-Free> linkml:description "PCR-free library preparation" .
@@ -4276,7 +4281,7 @@
 <https://w3id.org/synapse/amp-als/vocab/bpm> dcterms:source "https://support.illumina.com/datafiles.html"^^xsd:anyURI ;
     linkml:description "A beaded pool manifest. Describe the SNP or probe content on a BeadChip or in an assay pool." .
 
-<https://w3id.org/synapse/amp-als/vocab/brain%20tissue> linkml:description "Brain tissue specimen" .
+<https://w3id.org/synapse/amp-als/vocab/brain%20tissue> linkml:description "Legacy spelling for brain tissue specimens" .
 
 <https://w3id.org/synapse/amp-als/vocab/brain_tissue> linkml:description "Brain tissue" .
 
@@ -7289,7 +7294,7 @@
 <https://w3id.org/synapse/amp-als/vocab/rmd> linkml:description "markdown document specific to r analyses" ;
     linkml:meaning "http://rmarkdown.rstudio.com/developer_document_templates.html"^^xsd:anyURI .
 
-<https://w3id.org/synapse/amp-als/vocab/rna> linkml:description "RNA specimen" .
+<https://w3id.org/synapse/amp-als/vocab/rna> linkml:description "Legacy RNA specimen value" .
 
 <https://w3id.org/synapse/amp-als/vocab/rnaCollected> a linkml:SlotDefinition ;
     dcterms:title "RNA Collected" ;
@@ -9366,6 +9371,7 @@
     linkml:description "Vendor, laboratory, or device that generated the data." ;
     linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/Abbvie%20Inc.>,
         <https://w3id.org/synapse/amp-als/vocab/Aural%20Analytics>,
+        <https://w3id.org/synapse/amp-als/vocab/BioSEND>,
         <https://w3id.org/synapse/amp-als/vocab/Broad>,
         <https://w3id.org/synapse/amp-als/vocab/Fujirebio>,
         <https://w3id.org/synapse/amp-als/vocab/ICON>,
@@ -11457,7 +11463,7 @@
         "Disease progression tracking data" .
 
 <https://w3id.org/synapse/amp-als/vocab/dna> dcterms:source "https://www.snapgene.com/guides/convert-genbank-files"^^xsd:anyURI ;
-    linkml:description "DNA specimen",
+    linkml:description "Legacy DNA specimen value",
         "Propietary SnapGene file format." .
 
 <https://w3id.org/synapse/amp-als/vocab/drug_administration> linkml:description "Drug administration and dosing data",
@@ -13804,11 +13810,11 @@
     dcterms:title "Sex" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:any_of [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/SexEnum> ],
-        [ a linkml:AnonymousSlotExpression ;
             linkml:range <https://w3id.org/synapse/amp-als/vocab/NotApplicableEnum> ],
         [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/UnknownEnum> ] ;
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/UnknownEnum> ],
+        [ a linkml:AnonymousSlotExpression ;
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/SexEnum> ] ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/sex"^^xsd:anyURI ;
     linkml:description "Biological sex of subject.",
         "Phenotypic expression of chromosomal makeup that defines a study subject as male, female, or other." ;
@@ -14408,7 +14414,7 @@
 
 <https://w3id.org/synapse/amp-als/vocab/tissue> a linkml:SlotDefinition ;
     dcterms:title "Tissue Type" ;
-    linkml:description "Tissue specimen (general)",
+    linkml:description "General tissue specimen",
         "Type of tissue from which the biospecimen was derived" ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/string> .
 
@@ -15147,7 +15153,8 @@
 
 <https://w3id.org/synapse/amp-als/vocab/BiospecimenTypeEnum> skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/BiospecimenTypeEnum"^^xsd:anyURI ;
-    linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/blood>,
+    linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/PBMC>,
+        <https://w3id.org/synapse/amp-als/vocab/blood>,
         <https://w3id.org/synapse/amp-als/vocab/brain%20tissue>,
         <https://w3id.org/synapse/amp-als/vocab/brain_tissue>,
         <https://w3id.org/synapse/amp-als/vocab/csf>,
@@ -15225,7 +15232,8 @@
     linkml:description """Clinical file that aggregates records across many subjects in a single file (e.g. a tabular assessment export or dataset-level CSV/TSV extract with one row per subject/visit), rather than one file per subject.
 """ ;
     linkml:is_a <https://w3id.org/synapse/amp-als/vocab/ClinicalFile> ;
-    linkml:mixins <https://w3id.org/synapse/amp-als/vocab/RecordSetFileMixin> ;
+    linkml:mixins <https://w3id.org/synapse/amp-als/vocab/RecordSetFileMixin>,
+        <https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> ;
     linkml:slot_usage [ ] ;
     linkml:slots <https://w3id.org/synapse/amp-als/vocab/administrationMode>,
         <https://w3id.org/synapse/amp-als/vocab/assessmentType>,
@@ -15258,8 +15266,11 @@
         <https://w3id.org/synapse/amp-als/vocab/repository>,
         <https://w3id.org/synapse/amp-als/vocab/site_of_onset>,
         <https://w3id.org/synapse/amp-als/vocab/species>,
+        <https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__biospecimenType>,
+        <https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__cellType>,
         <https://w3id.org/synapse/amp-als/vocab/studyPhase>,
         <https://w3id.org/synapse/amp-als/vocab/studyType>,
+        <https://w3id.org/synapse/amp-als/vocab/vendor>,
         <https://w3id.org/synapse/amp-als/vocab/viewName> .
 
 <https://w3id.org/synapse/amp-als/vocab/ClinicalTrialPhaseEnum> skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
@@ -17184,20 +17195,6 @@
         "Metadata files describing the speech dataset structure or variable definitions",
         "Metadata or manifest associated with biomarker data." .
 
-<https://w3id.org/synapse/amp-als/vocab/vendor> a linkml:SlotDefinition ;
-    dcterms:title "Vendor" ;
-    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
-    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/vendor"^^xsd:anyURI ;
-    linkml:description "Vendor, laboratory, or device that generated the data." ;
-    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/BiomarkerDataset>,
-        <https://w3id.org/synapse/amp-als/vocab/BiomarkerFile>,
-        <https://w3id.org/synapse/amp-als/vocab/SpeechDataset>,
-        <https://w3id.org/synapse/amp-als/vocab/SpeechFile> ;
-    linkml:multivalued true ;
-    linkml:owner <https://w3id.org/synapse/amp-als/vocab/SpeechFile> ;
-    linkml:range <https://w3id.org/synapse/amp-als/vocab/VendorEnum> ;
-    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/vendor"^^xsd:anyURI .
-
 <https://w3id.org/synapse/amp-als/vocab/2%2B> linkml:description "2+",
         "2+ (100 mg/dL)",
         "2+ (500 mg/dL)" .
@@ -17924,6 +17921,21 @@
     linkml:range <https://w3id.org/synapse/amp-als/vocab/StudyPhaseEnum> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/studyPhase"^^xsd:anyURI .
 
+<https://w3id.org/synapse/amp-als/vocab/vendor> a linkml:SlotDefinition ;
+    dcterms:title "Vendor" ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/vendor"^^xsd:anyURI ;
+    linkml:description "Vendor, laboratory, or device that generated the data." ;
+    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/BiomarkerDataset>,
+        <https://w3id.org/synapse/amp-als/vocab/BiomarkerFile>,
+        <https://w3id.org/synapse/amp-als/vocab/ClinicalFile>,
+        <https://w3id.org/synapse/amp-als/vocab/SpeechDataset>,
+        <https://w3id.org/synapse/amp-als/vocab/SpeechFile> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/synapse/amp-als/vocab/SpeechFile> ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/VendorEnum> ;
+    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/vendor"^^xsd:anyURI .
+
 <https://w3id.org/synapse/amp-als/vocab/BaseDataset_keywords> a linkml:SlotDefinition ;
     dcterms:title "Keywords" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
@@ -18276,18 +18288,6 @@
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__originalSubjectId>,
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__sampleType> .
 
-<https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> a linkml:ClassDefinition ;
-    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
-    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/biospecimenType>,
-        <https://w3id.org/synapse/amp-als/vocab/cellType> ;
-    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin"^^xsd:anyURI ;
-    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin"^^xsd:anyURI ;
-    linkml:description "Mixin for biospecimen and cell type attributes shared across biospecimen records and omic data" ;
-    linkml:mixin true ;
-    linkml:slot_usage [ ] ;
-    linkml:slots <https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__biospecimenType>,
-        <https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__cellType> .
-
 <https://w3id.org/synapse/amp-als/vocab/clinicalDomain> a linkml:SlotDefinition ;
     dcterms:title "Clinical Domain" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
@@ -18408,6 +18408,18 @@
         <https://w3id.org/synapse/amp-als/vocab/title>,
         <https://w3id.org/synapse/amp-als/vocab/vendor> .
 
+<https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> a linkml:ClassDefinition ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/biospecimenType>,
+        <https://w3id.org/synapse/amp-als/vocab/cellType> ;
+    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin"^^xsd:anyURI ;
+    linkml:description "Mixin for biospecimen and cell type attributes shared across biospecimen records and omic data" ;
+    linkml:mixin true ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__biospecimenType>,
+        <https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__cellType> .
+
 <https://w3id.org/synapse/amp-als/vocab/clinicalAssessment__assessmentDate> a linkml:SlotDefinition ;
     dcterms:title "Assessment Date" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
@@ -18467,45 +18479,6 @@
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__nihguid>,
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__originalSubjectId>,
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__sampleType> .
-
-<https://w3id.org/synapse/amp-als/vocab/ClinicalFile> a linkml:ClassDefinition ;
-    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
-    linkml:abstract true ;
-    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/dataType>,
-        <https://w3id.org/synapse/amp-als/vocab/datasetReference> ;
-    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/ClinicalFile"^^xsd:anyURI ;
-    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/ClinicalFile"^^xsd:anyURI ;
-    linkml:description """Abstract base for files containing clinical data such as assessments, visits, treatments, or medical history. Shared by the aggregate (ClinicalRecordSetFile) and individual (ClinicalFileSetFile) variants below.
-""" ;
-    linkml:is_a <https://w3id.org/synapse/amp-als/vocab/BaseFile> ;
-    linkml:mixins <https://w3id.org/synapse/amp-als/vocab/ClinicalFileMixin> ;
-    linkml:slot_usage [ ] ;
-    linkml:slots <https://w3id.org/synapse/amp-als/vocab/administrationMode>,
-        <https://w3id.org/synapse/amp-als/vocab/assessmentType>,
-        <https://w3id.org/synapse/amp-als/vocab/baseFile__title>,
-        <https://w3id.org/synapse/amp-als/vocab/citation>,
-        <https://w3id.org/synapse/amp-als/vocab/clinicalDomain>,
-        <https://w3id.org/synapse/amp-als/vocab/clinicalFileMixin__visitType>,
-        <https://w3id.org/synapse/amp-als/vocab/clinicalFile__dataType>,
-        <https://w3id.org/synapse/amp-als/vocab/clinicalFile__datasetReference>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
-        <https://w3id.org/synapse/amp-als/vocab/contributor>,
-        <https://w3id.org/synapse/amp-als/vocab/creator>,
-        <https://w3id.org/synapse/amp-als/vocab/curationLevel>,
-        <https://w3id.org/synapse/amp-als/vocab/description>,
-        <https://w3id.org/synapse/amp-als/vocab/diseaseMixin__disease>,
-        <https://w3id.org/synapse/amp-als/vocab/diseaseMixin__diseaseSubtype>,
-        <https://w3id.org/synapse/amp-als/vocab/fileAnnotationsMixin__analysisTypes>,
-        <https://w3id.org/synapse/amp-als/vocab/fileFormat>,
-        <https://w3id.org/synapse/amp-als/vocab/keywords>,
-        <https://w3id.org/synapse/amp-als/vocab/repository>,
-        <https://w3id.org/synapse/amp-als/vocab/site_of_onset>,
-        <https://w3id.org/synapse/amp-als/vocab/species>,
-        <https://w3id.org/synapse/amp-als/vocab/studyPhase> .
 
 <https://w3id.org/synapse/amp-als/vocab/FACSPopulation> a linkml:SlotDefinition ;
     dcterms:title "FACS Population" ;
@@ -18837,6 +18810,46 @@
         <https://w3id.org/synapse/amp-als/vocab/vendor>,
         <https://w3id.org/synapse/amp-als/vocab/viewName> .
 
+<https://w3id.org/synapse/amp-als/vocab/ClinicalFile> a linkml:ClassDefinition ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    linkml:abstract true ;
+    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/dataType>,
+        <https://w3id.org/synapse/amp-als/vocab/datasetReference> ;
+    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/ClinicalFile"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/ClinicalFile"^^xsd:anyURI ;
+    linkml:description """Abstract base for files containing clinical data such as assessments, visits, treatments, or medical history. Shared by the aggregate (ClinicalRecordSetFile) and individual (ClinicalFileSetFile) variants below.
+""" ;
+    linkml:is_a <https://w3id.org/synapse/amp-als/vocab/BaseFile> ;
+    linkml:mixins <https://w3id.org/synapse/amp-als/vocab/ClinicalFileMixin> ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/synapse/amp-als/vocab/administrationMode>,
+        <https://w3id.org/synapse/amp-als/vocab/assessmentType>,
+        <https://w3id.org/synapse/amp-als/vocab/baseFile__title>,
+        <https://w3id.org/synapse/amp-als/vocab/citation>,
+        <https://w3id.org/synapse/amp-als/vocab/clinicalDomain>,
+        <https://w3id.org/synapse/amp-als/vocab/clinicalFileMixin__visitType>,
+        <https://w3id.org/synapse/amp-als/vocab/clinicalFile__dataType>,
+        <https://w3id.org/synapse/amp-als/vocab/clinicalFile__datasetReference>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
+        <https://w3id.org/synapse/amp-als/vocab/contributor>,
+        <https://w3id.org/synapse/amp-als/vocab/creator>,
+        <https://w3id.org/synapse/amp-als/vocab/curationLevel>,
+        <https://w3id.org/synapse/amp-als/vocab/description>,
+        <https://w3id.org/synapse/amp-als/vocab/diseaseMixin__disease>,
+        <https://w3id.org/synapse/amp-als/vocab/diseaseMixin__diseaseSubtype>,
+        <https://w3id.org/synapse/amp-als/vocab/fileAnnotationsMixin__analysisTypes>,
+        <https://w3id.org/synapse/amp-als/vocab/fileFormat>,
+        <https://w3id.org/synapse/amp-als/vocab/keywords>,
+        <https://w3id.org/synapse/amp-als/vocab/repository>,
+        <https://w3id.org/synapse/amp-als/vocab/site_of_onset>,
+        <https://w3id.org/synapse/amp-als/vocab/species>,
+        <https://w3id.org/synapse/amp-als/vocab/studyPhase>,
+        <https://w3id.org/synapse/amp-als/vocab/vendor> .
+
 <https://w3id.org/synapse/amp-als/vocab/OmicFile> a linkml:ClassDefinition ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:abstract true ;
@@ -18955,28 +18968,6 @@
     linkml:range <https://w3id.org/synapse/amp-als/vocab/integer> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/participant_count"^^xsd:anyURI .
 
-<https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__biospecimenType> a linkml:SlotDefinition ;
-    dcterms:title "Biospecimen Type" ;
-    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
-    skos:prefLabel "biospecimenType" ;
-    linkml:description "Type of biological specimen(s)." ;
-    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> ;
-    linkml:multivalued true ;
-    linkml:owner <https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> ;
-    linkml:range <https://w3id.org/synapse/amp-als/vocab/BiospecimenTypeEnum> ;
-    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/biospecimenType"^^xsd:anyURI .
-
-<https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__cellType> a linkml:SlotDefinition ;
-    dcterms:title "Cell Type" ;
-    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
-    skos:prefLabel "cellType" ;
-    linkml:description "Type of cell or cell line used." ;
-    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> ;
-    linkml:multivalued true ;
-    linkml:owner <https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> ;
-    linkml:range <https://w3id.org/synapse/amp-als/vocab/CellTypeEnum> ;
-    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/cellType"^^xsd:anyURI .
-
 <https://w3id.org/synapse/amp-als/vocab/ClinicalDataset> a linkml:ClassDefinition ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:attributes <https://w3id.org/synapse/amp-als/vocab/assessmentTypes>,
@@ -19057,6 +19048,28 @@
     linkml:owner <https://w3id.org/synapse/amp-als/vocab/BaseFile> ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/keywords"^^xsd:anyURI .
+
+<https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__biospecimenType> a linkml:SlotDefinition ;
+    dcterms:title "Biospecimen Type" ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    skos:prefLabel "biospecimenType" ;
+    linkml:description "Type of biological specimen(s)." ;
+    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/BiospecimenTypeEnum> ;
+    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/biospecimenType"^^xsd:anyURI .
+
+<https://w3id.org/synapse/amp-als/vocab/specimenTypeMixin__cellType> a linkml:SlotDefinition ;
+    dcterms:title "Cell Type" ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    skos:prefLabel "cellType" ;
+    linkml:description "Type of cell or cell line used." ;
+    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> ;
+    linkml:multivalued true ;
+    linkml:owner <https://w3id.org/synapse/amp-als/vocab/SpecimenTypeMixin> ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/CellTypeEnum> ;
+    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/cellType"^^xsd:anyURI .
 
 <https://w3id.org/synapse/amp-als/vocab/studyType> a linkml:SlotDefinition ;
     dcterms:title "Study Type" ;

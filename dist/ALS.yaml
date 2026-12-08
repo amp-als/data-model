@@ -760,12 +760,26 @@ enums:
         description: Blood sample
       plasma:
         description: Blood plasma
+      PBMC:
+        description: Peripheral blood mononuclear cells
       serum:
         description: Blood serum
       csf:
         description: Cerebrospinal fluid
+      dna:
+        description: Legacy DNA specimen value
+      rna:
+        description: Legacy RNA specimen value
+      urine:
+        description: Urine specimen
+      saliva:
+        description: Saliva specimen
+      tissue:
+        description: General tissue specimen
       brain_tissue:
         description: Brain tissue
+      brain tissue:
+        description: Legacy spelling for brain tissue specimens
       spinal_cord:
         description: Spinal cord tissue
       muscle:
@@ -780,18 +794,6 @@ enums:
         description: biological specimens sourced directly from living tissues or organs (e.g., biopsies, blood) and disaggregated into viable cells
       unknown:
         description: Biospecimen type unknown
-      brain tissue:
-        description: Brain tissue specimen
-      rna:
-        description: RNA specimen
-      dna:
-        description: DNA specimen
-      urine:
-        description: Urine specimen
-      saliva:
-        description: Saliva specimen
-      tissue:
-        description: Tissue specimen (general)
   SiteOfOnsetEnum:
     description: Site of disease onset
     permissible_values:
@@ -5104,6 +5106,8 @@ enums:
         description: AbbVie laboratory that generated Olink HT data.
       Aural Analytics:
         description: Aural Analytics digital speech data platform.
+      BioSEND:
+        description: BioSEND biospecimen repository.
       Broad:
         description: Broad Institute biomarker data vendor.
       Fujirebio:
@@ -7475,6 +7479,7 @@ classes:
 
     slots:
       - fileFormat
+      - vendor
       - assessmentType
       - administrationMode
       - site_of_onset
@@ -7494,7 +7499,7 @@ classes:
         required: false
   ClinicalRecordSetFile:
     is_a: ClinicalFile
-    mixins: [RecordSetFileMixin]
+    mixins: [RecordSetFileMixin, SpecimenTypeMixin]
     description: >
       Clinical file that aggregates records across many subjects in a single file (e.g. a tabular assessment export or dataset-level CSV/TSV extract with one row per subject/visit), rather than one file per subject.
 

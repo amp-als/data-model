@@ -605,12 +605,26 @@ enums:
         description: Blood sample
       plasma:
         description: Blood plasma
+      PBMC:
+        description: Peripheral blood mononuclear cells
       serum:
         description: Blood serum
       csf:
         description: Cerebrospinal fluid
+      dna:
+        description: Legacy DNA specimen value
+      rna:
+        description: Legacy RNA specimen value
+      urine:
+        description: Urine specimen
+      saliva:
+        description: Saliva specimen
+      tissue:
+        description: General tissue specimen
       brain_tissue:
         description: Brain tissue
+      brain tissue:
+        description: Legacy spelling for brain tissue specimens
       spinal_cord:
         description: Spinal cord tissue
       muscle:

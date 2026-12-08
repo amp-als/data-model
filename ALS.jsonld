@@ -28,6 +28,8 @@
     }, {
       "@id" : "bts:fileFormat"
     }, {
+      "@id" : "bts:vendor"
+    }, {
       "@id" : "bts:assessmentType"
     }, {
       "@id" : "bts:administrationMode"
@@ -6002,6 +6004,8 @@
       "@id" : "bts:AbbvieInc."
     }, {
       "@id" : "bts:AuralAnalytics"
+    }, {
+      "@id" : "bts:BioSEND"
     }, {
       "@id" : "bts:Broad"
     }, {
@@ -15007,6 +15011,17 @@
     "sms:displayName" : "JHU",
     "sms:required" : "sms:false"
   }, {
+    "@id" : "bts:urine",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "urine",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "urine",
+    "sms:required" : "sms:false"
+  }, {
     "@id" : "bts:BA9",
     "@type" : "rdfs:Class",
     "rdfs:comment" : "TBD",
@@ -16028,6 +16043,17 @@
       "@id" : "http://schema.biothings.io/"
     },
     "sms:displayName" : "sprays",
+    "sms:required" : "sms:false"
+  }, {
+    "@id" : "bts:rna",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "rna",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "rna",
     "sms:required" : "sms:false"
   }, {
     "@id" : "bts:IlluminaNovaSeqX",
@@ -19143,6 +19169,17 @@
     "sms:displayName" : "proteomics_analysis",
     "sms:required" : "sms:false"
   }, {
+    "@id" : "bts:braintissue",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "braintissue",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "brain tissue",
+    "sms:required" : "sms:false"
+  }, {
     "@id" : "bts:splice_variants",
     "@type" : "rdfs:Class",
     "rdfs:comment" : "TBD",
@@ -20067,6 +20104,17 @@
     "sms:displayName" : "MEAN DELAYED STORY RECALL SCORE",
     "sms:required" : "sms:false"
   }, {
+    "@id" : "bts:PBMC",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "PBMC",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "PBMC",
+    "sms:required" : "sms:false"
+  }, {
     "@id" : "bts:FamilyhistoryofALS,Dementia(NOS),andFTD.Obligatecarrier.",
     "@type" : "rdfs:Class",
     "rdfs:comment" : "TBD",
@@ -20540,6 +20588,17 @@
     "sms:displayName" : "Huntington's Disease-like (HDL) Syndrome",
     "sms:required" : "sms:false"
   }, {
+    "@id" : "bts:BioSEND",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "BioSEND",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "BioSEND",
+    "sms:required" : "sms:false"
+  }, {
     "@id" : "bts:Large",
     "@type" : "rdfs:Class",
     "rdfs:comment" : "TBD",
@@ -20571,6 +20630,17 @@
       "@id" : "http://schema.biothings.io/"
     },
     "sms:displayName" : "Lack_of_Efficacy",
+    "sms:required" : "sms:false"
+  }, {
+    "@id" : "bts:saliva",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "saliva",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "saliva",
     "sms:required" : "sms:false"
   }, {
     "@id" : "bts:sorbitoldehydrogenaseactivitylevelassay",
@@ -26181,6 +26251,17 @@
       "@id" : "http://schema.biothings.io/"
     },
     "sms:displayName" : "FTLD-TDP",
+    "sms:required" : "sms:false"
+  }, {
+    "@id" : "bts:tissue",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "tissue",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "tissue",
     "sms:required" : "sms:false"
   }, {
     "@id" : "bts:ALSUMN-Predominant",

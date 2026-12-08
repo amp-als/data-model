@@ -336,31 +336,6 @@ enums:
       other:
         description: Other organ
 
-  BiospecimenTypeEnum:
-    permissible_values:
-      primary cell culture:
-        description: Cells cultured directly from tissue
-      brain tissue:
-        description: Brain tissue specimen
-      blood:
-        description: Whole blood specimen
-      serum:
-        description: Blood serum specimen
-      plasma:
-        description: Blood plasma specimen
-      csf:
-        description: Cerebrospinal fluid specimen
-      rna:
-        description: RNA specimen
-      dna:
-        description: DNA specimen
-      urine:
-        description: Urine specimen
-      saliva:
-        description: Saliva specimen
-      tissue:
-        description: Tissue specimen (general)
-
   CollectionMethodEnum:
     permissible_values:
       Venipuncture:

@@ -1083,6 +1083,34 @@
       "title": "URL",
       "type": "array"
     },
+    "vendor": {
+      "description": "Vendor, laboratory, or device that generated the data.",
+      "items": {
+        "description": "Vendor, laboratory, or device that generated the data.",
+        "title": "Vendor",
+        "type": "string",
+        "anyOf": [
+          {
+            "enum": [
+              "Abbvie Inc.",
+              "Aural Analytics",
+              "BioSEND",
+              "Broad",
+              "Fujirebio",
+              "ICON",
+              "JHU",
+              "Protavio",
+              "Somalogic"
+            ]
+          },
+          {
+            "const": ""
+          }
+        ]
+      },
+      "title": "Vendor",
+      "type": "array"
+    },
     "visitType": {
       "description": "Type of clinical visit (baseline, follow-up, etc.)",
       "items": {

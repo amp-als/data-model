@@ -73,11 +73,10 @@ Representative resolutions (any schema in `json-schemas/` is valid, not just the
 | `omic` | `OmicDataset.json` | `OmicFileNested.json` |
 | `geo` | `GEODataset.json` | `GEOFileNested.json` |
 | `sra` | `SRADataset.json` | `SRAFileNested.json` |
-| `speech` | `SpeechDataset.json` | `SpeechFile.json`¹ |
+| `speech` | `SpeechDataset.json` | `SpeechFileNested.json` |
 | `Dataset` / `File` (default) | `Dataset.json` | `FileNested.json` |
 
-¹ File templates use the `{Type}Nested.json` wrapper when it exists, falling back to the plain
-`{Type}.json` — Speech has no nested wrapper yet.
+Every generated file schema has a corresponding `{Type}Nested.json` wrapper.
 
 ## Automatic `$schema` Injection
 
@@ -120,9 +119,8 @@ The `*Nested.json` wrapper schemas exist because file-level templates have two e
 - `GEOFileNested.json` -> references `GEOFile.json`
 - `SRAFileNested.json` -> references `SRAFile.json`
 
-These wrappers are located in `json-schemas/` alongside the base schemas. `SpeechFile` has no
-nested wrapper yet, so Speech file templates fall back to the plain `SpeechFile.json` (see the
-Schema Mapping footnote above).
+These wrappers are generated in `json-schemas/` alongside their base schemas by the
+`NestedSchemas` Makefile target (and therefore by `make all`).
 
 ## Empty String Handling
 

@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft-07/schema","title":"Nested SpeechFile annotations","description":"Wrapper for annotation templates where SpeechFile properties are nested under synapse ID -> filename","type":"object","properties":{"$schema":{"type":"string"}},"additionalProperties":{"type":"object","additionalProperties":{"$ref":"SpeechFile.json"}}}

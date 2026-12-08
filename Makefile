@@ -1,4 +1,18 @@
-all: ALS.jsonld dist/ALS.yaml ALS.ttl Dataset ClinicalDataset OmicDataset BiomarkerDataset File ClinicalFile ClinicalRecordSetFile ClinicalFileSetFile OmicFile OmicRecordSetFile OmicFileSetFile BiomarkerFile GEODataset GEOFile SRADataset SRAFile SpeechDataset SpeechFile MetadataSchema
+FILE_SCHEMA_TYPES = File ClinicalFile ClinicalRecordSetFile ClinicalFileSetFile OmicFile OmicRecordSetFile OmicFileSetFile BiomarkerFile GEOFile SRAFile SpeechFile
+
+all: ALS.jsonld dist/ALS.yaml ALS.ttl Dataset ClinicalDataset OmicDataset BiomarkerDataset $(FILE_SCHEMA_TYPES) NestedSchemas GEODataset GEOFile SRADataset SRAFile SpeechDataset SpeechFile MetadataSchema
+
+NestedSchemas: $(addsuffix Nested,$(FILE_SCHEMA_TYPES))
+
+# Generate JSON Language Server wrappers for every file schema. File annotation
+# templates nest properties under synapse ID -> filename, while the concrete
+# schemas describe only the innermost annotation object.
+define GENERATE_NESTED_FILE_SCHEMA
+$(1)Nested: $(1)
+	@printf '%s\n' '{"$$$$schema":"https://json-schema.org/draft-07/schema","title":"Nested $(1) annotations","description":"Wrapper for annotation templates where $(1) properties are nested under synapse ID -> filename","type":"object","properties":{"$$$$schema":{"type":"string"}},"additionalProperties":{"type":"object","additionalProperties":{"$$$$ref":"$(1).json"}}}' > json-schemas/$(1)Nested.json
+	@echo "--- Saved json-schemas/$(1)Nested.json ---"
+endef
+$(foreach schema,$(FILE_SCHEMA_TYPES),$(eval $(call GENERATE_NESTED_FILE_SCHEMA,$(schema))))
 
 ALS.jsonld: dist/ALS.yaml
 	bb ./retold/retold as-jsonld --dir modules --out ALS.jsonld
@@ -76,7 +90,7 @@ File:
 
 ClinicalFile:
 	yq '.slots |= with_entries(select(.value.in_subset[] == "portal"))' modules/shared/props.yaml > relevant_props.yaml
-	yq ea '. as $$item ireduce ({}; . * $$item )' modules/reference/data-types.yaml modules/reference/file-formats.yaml modules/reference/species.yaml modules/governance/portals.yaml modules/shared/common-enums.yaml > relevant_enums.yaml
+	yq ea '. as $$item ireduce ({}; . * $$item )' modules/reference/data-types.yaml modules/reference/file-formats.yaml modules/reference/species.yaml modules/reference/vendors.yaml modules/governance/portals.yaml modules/shared/common-enums.yaml > relevant_enums.yaml
 	yq ea '. as $$item ireduce ({}; . * $$item )' header.yaml relevant_props.yaml relevant_enums.yaml modules/base/BaseFile.yaml modules/mixins/CommonMixins.yaml modules/mixins/FileMixins.yaml modules/clinical/domains.yaml modules/clinical/data-types.yaml modules/clinical/assessment-types.yaml modules/clinical/visits.yaml modules/clinical/study-phase.yaml modules/shared/annotations.yaml modules/shared/analysis-methods.yaml modules/entities/ClinicalAssessment.yaml modules/clinical/administration.yaml modules/datasets/ClinicalFile.yaml > temp.yaml
 	gen-json-schema --inline --no-metadata --title-from=title --not-closed temp.yaml > tmp.json
 	NODE_OPTIONS=--no-warnings json-dereference -s tmp.json -o tmp.json
@@ -89,7 +103,7 @@ ClinicalFile:
 # classes are defined in modules/datasets/ClinicalFile.yaml, already merged above.
 ClinicalRecordSetFile:
 	yq '.slots |= with_entries(select(.value.in_subset[] == "portal"))' modules/shared/props.yaml > relevant_props.yaml
-	yq ea '. as $$item ireduce ({}; . * $$item )' modules/reference/data-types.yaml modules/reference/file-formats.yaml modules/reference/species.yaml modules/governance/portals.yaml modules/shared/common-enums.yaml > relevant_enums.yaml
+	yq ea '. as $$item ireduce ({}; . * $$item )' modules/reference/data-types.yaml modules/reference/file-formats.yaml modules/reference/species.yaml modules/reference/vendors.yaml modules/governance/portals.yaml modules/shared/common-enums.yaml > relevant_enums.yaml
 	yq ea '. as $$item ireduce ({}; . * $$item )' header.yaml relevant_props.yaml relevant_enums.yaml modules/base/BaseFile.yaml modules/mixins/CommonMixins.yaml modules/mixins/FileMixins.yaml modules/clinical/domains.yaml modules/clinical/data-types.yaml modules/clinical/assessment-types.yaml modules/clinical/visits.yaml modules/clinical/study-phase.yaml modules/shared/annotations.yaml modules/shared/analysis-methods.yaml modules/entities/ClinicalAssessment.yaml modules/clinical/administration.yaml modules/datasets/ClinicalFile.yaml > temp.yaml
 	gen-json-schema --inline --no-metadata --title-from=title --not-closed temp.yaml > tmp.json
 	NODE_OPTIONS=--no-warnings json-dereference -s tmp.json -o tmp.json
@@ -99,7 +113,7 @@ ClinicalRecordSetFile:
 
 ClinicalFileSetFile:
 	yq '.slots |= with_entries(select(.value.in_subset[] == "portal"))' modules/shared/props.yaml > relevant_props.yaml
-	yq ea '. as $$item ireduce ({}; . * $$item )' modules/reference/data-types.yaml modules/reference/sample-types.yaml modules/reference/file-formats.yaml modules/reference/species.yaml modules/governance/portals.yaml modules/shared/common-enums.yaml > relevant_enums.yaml
+	yq ea '. as $$item ireduce ({}; . * $$item )' modules/reference/data-types.yaml modules/reference/sample-types.yaml modules/reference/file-formats.yaml modules/reference/species.yaml modules/reference/vendors.yaml modules/governance/portals.yaml modules/shared/common-enums.yaml > relevant_enums.yaml
 	yq ea '. as $$item ireduce ({}; . * $$item )' header.yaml relevant_props.yaml relevant_enums.yaml modules/base/BaseFile.yaml modules/mixins/CommonMixins.yaml modules/mixins/FileMixins.yaml modules/clinical/domains.yaml modules/clinical/data-types.yaml modules/clinical/assessment-types.yaml modules/clinical/visits.yaml modules/clinical/study-phase.yaml modules/shared/annotations.yaml modules/shared/analysis-methods.yaml modules/entities/ClinicalAssessment.yaml modules/clinical/administration.yaml modules/datasets/ClinicalFile.yaml > temp.yaml
 	gen-json-schema --inline --no-metadata --title-from=title --not-closed temp.yaml > tmp.json
 	NODE_OPTIONS=--no-warnings json-dereference -s tmp.json -o tmp.json

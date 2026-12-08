@@ -1,12 +1,1 @@
-{
-  "$schema": "https://json-schema.org/draft-07/schema",
-  "title": "Nested GEO File Annotations",
-  "description": "Wrapper for annotation templates where GEOFile properties are nested under synID -> filename",
-  "type": "object",
-  "additionalProperties": {
-    "type": "object",
-    "additionalProperties": {
-      "$ref": "GEOFile.json"
-    }
-  }
-}
+{"$schema":"https://json-schema.org/draft-07/schema","title":"Nested GEOFile annotations","description":"Wrapper for annotation templates where GEOFile properties are nested under synapse ID -> filename","type":"object","properties":{"$schema":{"type":"string"}},"additionalProperties":{"type":"object","additionalProperties":{"$ref":"GEOFile.json"}}}

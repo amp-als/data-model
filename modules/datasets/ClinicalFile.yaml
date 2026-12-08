@@ -14,6 +14,7 @@ classes:
       and individual (ClinicalFileSetFile) variants below.
     slots:
       - fileFormat
+      - vendor
       - assessmentType
       - administrationMode
       - site_of_onset
@@ -34,7 +35,7 @@ classes:
 
   ClinicalRecordSetFile:
     is_a: ClinicalFile
-    mixins: [RecordSetFileMixin]
+    mixins: [RecordSetFileMixin, SpecimenTypeMixin]
     description: >
       Clinical file that aggregates records across many subjects in a single file
       (e.g. a tabular assessment export or dataset-level CSV/TSV extract with one

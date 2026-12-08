@@ -246,6 +246,84 @@
       "title": "Assessment Type",
       "type": "array"
     },
+    "biospecimenType": {
+      "description": "Type of biological specimen(s).",
+      "items": {
+        "description": "",
+        "title": "BiospecimenTypeEnum",
+        "type": "string",
+        "anyOf": [
+          {
+            "enum": [
+              "blood",
+              "plasma",
+              "PBMC",
+              "serum",
+              "csf",
+              "dna",
+              "rna",
+              "urine",
+              "saliva",
+              "tissue",
+              "brain_tissue",
+              "brain tissue",
+              "spinal_cord",
+              "muscle",
+              "fibroblast",
+              "ipsc",
+              "motor_neuron",
+              "primary cell culture",
+              "unknown"
+            ]
+          },
+          {
+            "const": ""
+          }
+        ]
+      },
+      "title": "Biospecimen Type",
+      "type": "array"
+    },
+    "cellType": {
+      "description": "Type of cell or cell line used.",
+      "items": {
+        "description": "Type of cell or cell line",
+        "title": "CellTypeEnum",
+        "type": "string",
+        "anyOf": [
+          {
+            "enum": [
+              "motor_neuron",
+              "neurons",
+              "NeuN+ neurons",
+              "astrocytes",
+              "astrocyte",
+              "microglia",
+              "oligodendrocyte lineage cells",
+              "oligodendrocyte",
+              "other glia",
+              "whole_blood",
+              "pbmc",
+              "fibroblasts",
+              "fibroblast",
+              "iPSC",
+              "primary_cell",
+              "immortalized_cell_line",
+              "stem_cell",
+              "differentiated_cell",
+              "organoid",
+              "unknown",
+              "other"
+            ]
+          },
+          {
+            "const": ""
+          }
+        ]
+      },
+      "title": "Cell Type",
+      "type": "array"
+    },
     "citation": {
       "description": "Citation (e.g. doi) that usage of data or resource should be cited with.",
       "items": {
@@ -1141,6 +1219,34 @@
         "type": "string"
       },
       "title": "URL",
+      "type": "array"
+    },
+    "vendor": {
+      "description": "Vendor, laboratory, or device that generated the data.",
+      "items": {
+        "description": "Vendor, laboratory, or device that generated the data.",
+        "title": "Vendor",
+        "type": "string",
+        "anyOf": [
+          {
+            "enum": [
+              "Abbvie Inc.",
+              "Aural Analytics",
+              "BioSEND",
+              "Broad",
+              "Fujirebio",
+              "ICON",
+              "JHU",
+              "Protavio",
+              "Somalogic"
+            ]
+          },
+          {
+            "const": ""
+          }
+        ]
+      },
+      "title": "Vendor",
       "type": "array"
     },
     "viewName": {
