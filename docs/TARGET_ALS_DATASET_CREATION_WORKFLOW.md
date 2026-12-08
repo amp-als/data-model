@@ -140,7 +140,7 @@ The mapping system only fills fields that exist in the **OmicFile schema** (whic
 - `diseaseSubtype` - Multi-valued disease subtypes (BaseFile)
 - `originalSubjectId` - Subject identifier (OmicFileMixin)
 - `originalSampleId` - Sample identifier (OmicFileMixin)
-- `biospecimenType` - Tissue/sample types (OmicFileMixin)
+- `biospecimenType` - Tissue/sample types (SpecimenTypeMixin; available on OmicFileSetFile, BiomarkerFile, and ClinicalRecordSetFile)
 - `platform` - Sequencing platform (OmicFile)
 - `libraryLayout` - Single/paired-end (OmicFileMixin)
 - `libraryPreparationMethod` - Library prep kit (OmicFileMixin)

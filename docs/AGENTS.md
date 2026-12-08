@@ -25,6 +25,13 @@
 - Before PR: run `make -B`, regenerate affected schemas, and run `schematic schema convert ALS.jsonld`.
 - For mapping changes, validate with representative input against the updated schema output.
 
+## Monthly Data-Model Change Reports
+- Whenever the data model changes, the corresponding documentation must be updated in the same change. This includes affected README, workflow, schema, or feature documentation where applicable.
+- Every data-model change must be documented in a month-specific report under `docs/data-model-changes/`, named `DATA_MODEL_CHANGES_<MONTH>_<YEAR>.md` (for example, `docs/data-model-changes/DATA_MODEL_CHANGES_DECEMBER_2026.md`).
+- If the report for the current month already exists, append the new changes to that file rather than creating a second report.
+- If it does not exist, create it and include the date or period, affected source modules, generated artifacts, rationale, and verification commands.
+- Update README or other documentation indexes when a new monthly report is created. Keep prior monthly reports unchanged as historical records.
+
 ## Commit & Pull Request Guidelines
 - Follow existing commit style from history: concise, imperative summaries, commonly prefixed with `feat:` or `fix:`.
 - Keep commits focused (schema change + regenerated artifacts + docs together when applicable).

@@ -688,7 +688,12 @@ canonical field while the pulled-from-Synapse annotations contribute the *old* o
 
 Add one entry **every time you rename/remove/retype a slot** in `modules/**`. The
 current map mirrors the changes in
-[`DATA_MODEL_CHANGES_JULY_2026.md`](DATA_MODEL_CHANGES_JULY_2026.md).
+[`data-model-changes/DATA_MODEL_CHANGES_JULY_2026.md`](data-model-changes/DATA_MODEL_CHANGES_JULY_2026.md),
+[`data-model-changes/DATA_MODEL_CHANGES_AUGUST_2026.md`](data-model-changes/DATA_MODEL_CHANGES_AUGUST_2026.md),
+[`data-model-changes/DATA_MODEL_CHANGES_SEPTEMBER_2026.md`](data-model-changes/DATA_MODEL_CHANGES_SEPTEMBER_2026.md),
+[`data-model-changes/DATA_MODEL_CHANGES_OCTOBER_2026.md`](data-model-changes/DATA_MODEL_CHANGES_OCTOBER_2026.md),
+[`data-model-changes/DATA_MODEL_CHANGES_NOVEMBER_2026.md`](data-model-changes/DATA_MODEL_CHANGES_NOVEMBER_2026.md), and
+[`data-model-changes/DATA_MODEL_CHANGES_DECEMBER_2026.md`](data-model-changes/DATA_MODEL_CHANGES_DECEMBER_2026.md).
 
 Applied automatically during `update` phase 1 — no flag required. Override the path
 with `--field-migrations PATH`, the `field_migrations:` key under `directories:` in

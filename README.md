@@ -588,7 +588,14 @@ The repository includes automated testing that:
 
 ## Recent Schema Changes
 
-For a full chronological change log, see [`docs/DATA_MODEL_CHANGES_JULY_2026.md`](docs/DATA_MODEL_CHANGES_JULY_2026.md).
+For the chronological change logs, see the monthly reports in [`docs/data-model-changes/`](docs/data-model-changes/), including [`July 2026`](docs/data-model-changes/DATA_MODEL_CHANGES_JULY_2026.md), [`August 2026`](docs/data-model-changes/DATA_MODEL_CHANGES_AUGUST_2026.md), [`September 2026`](docs/data-model-changes/DATA_MODEL_CHANGES_SEPTEMBER_2026.md), [`October 2026`](docs/data-model-changes/DATA_MODEL_CHANGES_OCTOBER_2026.md), [`November 2026`](docs/data-model-changes/DATA_MODEL_CHANGES_NOVEMBER_2026.md), and [`December 2026`](docs/data-model-changes/DATA_MODEL_CHANGES_DECEMBER_2026.md).
+
+### December 2026 — BioSEND Clinical Catalog and File-Schema Updates
+
+See [`docs/data-model-changes/DATA_MODEL_CHANGES_DECEMBER_2026.md`](docs/data-model-changes/DATA_MODEL_CHANGES_DECEMBER_2026.md)
+for the complete change summary. Highlights include clinical `vendor` support, aggregate
+clinical biospecimen fields, the canonical `BioSEND` and `PBMC` values, and centralized
+nested-schema generation.
 
 ### July 2026 — GEO/SRA Schema Addition
 
@@ -684,7 +691,7 @@ The primary focus of this work was eliminating duplicate field definitions and e
 
 ### July 2026 — Enum & Attribute Consolidation
 
-See [`docs/DATA_MODEL_CHANGES_JULY_2026.md`](docs/DATA_MODEL_CHANGES_JULY_2026.md) §1–12 for full details. Highlights:
+See [`docs/data-model-changes/DATA_MODEL_CHANGES_JULY_2026.md`](docs/data-model-changes/DATA_MODEL_CHANGES_JULY_2026.md) §1–12 for full details. Highlights:
 
 - **`CurationLevelEnum`** unified from two divergent definitions into `common-enums.yaml`; `processingLevel` attribute merged into `curationLevel`
 - **`libraryStrategy` removed** — consolidated into `assay`; `modules/omics/library-strategy.yaml` deleted

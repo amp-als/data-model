@@ -1,6 +1,6 @@
 # Data Model Changes — July 2026
 
-This document tracks all data model changes made during the week of July 7–9, 2026. Changes are organized by theme.
+This document tracks data model changes and related schema-generation updates. Changes are organized by theme.
 
 ---
 

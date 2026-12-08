@@ -118,6 +118,12 @@ The `*Nested.json` wrapper schemas exist because file-level templates have two e
 - `OmicFileNested.json` -> references `OmicFile.json`
 - `GEOFileNested.json` -> references `GEOFile.json`
 - `SRAFileNested.json` -> references `SRAFile.json`
+- `ClinicalRecordSetFileNested.json` -> references `ClinicalRecordSetFile.json`
+- `ClinicalFileSetFileNested.json` -> references `ClinicalFileSetFile.json`
+- `OmicRecordSetFileNested.json` -> references `OmicRecordSetFile.json`
+- `OmicFileSetFileNested.json` -> references `OmicFileSetFile.json`
+- `BiomarkerFileNested.json` -> references `BiomarkerFile.json`
+- `SpeechFileNested.json` -> references `SpeechFile.json`
 
 These wrappers are generated in `json-schemas/` alongside their base schemas by the
 `NestedSchemas` Makefile target (and therefore by `make all`).
