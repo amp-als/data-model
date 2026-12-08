@@ -8,11 +8,11 @@
 - `scripts/` contains utility and model-management scripts; `notebooks/` is exploratory.
 
 ## Build, Test, and Development Commands
-- `make all`: builds core artifacts (`ALS.jsonld`, `dist/ALS.yaml`, `dist/ALS.ttl`, `dist/ALS.toon`).
+- `make all`: builds core artifacts (`ALS.jsonld`, `dist/ALS.yaml`, `dist/ALS.ttl`) and generated JSON Schemas.
 - `make Dataset` (or `make ClinicalDataset`, `make OmicFile`, etc.): generates specific JSON Schemas under `json-schemas/`.
 - `make -B`: force full rebuild.
 - `schematic schema convert ALS.jsonld`: validates generated JSON-LD with `schematic` (also used in CI).
-- Prereqs used by repo/CI: `yq`, `jq`, `linkml` tools (`gen-json-schema`, `gen-rdf`), `json-dereference-cli`, `retold`.
+- Prereqs used by repo/CI: `yq`, `jq`, `linkml` tools (`gen-json-schema`, `gen-rdf`), `json-dereference-cli`, `bb`, and the repository-local `retold/retold` binary.
 
 ## Coding Style & Naming Conventions
 - YAML: 2-space indentation; keep LinkML fields explicit (`description`, `is_a`, `mixins`, enums).

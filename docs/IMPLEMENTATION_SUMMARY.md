@@ -52,7 +52,7 @@ metadata_row = enrich_metadata_with_file_info(metadata_index[subject_id], filena
 merged = fill_template_from_metadata(merged, metadata_row, mapping)
 ```
 
-### 3. Mapping File Updates (`mapping/target_als_test.json`)
+### 3. Mapping File Updates (`mapping/target_als.dict`)
 
 **Removed fixed values:**
 - ❌ `dataType_fixed` (was forcing all files to "genomicVariants")
@@ -150,7 +150,7 @@ If additional dynamic mappings are needed:
    - Added 4 new functions (194 lines)
    - Modified 1 line in workflow
 
-2. **mapping/target_als_test.json**
+2. **mapping/target_als.dict**
    - Removed 3 fixed value entries
    - Added 3 computed field mappings
    - Disabled 1 unreliable metadata column
@@ -178,7 +178,7 @@ To use the new mapping:
 ```bash
 python synapse_dataset_manager.py generate-file-templates \
   --folder syn123456 \
-  --mapping mapping/target_als_test.json \
+  --mapping mapping/target_als.dict \
   --metadata annotations/target_als_metadata.csv \
   --output annotations/target_als_file_annotations_new.json
 ```

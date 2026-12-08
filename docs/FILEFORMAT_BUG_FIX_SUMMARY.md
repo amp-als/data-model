@@ -1,5 +1,8 @@
 # fileFormat Bug Fix Summary
 
+> **Documentation status:** This is a historical implementation note. Some examples and internal APIs in this document refer to an earlier Dataset Manager architecture and are not guaranteed to run against the current package. For current commands and schema-derived column behavior, use [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md) and validate against `json-schemas/`.
+
+
 ## Bug Description
 
 PDF and TXT files were getting incorrect `fileFormat` values in the generated annotations. For example:
@@ -150,7 +153,7 @@ To regenerate corrected annotations for Target ALS data:
 python synapse_dataset_manager.py generate-file-templates \
   --folder syn73810834 \
   --type Omic \
-  --mapping mapping/target_als_test.json \
+  --mapping mapping/target_als.dict \
   --metadata downloads/Target_ALS/metadata/ \
   --output annotations/target_als_corrected_annotations.json
 ```

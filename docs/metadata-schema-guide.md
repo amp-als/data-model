@@ -27,6 +27,13 @@ You can use one schema to handle both purposes! See `/docs/nih-cadr-compliance.m
 
 ## Schema Structure
 
+The examples below describe the repository's metadata-schema concept. Always validate the
+final document against the generated `json-schemas/MetadataSchema.json`; that schema is the
+current contract and takes precedence over older examples in this guide. In particular, the
+current schema requires `title` and `repository`, uses singular `creator` and `contributor`
+fields, and uses `keywords` rather than `subjects`. `schemaName` and `schemaType` are
+available metadata fields but are not the two required fields.
+
 A metadata schema is a JSON document with the following structure:
 
 ```json
@@ -38,8 +45,9 @@ A metadata schema is a JSON document with the following structure:
 
   "identifier": "optional DOI or persistent ID",
   "title": "optional dataset title",
-  "creators": ["optional authors"],
+  "creator": ["optional authors"],
   "license": "optional license",
+  "repository": "Synapse",
 
   "attributes": [...]
 }
@@ -47,15 +55,17 @@ A metadata schema is a JSON document with the following structure:
 
 ### Schema-Level Fields
 
-#### Core Fields (Always Required)
+#### Core Fields
 
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
-| `schemaName` | string | Yes | Name of this schema (e.g., "ClinicalAssessmentMetadata") |
-| `schemaType` | enum | Yes | Type: `clinical`, `omics`, `study`, or `dataset` |
-| `version` | string | Yes | Version number (e.g., "1.0", "2.1") |
+| `title` | string | Yes | Human-readable title of the metadata schema |
+| `repository` | string | Yes | Repository or platform where the data is maintained |
+| `schemaName` | string | No | Optional schema identifier |
+| `schemaType` | string | No | Optional schema type/category |
+| `version` | string | No | Optional schema version |
 | `description` | string | No | Overall description of what this schema covers |
-| `attributes` | array | Yes | List of attribute definitions (see below) |
+| `attributes` | array | No | List of attribute definitions (see below) |
 
 #### Citation Metadata Fields (Optional, for NIH CADR Compliance)
 
@@ -66,14 +76,14 @@ These fields enable dataset discovery, reuse, and citation. Include them when do
 | `identifier` | string | Persistent identifier (DOI, ARK, Handle) |
 | `identifierType` | enum | Type of identifier (DOI, ARK, Handle, URL) |
 | `title` | string | Dataset title |
-| `creators` | array | Authors/creators (with ORCID if available) |
-| `contributors` | array | Additional contributors with roles |
+| `creator` | array | Authors/creators (with ORCID if available) |
+| `contributor` | array | Additional contributors with roles |
 | `publisher` | string | Publishing institution |
 | `publicationYear` | integer | Year made publicly available |
-| `subjects` | array | Keywords/topics (use controlled vocabularies) |
-| `license` | string | Usage license (CC-BY-4.0, etc.) |
+| `keywords` | array | Keywords/topics (use controlled vocabularies) |
+| `license` | string | License value permitted by `MetadataSchema.json` |
 | `licenseURL` | string | URL to full license text |
-| `accessRights` | enum | Access restrictions (Open, Restricted, Controlled) |
+| `dataUseModifiers` | array | Data-use restrictions or modifiers, when applicable |
 | `fundingReferences` | array | Funding information |
 | `relatedPublications` | array | Related publication DOIs |
 | `contactEmail` | string | Contact for questions |
@@ -499,19 +509,19 @@ This example shows a full schema with both dataset-level citation metadata (for 
   "identifier": "10.7303/syn12345678",
   "identifierType": "DOI",
   "title": "Target ALS Natural History Study - Clinical Data",
-  "creators": [
+  "creator": [
     "Smith, John (0000-0001-2345-6789)",
     "Doe, Jane (0000-0002-3456-7890)"
   ],
   "publisher": "Sage Bionetworks",
   "publicationYear": 2023,
-  "subjects": [
+  "keywords": [
     "Amyotrophic Lateral Sclerosis",
     "clinical assessment",
     "ALSFRS-R"
   ],
   "license": "CC-BY-NC-4.0",
-  "accessRights": "Controlled",
+  "repository": "Synapse",
   "fundingReferences": ["NIH/NINDS (U01NS107027)"],
   "contactEmail": "data@targetals.org",
   "citationRecommendation": "Smith, J., Doe, J. (2023). Target ALS Natural History Study - Clinical Data. Sage Bionetworks. https://doi.org/10.7303/syn12345678",
@@ -612,7 +622,7 @@ Mark as `required: false` when:
 
 Check your schema against this checklist:
 
-- [ ] All required fields are present (schemaName, schemaType, version, attributes)
+- [ ] All required fields are present (`title`, `repository`)
 - [ ] All attributes have name, description, and dataType
 - [ ] Enum types include validValues array
 - [ ] Valid values have both value and description

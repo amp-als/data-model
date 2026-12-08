@@ -158,15 +158,14 @@ This adds any missing columns, reorders them per the priority template, and veri
 # Dry run (default) — generic File columns
 python synapse_dataset_manager.py create-entity-view --folder syn76934900
 
-# Type-aware columns (fuzzy-matched against json-schemas/, e.g. "omic" -> OmicFile)
-python synapse_dataset_manager.py create-entity-view --folder syn76934900 --type omic --name "ASSESS Raw Files"
+# Type-aware columns — use a concrete file schema
+python synapse_dataset_manager.py create-entity-view --folder syn76934900 --type OmicFileSetFile --name "ASSESS Raw Files"
 
 # Cherry-pick specific columns instead of every property on the schema
-python synapse_dataset_manager.py create-entity-view --folder syn76934900 --type omic --columns assay platform libraryStrategy
+python synapse_dataset_manager.py create-entity-view --folder syn76934900 --type OmicFileSetFile --columns assay platform libraryLayout
 
-# Combine multiple schemas into one view — pass several --type values (any exact
-# schema name works too, not just File/Dataset pairs, e.g. "MetadataSchema")
-python synapse_dataset_manager.py create-entity-view --folder syn76934900 --type speech MetadataSchema --columns schemaName attributes recordingDevice
+# Combine multiple schemas into one view — pass exact schema names
+python synapse_dataset_manager.py create-entity-view --folder syn76934900 --type SpeechFile MetadataSchema --columns title repository creator recordingDevice
 
 # Port the exact columns + order from an existing Dataset/EntityView/Table instead of
 # deriving them from a schema at all — ignores --type/--extra-schema-types
@@ -176,10 +175,10 @@ python synapse_dataset_manager.py create-entity-view --folder syn76934900 --from
 python synapse_dataset_manager.py create-entity-view --folder syn76934900 --from-entity syn72016774 --columns dataType fileFormat species
 
 # Execute (creates the view, reorders + verifies columns)
-python synapse_dataset_manager.py create-entity-view --folder syn76934900 --type omic --name "ASSESS Raw Files" --execute
+python synapse_dataset_manager.py create-entity-view --folder syn76934900 --type OmicFileSetFile --name "ASSESS Raw Files" --execute
 ```
 
-Creates a standalone Synapse entity view (table) scoped to any folder ID — no dataset entity required. `--project-id` defaults to `config.yaml`'s `project_id` if omitted; `--name` defaults to the folder's Synapse ID (`_EntityView` is appended). Since entity views scope Files/Folders, columns are pulled from the matching **File**-type schema's properties (e.g. `--type omic` → `OmicFile`) — every property by default, or just the names passed to `--columns` (each still gets its real type/facet from the schema when it matches a modeled field). `--type` accepts multiple values — pass several to merge properties from more than one schema into a single view (any exact schema name works, including non-File/Dataset schemas like `MetadataSchema`; later schemas win on name clashes). `--from-entity <syn_id>` ports the exact columns (name, type, facet, size constraints) and current order from any existing entity that has columns (Dataset, EntityView, or Table), skipping schema derivation entirely — add `--columns` alongside it to port only specific names (source order preserved, not the order given). Add `--skip-reorder` to skip the post-creation column reorder/verify steps. For a view scoped to a *dataset* created via the `create` workflow, that path is wired to run automatically right after dataset creation (default on, disable with `--skip-entity-view`) — see §9.
+Creates a standalone Synapse entity view (table) scoped to any folder ID — no dataset entity required. `--project-id` defaults to the configured project ID if omitted; `--name` defaults to the folder's Synapse ID (`_EntityView` is appended). Since entity views scope Files/Folders, columns are pulled from the selected concrete file schema, such as `OmicFileSetFile`, or from the exact schemas supplied to `--type`. `--type` accepts multiple schema names and can merge non-File/Dataset schemas such as `MetadataSchema`; later schemas win on name clashes. `--from-entity <syn_id>` ports exact columns and order from an existing entity, skipping schema derivation. Add `--columns` to filter the ported set, and `--skip-reorder` to skip post-creation reorder/verify steps. Dataset creation creates its staging-folder validation view by default; disable it with `--skip-entity-view` — see §10.
 
 ## 6. Rename Files (no re-upload)
 
@@ -216,8 +215,8 @@ source:                       # route legacy source values by meaning
       values: {geo: Gene Expression Omnibus, GEO: Gene Expression Omnibus}
 individualCount:              # plain rename (value carried as-is)
   target: participant_count
-collection:                   # removed from the model
-  drop: true
+collection:
+  target: program
 hasLongitudinalData:          # in-place type/shape fix: [False] -> False
   type: boolean
 ```
@@ -289,25 +288,25 @@ python synapse_dataset_manager.py create --staging-folder syn111 --dataset-name 
 
 # --dataset-type also works with --from-annotations, overriding whatever _dataset_type
 # Phase 1 already saved in <name>_dataset_annotations.json
-python synapse_dataset_manager.py create --dataset-name "My Speech Study" --dataset-type speech --from-annotations --execute
+python synapse_dataset_manager.py create --staging-folder syn111 --dataset-name "My Speech Study" --dataset-type speech --from-annotations --execute
 
 # Entity view (staging-folder validation view, STEP 3) is created by DEFAULT — disable with:
-python synapse_dataset_manager.py create --dataset-name "My Study" --from-annotations --skip-entity-view --execute
+python synapse_dataset_manager.py create --staging-folder syn111 --dataset-name "My Study" --from-annotations --skip-entity-view --execute
 # ...or in config.yaml: create_entity_view: false
 
 # Cherry-pick/order specific columns instead of every property on the resolved schema(s) —
 # applies to BOTH the validation entity view and the dataset table columns
-python synapse_dataset_manager.py create --dataset-name "My Study" --from-annotations \
-  --columns title schemaName recordingDevice --execute
+python synapse_dataset_manager.py create --staging-folder syn111 --dataset-name "My Study" --from-annotations \
+  --columns title repository creator recordingDevice --execute
 
 # Merge in additional schemas (any exact schema name, not just File/Dataset pairs) for
 # BOTH the validation entity view and the dataset table columns
-python synapse_dataset_manager.py create --dataset-name "My Study" --from-annotations \
+python synapse_dataset_manager.py create --staging-folder syn111 --dataset-name "My Study" --from-annotations \
   --extra-schema-types MetadataSchema --execute
 
 # Port the exact columns + order from an existing entity for BOTH steps, instead of
 # deriving from a schema at all — ignores --extra-schema-types
-python synapse_dataset_manager.py create --dataset-name "My Study" --from-annotations \
+python synapse_dataset_manager.py create --staging-folder syn111 --dataset-name "My Study" --from-annotations \
   --from-entity syn67890 --execute
 ```
 
@@ -317,7 +316,7 @@ name not found in any resolved schema still gets added as a generic faceted STRI
 rather than being dropped. `--from-entity` combined with `--columns` filters the ported set
 down to just those names (source order preserved).
 
-Both the validation entity view **and** the dataset table columns pull from the **File**-type
+Both the validation entity view **and** the dataset table columns pull from a concrete **File**-type
 schema (e.g. `--dataset-type speech` → `SpeechFile`, not `SpeechDataset`) — a Synapse Dataset's
 own table shows one row per included file, so its columns need to be file-level annotation
 fields to mean anything. `--extra-schema-types` values are used as given (no File/Dataset

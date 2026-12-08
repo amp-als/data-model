@@ -1,5 +1,8 @@
 # Dataset Column Enhancement - Usage Guide
 
+> **Documentation status:** This is a historical implementation note. Some examples and internal APIs in this document refer to an earlier Dataset Manager architecture and are not guaranteed to run against the current package. For current commands and schema-derived column behavior, use [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md) and validate against `json-schemas/`.
+
+
 ## Quick Reference
 
 ### New Functions Available

@@ -1,5 +1,8 @@
 # Implementation Plan: VCF Variant Type Detection
 
+> **Documentation status:** This is a historical implementation note. Some examples and internal APIs in this document refer to an earlier Dataset Manager architecture and are not guaranteed to run against the current package. For current commands and schema-derived column behavior, use [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md) and validate against `json-schemas/`.
+
+
 ## Overview
 
 Add variant type detection for VCF files based on folder structure, extending the schema with a variantType field, overriding dataType with specific values, and generating variant-type keywords for enhanced discoverability.
@@ -388,7 +391,7 @@ metadata_row = enrich_metadata_with_file_info({}, filename, folder_path)
 
 ### Step 4.1: Update Mapping File
 
-**File**: `/home/ramayyala/github/data-model/mapping/target_als_test.json`
+**File**: `/home/ramayyala/github/data-model/mapping/target_als.dict`
 
 **Add computed field mappings** (merge into existing JSON):
 ```json
@@ -452,7 +455,7 @@ python -m pytest test_file_categorization.py -v
 python synapse_dataset_manager.py generate-file-templates \
   --folder syn73810834 \
   --type Omic \
-  --mapping mapping/target_als_test.json \
+  --mapping mapping/target_als.dict \
   --metadata downloads/Target_ALS/metadata/ \
   --output annotations/vcf_variant_detection_test.json
 ```
@@ -510,7 +513,7 @@ Execute in this order to minimize integration issues:
 8. Update all 3 call sites to pass folder_path parameter
 
 ### ✅ Phase 4: Mapping Configuration
-9. Update `mapping/target_als_test.json` with computed field mappings
+9. Update `mapping/target_als.dict` with computed field mappings
 
 ### ✅ Phase 5: Testing & Validation
 10. Create `test_variant_type_detection.py` with comprehensive tests
@@ -587,7 +590,7 @@ All criteria must be met before considering implementation complete:
 | `synapse_dataset_manager.py` | Add 4 detection functions | High |
 | `synapse_dataset_manager.py` | Update enrich_metadata_with_file_info() | High |
 | `synapse_dataset_manager.py` | Update 3 call sites | High |
-| `mapping/target_als_test.json` | Add computed field mappings | Medium |
+| `mapping/target_als.dict` | Add computed field mappings | Medium |
 | `test_variant_type_detection.py` (NEW) | Create comprehensive tests | High |
 
 ---

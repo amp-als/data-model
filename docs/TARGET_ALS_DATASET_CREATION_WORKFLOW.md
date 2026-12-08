@@ -10,8 +10,8 @@ The Target ALS dataset creation uses a **two-step workflow** that separates meta
 
 1. **Synapse staging folder** containing Target ALS files (genomics, proteomics, etc.)
 2. **Source metadata files** (CSV/XLSX) with subject and file-level metadata
-3. **Mapping file** (`mapping/target_als_test.json`) - defines transformations from source columns to data model fields
-4. **Data model schemas** - OmicFile, OmicDataset, etc.
+3. **Mapping file** (`mapping/target_als.dict`) - reviewed dictionary mapping source columns and values to annotation fields
+4. **Data model schemas** - use the concrete file schema appropriate to the data, such as `OmicFileSetFile` or `OmicRecordSetFile`, plus `OmicDataset`.
 
 ## Complete Workflow
 
@@ -22,8 +22,8 @@ Use the `generate-file-templates` command to create file annotations populated f
 ```bash
 python synapse_dataset_manager.py generate-file-templates \
   --folder syn12345678 \
-  --type Omic \
-  --mapping mapping/target_als_test.json \
+  --type OmicFileSetFile \
+  --mapping mapping/target_als.dict \
   --metadata /path/to/target_als_metadata_folder/ \
   --output annotations/target_als_annotations.json \
   --skip-ai
@@ -31,7 +31,7 @@ python synapse_dataset_manager.py generate-file-templates \
 
 **Parameters:**
 - `--folder`: Synapse ID of staging folder with Target ALS files
-- `--type`: File type - use `Omic` for genomics/proteomics data
+- `--type`: Concrete file schema, such as `OmicFileSetFile` for subject/file-level genomics or proteomics data
 - `--mapping`: Path to mapping dictionary file
 - `--metadata`: Path to metadata folder (auto-discovers CSV/XLSX files) or individual files
 - `--output`: Output path for generated annotations JSON
@@ -40,10 +40,10 @@ python synapse_dataset_manager.py generate-file-templates \
 1. Connects to Synapse and enumerates all files in the staging folder
 2. Loads the mapping file and all metadata files
 3. For each file:
-   - Creates empty annotation template from OmicFile schema
+   - Creates an empty annotation template from the selected concrete file schema
    - Matches file to subject using folder path structure (e.g., `/subject_123/sample.bam` → subject_123)
    - Fills template from metadata row using mapping transformations
-   - Only fills fields that exist in OmicFile schema
+   - Only fills fields that exist in the selected schema
 4. Outputs JSON file with annotations for each file
 
 **Output File Structure:**
@@ -57,8 +57,8 @@ python synapse_dataset_manager.py generate-file-templates \
       "platform": "Illumina NovaSeq 6000",
       "libraryLayout": ["single"],
       "fileFormat": "bam",
-      "collection": ["Target ALS"],
-      "_file_type": "OmicFile"
+      "program": ["Target ALS"],
+      "_file_type": "OmicFileSetFile"
     }
   },
   "syn12346": {
@@ -73,7 +73,7 @@ Create an empty template for dataset-level metadata:
 
 ```bash
 python synapse_dataset_manager.py generate-template \
-  --type Omic \
+  --type OmicDataset \
   --output annotations/target_als_dataset_annotations.json
 ```
 
@@ -120,7 +120,6 @@ python synapse_dataset_manager.py create \
 --generate-wiki
 
 # Create entity view for querying
---create-entity-view
 
 # Create dataset snapshot/version
 --create-snapshot --version-label "v1.0" --version-comment "Initial release"
@@ -145,7 +144,7 @@ The mapping system only fills fields that exist in the **OmicFile schema** (whic
 - `libraryLayout` - Single/paired-end (OmicFileMixin)
 - `libraryPreparationMethod` - Library prep kit (OmicFileMixin)
 - `fileFormat` - File format (OmicFile)
-- `collection` - Dataset collection (BaseFile)
+- `program` - Program or study grouping (BaseDataset/BaseFile)
 - `url` - External URL (BaseFile)
 - `contributor` - Contributors (BaseFile)
 
@@ -155,7 +154,7 @@ The mapping system only fills fields that exist in the **OmicFile schema** (whic
 - `yearOfSymptomOnset`, `yearOfDiagnosis` - Disease timeline
 - `propAfricanGeneticAncestry`, `propEuropeanGeneticAncestry`, etc. - Genetic ancestry proportions
 
-These Subject-level fields are mapped in `target_als_test.json` but will be silently skipped during annotation generation because they don't exist in the OmicFile schema.
+These Subject-level fields may be present in source metadata, but they are not written to file annotations unless they exist in the selected concrete file schema.
 
 ### Future Options for Subject Demographics
 
@@ -175,7 +174,7 @@ To include subject demographics in file annotations, you would need to:
 
 ## Mapping File Structure
 
-The mapping file (`mapping/target_als_test.json`) defines transformations from source metadata columns to data model fields.
+The mapping file (`mapping/target_als.dict`) defines reviewed source-column and value mappings to data-model fields.
 
 ### Simple Mappings (Direct Field)
 ```json
@@ -208,8 +207,8 @@ The mapping file (`mapping/target_als_test.json`) defines transformations from s
 
 ### Fixed Values (Constants)
 ```json
-"collection": {
-  "target": "collection",
+"program": {
+  "target": "program",
   "value": "Target ALS"
 }
 ```
@@ -308,7 +307,7 @@ Validation errors will prevent dataset creation and must be fixed in the annotat
 python synapse_dataset_manager.py generate-file-templates \
   --folder syn52948473 \
   --type Omic \
-  --mapping mapping/target_als_test.json \
+  --mapping mapping/target_als.dict \
   --metadata /data/target_als/metadata/ \
   --output annotations/target_als_wgs_annotations.json
 
@@ -331,7 +330,6 @@ python synapse_dataset_manager.py create \
   --staging-folder syn52948473 \
   --dataset-name "target_als_wgs" \
   --generate-wiki \
-  --create-entity-view \
   --execute
 
 # Output:
@@ -346,7 +344,7 @@ python synapse_dataset_manager.py create \
 ## Related Documentation
 
 - **`TARGET_ALS_UNMAPPABLE_FIELDS.md`** - Fields that require new schemas (clinical assessments, biomarkers, etc.)
-- **`mapping/target_als_test.json`** - Current mapping definitions
+- **`mapping/target_als.dict`** - Current reviewed mapping dictionary
 - **`modules/datasets/OmicFile.yaml`** - OmicFile schema definition
 - **`modules/base/BaseFile.yaml`** - Base file attributes
 - **`modules/shared/common-enums.yaml`** - Enum definitions

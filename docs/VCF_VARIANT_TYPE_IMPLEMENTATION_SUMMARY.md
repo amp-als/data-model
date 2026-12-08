@@ -1,5 +1,8 @@
 # VCF Variant Type Detection - Implementation Summary
 
+> **Documentation status:** This is a historical implementation note. Some examples and internal APIs in this document refer to an earlier Dataset Manager architecture and are not guaranteed to run against the current package. For current commands and schema-derived column behavior, use [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md) and validate against `json-schemas/`.
+
+
 ## Overview
 
 Successfully implemented automatic variant type detection for VCF files based on folder structure. The system now automatically enriches VCF annotations with:
@@ -75,7 +78,7 @@ Added 4 new functions (lines 1069-1192):
 
 #### 4. Mapping Configuration
 
-**File: `mapping/target_als_test.json`**
+**File: `mapping/target_als.dict`**
 - Added mapping: `"_computed_variantType": "variantType"`
 - Maps computed field to output annotation field
 
@@ -132,7 +135,7 @@ conda activate amp-als
 python synapse_dataset_manager.py generate-file-templates \
   --folder syn73810738 \
   --type Omic \
-  --mapping mapping/target_als_test.json \
+  --mapping mapping/target_als.dict \
   --metadata downloads/Target_ALS/metadata/ \
   --output annotations/vcf_variant_test.json
 ```
@@ -178,7 +181,7 @@ File: SUBJECT001.structural.vcf.gz
 2. `modules/datasets/OmicFile.yaml` - Added variantType field
 3. `json-schemas/OmicFile.json` - Regenerated with variantType
 4. `synapse_dataset_manager.py` - Added 4 functions + enrichment logic
-5. `mapping/target_als_test.json` - Added variantType mapping
+5. `mapping/target_als.dict` - Added variantType mapping
 
 ### New Files (2)
 6. `test_variant_type_detection.py` - 44 unit tests

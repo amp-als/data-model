@@ -55,9 +55,10 @@ works without code changes. Resolution rules:
 1. **Exact match wins** — typing the exact schema stem (`OmicFile`, `GEODataset`, `Dataset`)
    selects that schema directly, case-insensitively.
 2. **Substring match** — a short token is matched against the candidate stems for the command's
-   kind (`generate-template` → `*Dataset` schemas; `generate-file-templates` → `*File` schemas).
-   So `omic` → `OmicDataset` / `OmicFile`, `geo` → `GEODataset` / `GEOFile`, `speech` →
-   `SpeechDataset` / `SpeechFile`.
+   kind (`generate-template` → `*Dataset` schemas; `generate-file-templates` → concrete `*File`
+   schemas). Because `ClinicalFile` and `OmicFile` are abstract bases, use concrete names such
+   as `ClinicalFileSetFile`, `ClinicalRecordSetFile`, `OmicFileSetFile`, or `OmicRecordSetFile`
+   when generating file templates.
 3. **Ambiguous** — if a token matches more than one schema, you're prompted to pick one
    (or it errors in a non-interactive run).
 4. **No match** — a `did you mean …?` suggestion is offered, then it errors listing the
@@ -69,12 +70,12 @@ Representative resolutions (any schema in `json-schemas/` is valid, not just the
 
 | `--type` value | Dataset template (flat) | File template (nested) |
 |----------------|------------------------|----------------------|
-| `clinical` | `ClinicalDataset.json` | `ClinicalFileNested.json` |
-| `omic` | `OmicDataset.json` | `OmicFileNested.json` |
+| `clinical` | `ClinicalDataset.json` | Choose `ClinicalFileSetFileNested.json` or `ClinicalRecordSetFileNested.json` |
+| `omic` | `OmicDataset.json` | Choose `OmicFileSetFileNested.json` or `OmicRecordSetFileNested.json` |
 | `geo` | `GEODataset.json` | `GEOFileNested.json` |
 | `sra` | `SRADataset.json` | `SRAFileNested.json` |
 | `speech` | `SpeechDataset.json` | `SpeechFileNested.json` |
-| `Dataset` / `File` (default) | `Dataset.json` | `FileNested.json` |
+| `Dataset` (default) | `Dataset.json` | Use an explicit concrete file schema |
 
 Every generated file schema has a corresponding `{Type}Nested.json` wrapper.
 
@@ -87,8 +88,8 @@ added based on the schema resolved from `--type` (see the rules above):
 # Dataset template — 'clinical' resolves to ClinicalDataset.json
 python synapse_dataset_manager.py generate-template --type clinical
 
-# File templates — 'omic' resolves to OmicFile.json (OmicFileNested.json wrapper)
-python synapse_dataset_manager.py generate-file-templates --folder syn12345 --type omic
+# File templates — use a concrete file schema
+python synapse_dataset_manager.py generate-file-templates --folder syn12345 --type OmicFileSetFile
 
 # Exact schema name also works
 python synapse_dataset_manager.py generate-template --type GEODataset
@@ -114,8 +115,8 @@ Examples based on directory depth:
 The `*Nested.json` wrapper schemas exist because file-level templates have two extra levels of nesting (`synID -> filename -> properties`). Each wrapper uses `additionalProperties` to tell the LSP that the actual field definitions are two levels deep:
 
 - `FileNested.json` -> references `File.json`
-- `ClinicalFileNested.json` -> references `ClinicalFile.json`
-- `OmicFileNested.json` -> references `OmicFile.json`
+- `ClinicalFileNested.json` -> references abstract `ClinicalFile.json` (not recommended for templates)
+- `OmicFileNested.json` -> references abstract `OmicFile.json` (not recommended for templates)
 - `GEOFileNested.json` -> references `GEOFile.json`
 - `SRAFileNested.json` -> references `SRAFile.json`
 - `ClinicalRecordSetFileNested.json` -> references `ClinicalRecordSetFile.json`
@@ -126,7 +127,9 @@ The `*Nested.json` wrapper schemas exist because file-level templates have two e
 - `SpeechFileNested.json` -> references `SpeechFile.json`
 
 These wrappers are generated in `json-schemas/` alongside their base schemas by the
-`NestedSchemas` Makefile target (and therefore by `make all`).
+`NestedSchemas` Makefile target (and therefore by `make all`). Use concrete wrappers for
+annotation templates; the abstract `ClinicalFile` and `OmicFile` schemas currently contain
+no usable root type or properties.
 
 ## Empty String Handling
 

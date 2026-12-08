@@ -1,5 +1,8 @@
 # Filename-Based Categorization Implementation Summary
 
+> **Documentation status:** This is a historical implementation note. Some examples and internal APIs in this document refer to an earlier Dataset Manager architecture and are not guaranteed to run against the current package. For current commands and schema-derived column behavior, use [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md) and validate against `json-schemas/`.
+
+
 ## Overview
 
 Successfully implemented a filename-based categorization system for Target ALS PDF and TXT files. The system automatically enriches file metadata with descriptive titles, descriptions, and keywords based on regex pattern matching.
@@ -27,7 +30,7 @@ Successfully implemented a filename-based categorization system for Target ALS P
      - Keywords are merged and deduplicated instead of replaced
      - Fixed logic to properly handle empty vs. populated fields
 
-2. **mapping/target_als_test.json**
+2. **mapping/target_als.dict**
    - Added 4 new mapping entries (lines 1137-1145):
      - `_file_category`: Metadata-only field (empty target)
      - `_computed_title` → `title`

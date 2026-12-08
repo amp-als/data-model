@@ -20,8 +20,7 @@ file. Do not copy a definition into a second file "to make a build work."
 - Name collisions are silently dangerous: the full-model build (`dist/ALS.yaml`) globs
   every module and **deep-merges** same-named definitions, while the per-schema builds
   pick only a hand-listed subset of files. So two definitions with the same name can
-  diverge per schema and still "build." This is exactly how `dataType`,
-  `AssessmentTypeEnum`, and `LibraryStrategyEnum` drifted historically.
+  diverge per schema and still "build." This is exactly how `dataType` and `AssessmentTypeEnum` drifted historically.
 
 ## 2. One concept per file for enums
 
@@ -32,7 +31,6 @@ Enums shared across more than one class live in their own dedicated file, e.g.:
 | `OmicDataTypeEnum` | `modules/omics/data-types.yaml` |
 | `ClinicalDataTypeEnum` | `modules/clinical/data-types.yaml` |
 | `AssessmentTypeEnum` | `modules/clinical/assessment-types.yaml` |
-| `LibraryStrategyEnum` | `modules/omics/library-strategy.yaml` |
 | `StudyDesignEnum` | `modules/clinical/study-design.yaml` |
 
 Do not define enums inline inside a dataset/file class module. If you remove the last
@@ -42,7 +40,7 @@ leave an empty/`null` `enums:` mapping.
 ## 3. Dataset-level and file-level MUST share the same enum
 
 When the same concept exists at both dataset and file level (e.g. `dataType`,
-`fileFormat`, `assessmentType`/`assessmentTypes`, `libraryStrategy`), both classes must
+`fileFormat`, and `assessmentType`/`assessmentTypes`), both classes must
 resolve to the **same** canonical enum. Never give them two same-named-but-different
 definitions. If the vocabularies legitimately differ, give them **distinctly named**
 enums — do not reuse one name for two value sets.
@@ -54,13 +52,13 @@ value is invalidated. Check real usage first:
 ## 4. The Makefile uses hand-picked file lists — keep them in sync
 
 Each per-schema target in the `Makefile` (`Dataset`, `ClinicalDataset`, `OmicDataset`,
-`File`, `ClinicalFile`, `OmicFile`) merges an **explicit list** of module files
+`BiomarkerDataset`, `ClinicalRecordSetFile`, `ClinicalFileSetFile`, `OmicRecordSetFile`,
+`OmicFileSetFile`, `BiomarkerFile`, and the GEO/SRA/Speech targets) merges an **explicit list** of module files
 (`relevant_enums.yaml` + a list passed to `yq ea`). It is NOT a glob.
 
 - If you create a new enum/slot file, you **must** add it to **every** target whose
   classes reference it. If you forget, the range resolves to nothing and the field is
-  silently emitted as an **unconstrained string** (this is how `OmicFile.libraryStrategy`
-  lost its enum). Always verify the enum is present after building (see §8).
+  silently emitted as an **unconstrained string**. Always verify the enum is present after building (see §8).
 - A class and its file/dataset counterpart often need the same enum file added to
   **both** their targets.
 - The full-model targets (`dist/ALS.yaml`, `ALS.jsonld`) auto-discover files via

@@ -1,5 +1,11 @@
 # NCBI SRA FASTQ staging plan: NYGC ALS GEO studies
 
+> **Implementation status:** This is an operational plan/roadmap, not a currently implemented
+> workflow. The standalone transfer script, SQLite state store, and several provenance/QC steps
+> described below are not present in `scripts/`. Do not treat the commands as runnable until
+> those components are implemented and linked here. Current repository-supported preflight,
+> staging, and annotation commands are documented in `QUICK_REFERENCE.md`.
+
 ## Agent execution directive
 
 You are the implementation and operations agent for this workflow. **Carry out the work described in this document; do not merely summarize it, propose commands, or produce a plan.**

@@ -777,7 +777,12 @@ Each applied change is printed during generation, e.g.
 
 ## Summary
 
-Three new features have been added to the Synapse Dataset Manager:
+This document is a historical feature summary, not a complete current CLI reference. The
+current command set and options are maintained in [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md).
+The features below were the original scope of this document; later capabilities such as
+reviewed mapping dictionaries, schema-derived columns, preflight, rebuild, DOI, and package
+entry-point workflows are documented in the quick reference and dedicated workflow guides.
+
 
 1. **Link Datasets**: Create datasets that reference external URLs without files
    - Config: `link_dataset: true`
@@ -794,7 +799,9 @@ Three new features have been added to the Synapse Dataset Manager:
    - Creates File with `external_url` and `synapse_store=False`
    - Can be added to datasets
 
-All features support both CLI and config-based workflows and maintain backward compatibility with existing functionality.
+These features support CLI and, where documented, config-based workflows. Verify current
+options against `QUICK_REFERENCE.md` because the CLI and schema model have evolved since this
+summary was written.
 
 **Remember to activate the mamba environment before testing:**
 ```bash

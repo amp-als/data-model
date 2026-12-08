@@ -1,5 +1,8 @@
 # Dataset Column Configuration Enhancement - Implementation Summary
 
+> **Documentation status:** This is a historical implementation note. Some examples and internal APIs in this document refer to an earlier Dataset Manager architecture and are not guaranteed to run against the current package. For current commands and schema-derived column behavior, use [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md) and validate against `json-schemas/`.
+
+
 ## Overview
 
 Successfully implemented enhanced dataset column configuration in `synapse_dataset_manager.py` to match the proven patterns from the reference notebook (`trehalose_biomarker_annotations.ipynb`). The implementation adds type-aware column schemas, size constraints, automatic column reordering, and verification capabilities.

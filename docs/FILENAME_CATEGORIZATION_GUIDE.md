@@ -1,5 +1,8 @@
 # Filename-Based Categorization Guide
 
+> **Documentation status:** This is a historical implementation note. Some examples and internal APIs in this document refer to an earlier Dataset Manager architecture and are not guaranteed to run against the current package. For current commands and schema-derived column behavior, use [`QUICK_REFERENCE.md`](QUICK_REFERENCE.md) and validate against `json-schemas/`.
+
+
 ## Quick Start
 
 The filename-based categorization system automatically enriches PDF and TXT files with descriptive metadata based on their filenames. No configuration required!
@@ -52,7 +55,7 @@ For matched files, the system automatically adds:
 ```bash
 python synapse_dataset_manager.py generate-file-templates \
   --folder syn123456 \
-  --mapping mapping/target_als_test.json \
+  --mapping mapping/target_als.dict \
   --output annotations/file_annotations.json
 ```
 
@@ -137,7 +140,7 @@ enriched = enrich_metadata_with_file_info(metadata)
 
 ## Mapping Configuration
 
-The mapping file (`mapping/target_als_test.json`) controls how computed fields map to schema fields:
+The mapping file (`mapping/target_als.dict`) controls how computed fields map to schema fields:
 
 ```json
 {

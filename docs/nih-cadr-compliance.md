@@ -110,7 +110,12 @@ The following provides evidence of our adopted metadata schema:
 
 #### Example Implementation
 - **Location:** `/templates/metadata-schemas/dataset_with_citation_example.json`
-- **Demonstrates:** Complete dataset citation metadata with attribute definitions
+- **Demonstrates:** Dataset citation metadata with attribute definitions
+
+> Validate examples against `json-schemas/MetadataSchema.json` before use. The current
+> generated schema requires `title` and `repository`; it uses `creator`, `contributor`,
+> and `keywords`. Older CADR examples in this document used aliases such as `creators`,
+> `subjects`, and `accessRights`; those names are not current MetadataSchema fields.
 
 ## Using Citation Metadata
 
@@ -128,12 +133,12 @@ At minimum, include these fields for dataset-level metadata:
   "identifier": "10.7303/synXXXXXXX",
   "identifierType": "DOI",
   "title": "Full Dataset Title",
-  "creators": ["LastName, FirstName (ORCID)"],
+  "creator": ["LastName, FirstName (ORCID)"],
   "publisher": "Institution Name",
   "publicationYear": 2024,
-  "subjects": ["keyword1", "keyword2", "keyword3"],
-  "license": "CC-BY-4.0",
-  "accessRights": "Open",
+  "keywords": ["keyword1", "keyword2", "keyword3"],
+  "repository": "Synapse",
+  "license": "CC0-1.0",
 
   "attributes": [...]
 }
@@ -164,13 +169,13 @@ See `/templates/metadata-schemas/dataset_with_citation_example.json` for a full 
 |-----------|----------|-------------|------|------------|
 | identifier | Identifier | identifier | identifier | identifier |
 | title | Title | title | title | name |
-| creators | Creator | creator | creator | creator |
+| creator | Creator | creator | creator | creator |
 | description | Description | description | description | description |
-| subjects | Subject | subject | keyword | keywords |
+| keywords | Subject | subject | keyword | keywords |
 | publisher | Publisher | publisher | publisher | publisher |
 | publicationYear | PublicationYear | date | issued | datePublished |
 | license | Rights | rights | license | license |
-| contributors | Contributor | contributor | - | contributor |
+| contributor | Contributor | contributor | - | contributor |
 | version | Version | - | version | version |
 | fundingReferences | FundingReference | - | - | funder |
 
@@ -188,14 +193,10 @@ Use these controlled vocabularies when possible for better interoperability:
 - Use DataCite Resource Type General values
 - Our ResourceTypeEnum aligns with DataCite
 
-### Access Rights
-- Use standardized terms: Open, Restricted, Embargoed, Controlled
-- Our AccessRightsEnum provides these values
-
-### Licenses
-- Use SPDX license identifiers when possible
-- Common choices: CC-BY-4.0, CC-BY-NC-4.0, CC0-1.0
-- See: https://spdx.org/licenses/
+### Data-use and licenses
+- Use the current `dataUseModifiers` field for data-use restrictions when applicable.
+- Use a license value accepted by `MetadataSchema.json`; validate the complete document
+  against the generated schema rather than assuming every SPDX identifier is allowed.
 
 ## Validation
 

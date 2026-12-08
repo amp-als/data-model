@@ -38,28 +38,33 @@ This repository contains a comprehensive data model for ALS (Amyotrophic Lateral
 source ~/miniforge3/etc/profile.d/conda.sh
 conda activate amp-als
 
-# Build all artifacts (ALS.jsonld, dist/ALS.yaml, ALS.ttl, dist/ALS.toon)
+# Build all generated artifacts
 make all
 
 # Build specific artifacts
 make ALS.jsonld        # Main JSON-LD output
-make dist/ALS.yaml     # LinkML YAML format
-make ALS.ttl           # Turtle RDF format
-make linkml_jsonld     # LinkML JSON-LD output
+make dist/ALS.yaml     # LinkML YAML output
+make ALS.ttl           # Turtle RDF output under dist/
+make linkml_jsonld     # LinkML JSON-LD output under dist/
 
-# Build JSON schemas
+# Build JSON schemas (use concrete schema targets for file types)
 make Dataset
 make ClinicalDataset
 make OmicDataset
-make File
-make ClinicalFile
-make OmicFile
+make BiomarkerDataset
+make ClinicalRecordSetFile
+make ClinicalFileSetFile
+make OmicRecordSetFile
+make OmicFileSetFile
+make BiomarkerFile
 make GEODataset
 make GEOFile
 make SRADataset
 make SRAFile
 make SpeechDataset
 make SpeechFile
+make MetadataSchema
+make NestedSchemas       # Generate nested wrappers for file schemas
 
 # Force rebuild
 make -B
@@ -86,19 +91,24 @@ The project follows a hierarchical module organization that reflects the logical
 │   │
 │   ├── datasets/                      # 📊 DATASET TYPES: Domain-specific datasets/files
 │   │   ├── ClinicalDataset.yaml
+│   │   ├── ClinicalFile.yaml          # Abstract base plus record/file-set classes
 │   │   ├── OmicDataset.yaml
-│   │   ├── SpeechDataset.yaml        # Speech assessment dataset (SDTM FT domain)
-│   │   ├── GEODataset.yaml           # GEO dataset (is_a SRADataset; adds GSE)
-│   │   ├── SRADataset.yaml           # SRA dataset (is_a OmicDataset; adds BioProject)
-│   │   ├── ClinicalFile.yaml
-│   │   ├── OmicFile.yaml             # Omic file schema (site_of_onset, referenceGenome, variantType)
-│   │   ├── GEOFile.yaml              # GEO file (is_a SRAFile; adds GSE, GSM)
-│   │   ├── SRAFile.yaml              # SRA file (is_a OmicFile; adds SRR/SRS/SRX, BioProject, BioSample, readLength)
-│   │   └── SpeechFile.yaml           # Speech file/folder schema (subject, session, and archive levels)
+│   │   ├── OmicFile.yaml              # Abstract base plus record/file-set classes
+│   │   ├── BiomarkerDataset.yaml
+│   │   ├── BiomarkerFile.yaml
+│   │   ├── SpeechDataset.yaml         # Speech assessment dataset
+│   │   ├── SpeechFile.yaml             # Speech file/folder schema
+│   │   ├── GEODataset.yaml             # GEO dataset (is_a SRADataset; adds GSE)
+│   │   ├── GEOFile.yaml                # GEO file (is_a SRAFile; adds GSE, GSM)
+│   │   ├── SRADataset.yaml             # SRA dataset (is_a OmicDataset; adds BioProject)
+│   │   └── SRAFile.yaml                # SRA file (is_a OmicFileSetFile; adds archive identifiers)
 │   │
 │   ├── geo_sra/                       # 🧾 GEO/SRA: NCBI archive identifier slots + mixins
-│   │   ├── geo.yaml                  # GSE, GSM slots + GEODatasetMixin / GEOFileMixin
-│   │   └── sra.yaml                  # SRR, SRS, SRX, BioProject, BioSample slots + SRADatasetMixin / SRAFileMixin
+│   │   ├── geo.yaml                   # GSE, GSM + GEO mixins
+│   │   └── sra.yaml                   # SRP, SRR, SRS, SRX, BioProject, BioSample + SRA mixins
+│   │
+│   ├── biomarker/                     # 🧪 Biomarker attributes, assay targets, and data types
+│   ├── speech/                        # 🗣️ Speech-specific model components
 │   │
 │   ├── entities/                      # 🗂️ CORE ENTITIES: Primary domain objects
 │   │   ├── Subject.yaml              # Multi-source subject identification
@@ -137,8 +147,10 @@ The project follows a hierarchical module organization that reflects the logical
 │   ├── reference/                     # 📚 REFERENCE DATA: Standard enums and types
 │   │   ├── data-types.yaml
 │   │   ├── file-formats.yaml
+│   │   ├── sample-types.yaml
 │   │   ├── sex.yaml
-│   │   └── species.yaml
+│   │   ├── species.yaml
+│   │   └── vendors.yaml
 │   │
 │   ├── governance/                    # ⚖️ GOVERNANCE: Policies and compliance
 │   │   ├── licenses.yaml
@@ -147,23 +159,19 @@ The project follows a hierarchical module organization that reflects the logical
 │   └── shared/                        # 🔧 SHARED UTILITIES: Common properties
 │       ├── analysis-methods.yaml      # AnalysisMethodEnum
 │       ├── annotations.yaml
-│       ├── common-enums.yaml          # DiseaseEnum, DiseaseSubtypeEnum, CurationLevelEnum, LibraryLayoutEnum, and more
+│       ├── common-enums.yaml          # Shared enums
+│       ├── data-categories.yaml
 │       ├── metadata-schema-template.yaml
-│       └── props.yaml                 # Canonical shared slots (in_subset: [portal]); all reusable cross-class fields live here
+│       └── props.yaml                 # Canonical shared portal slots
 │
-├── mapping/                           # Data transformation mappings
-│   ├── *.jsonata                      # Source-to-schema mappings
-│   ├── transform_*.py                 # Mapping execution scripts
-│   └── view_to_class_mapping.md       # Reference mapping notes
+├── mapping/                           # Source-specific .dict mappings and cpath.jsonata
 ├── json-schemas/                      # Generated JSON schemas for Synapse
-├── dist/                              # Compiled artifacts (ALS.yaml, ALS.ttl, ALS.toon, etc.)
-├── scripts/                           # Utility scripts (setup, model management, schematic)
-├── manifests/                         # Manifest staging (empty by default)
+├── dist/                              # Compiled artifacts (ALS.yaml, ALS.ttl, etc.)
+├── scripts/                           # Utility scripts
 ├── notebooks/                         # Exploratory notebooks (local use)
-├── data/                              # Local data (ignored)
-├── metadata/                          # Local metadata (ignored)
-├── retold/                            # Retold tool checkout (local use)
-├── node_modules/                      # Node dependencies (local use)
+├── data/                              # Optional local data (ignored)
+├── metadata/                          # Optional local metadata (ignored)
+├── retold/                            # Retold tool checkout used by Makefile
 ├── header.yaml                        # Schema metadata and prefixes
 ├── Makefile                           # Build automation
 └── README.md                          # This file
@@ -186,7 +194,7 @@ The ALS data model uses a **hierarchical inheritance architecture** that promote
 #### Key Architectural Principles:
 
 1. **Define everything exactly once**: Every field, enum, and class has a single canonical location. Search before adding.
-2. **Shared slots live in `props.yaml`**: Reusable cross-class fields are defined as `slots:` with `in_subset: [portal]` in `modules/shared/props.yaml`. Classes and mixins reference them via `slots:` lists, never by redefining inline.
+2. **Canonical portal slots live in `props.yaml`**: Fields shared across portal schemas are centralized in `modules/shared/props.yaml` when they are portal slots. Some mixin-local attributes remain inline where they are specific to that mixin.
 3. **Composition over Duplication**: Mixins provide reusable attribute groups; domain-specific overrides use `slot_usage:` rather than re-declaring inline.
 4. **Clear Separation**: Each layer has a distinct responsibility — slots define the field, mixins group related fields, classes apply them to a domain.
 5. **Semantic Hierarchy**: Structure reflects logical relationships.
@@ -212,7 +220,8 @@ The same pattern applies to files:
 classes:
   File:
     is_a: BaseFile                 # ← Inherits foundation attributes
-    mixins: [ClinicalFileMixin, OmicFileMixin]  # ← Adds domain-specific features
+    mixins: [ClinicalFileMixin, OmicFileMixin, RecordSetFileMixin, FileSetFileMixin,
+             SpecimenTypeMixin, SubjectDemographicsMixin]  # ← Composes file features
     description: Union file for AMP-ALS portal
 ```
 
@@ -227,19 +236,19 @@ Represents research datasets with comprehensive metadata including:
 
 #### Subject
 Individual participants or samples with multi-source identification:
-- **Global Subject ID**: Unique identifier across all data sources (`{source}{dataset}{subject}`)
+- **Global Subject ID**: Source-specific identifier convention combining source, dataset, and subject components; delimiters are determined by the mapping workflow and are not enforced as a single schema pattern
 - **Original Subject ID**: Source-specific identifier for traceability
 - **Dataset Reference**: Links subjects to their parent datasets
 - **Data Source Prefix**: Indicates origin (cpath, als_compute, etc.)
 
-#### Biospecimen (Planned)
+#### Biospecimen
 Biological specimen information including:
 - Tissue and organ types
 - Specimen classification and processing details
 - Collection and storage metadata
 
-#### Assay (Extensible)
-Experimental methodology details:
+#### Assay metadata
+Assay and experimental-method metadata are represented through slots and enums rather than a standalone `Assay` class:
 - Protocol specifications
 - Instrument information
 - Version tracking for reproducibility
@@ -283,7 +292,7 @@ Experimental methodology details:
 
 #### 🧬 **omics/** - Omics Domain  
 - **Purpose**: Genomics, transcriptomics, and multi-omics schemas
-- **Content**: Assays, platforms, protocols, processing levels
+- **Content**: Assay metadata, platforms, protocols, and processing/curation details
 - **Usage**: Referenced by omic dataset types and mixins
 
 #### 📚 **reference/** - Standard Reference Data
@@ -299,7 +308,7 @@ Experimental methodology details:
 #### 🔧 **shared/** - Common Utilities
 - **Purpose**: Shared properties and cross-cutting enumerations
 - **Content**: `props.yaml` (canonical portal slots), `common-enums.yaml` (shared enums used across domains)
-- **Special**: `props.yaml` is the single source of truth for all reusable cross-class fields. Only slots marked `in_subset: [portal]` are included in per-schema builds via `relevant_props.yaml`. Every field that appears in more than one class or mixin must be defined here — never duplicated inline.
+- **Special**: `props.yaml` is the canonical source for reusable portal slots. Only slots marked `in_subset: [portal]` are included in per-schema builds via `relevant_props.yaml`; some mixin-local attributes remain defined inline.
 
 ### Benefits of This Organization
 
@@ -314,15 +323,22 @@ Experimental methodology details:
 
 ### Supported Data Sources
 
-| Source | Prefix | Description |
-|--------|--------|-------------|
-| `cpath` | Critical Path Institute | Clinical trial and regulatory data |
-| `als_compute` | ALS Compute | Computational analysis datasets |
-| `geo` | Gene Expression Omnibus | Genomics expression data |
-| `sra` | Sequence Read Archive | Raw sequencing data |
-| `target_als` | Target ALS | Therapeutic target data |
-| `synapse` | Synapse | Sage Bionetworks platform |
-| `all_als` | ALL ALS | Comprehensive ALS datasets |
+These prefixes identify the organization, study, repository, or program that originated
+or provided the data. `synapse` is the hosting/provenance prefix for datasets whose source
+is Synapse itself; Synapse may also host data originating from the other sources below.
+
+| Source | Prefix | What we source from it |
+|--------|--------|------------------------|
+| Critical Path Institute (C-Path) | `cpath` | Clinical-trial data and associated clinical/regulatory metadata curated through C-Path. |
+| ALS Compute | `als_compute` | Computationally produced or analyzed ALS datasets and derived research data. |
+| NCBI Gene Expression Omnibus (GEO) | `geo` | Public functional-genomics and gene-expression studies, identified by GEO accessions such as GSE/GSM. |
+| NCBI Sequence Read Archive (SRA) | `sra` | Public high-throughput sequencing data, including read and sample records identified by SRA accessions. |
+| Target ALS Foundation | `target_als` | ALS research datasets made available through the Target ALS program. |
+| Synapse | `synapse` | Datasets whose source/provenance is Synapse; Synapse is also the platform used to publish and manage portal data. |
+| ALL ALS | `all_als` | Multimodal ALS study data, including clinical, omics, biomarker, speech, and related research data from the ALL ALS program. |
+
+BioSEND is represented as a clinical biospecimen vendor where applicable, rather than as a
+`DataSourceEnum` prefix; see the December 2026 data-model report for that distinction.
 
 ### Global Identifier Strategy
 
@@ -350,7 +366,6 @@ The data model is compiled into multiple formats for different use cases:
 | `json-schemas/*.json` | JSON Schema serializations for entities | Synapse platform, validation |
 | `dist/ALS.yaml` | Single LinkML-valid YAML file | LinkML tooling, development |
 | `dist/ALS.ttl` | Turtle RDF format | Linked data applications, SPARQL queries |
-| `dist/ALS.toon` | Toon-formatted JSON output | Schema diffs, reviews |
 | `dist/ALS_linkml.jsonld` | LinkML JSON-LD output | LinkML tooling |
 
 ### Build Process Flow
@@ -359,11 +374,10 @@ The data model is compiled into multiple formats for different use cases:
 graph LR
     A[modules/*.yaml] --> B[retold]
     B --> C[ALS.jsonld]
-    C --> D[schematic]
-    D --> E[ALS.jsonld]
     A --> L[LinkML]
-    L --> J[*.json]
-    L --> T[ALS.ttl]
+    L --> J[json-schemas/*.json]
+    L --> T[dist/ALS.ttl]
+    L --> Y[dist/ALS.yaml]
 
 class B,D tools
     
@@ -389,58 +403,78 @@ style L fill:#aaf,stroke:#333,stroke-width:2px
 
 ### Mapping Architecture
 
-Data transformations are handled through JSONata expressions that map source-specific data structures to the standardized schema:
+The repository uses more than one mapping format. The mapping method depends on the
+source workflow and the shape of the input data:
 
 ```mermaid
 graph LR
-    CPATH["C-Path API"] --> CMAP["cpath.jsonata"]
-    ALSCOMP["ALS Compute"] --> AMAP["als_compute.jsonata"]
-    PREVENT["Prevent-ALS"] --> PMAP["prevent.jsonata"]
-    ASSESS["Assess"] --> ASMAP["assess.jsonata"]
-    TREHALOSE["Trehalose"] --> TMAP["trehalose.jsonata"]
-    
-    CMAP --> SCHEMA["Standardized Schema"]
-    AMAP --> SCHEMA
-    PMAP --> SCHEMA
-    ASMAP --> SCHEMA
-    TMAP --> SCHEMA
-    
-    SCHEMA --> PORTAL["AMP-ALS Portal"]
+    SOURCE["Source data or metadata"] --> METHOD{"Mapping method"}
+    METHOD --> JSONATA["JSONata expressions\n(mapping/*.jsonata)"]
+    METHOD --> DICT["Mapping dictionaries\n(mapping/*.dict)"]
+    JSONATA --> SCHEMA["Standardized LinkML schema"]
+    DICT --> ANNOTATIONS["Dataset/file annotations"]
+    SCHEMA --> OUTPUT["Validated portal artifacts"]
+    ANNOTATIONS --> OUTPUT
 ```
 
-### Example Transformations
+#### JSONata mappings
 
-#### C-Path Dataset Mapping
+JSONata files are used for source-to-schema transformations where the input is a structured
+JSON document. The repository currently includes `mapping/cpath.jsonata`; the transformation
+scripts and JSONata files should be treated as source-specific tooling rather than a universal
+mapping requirement.
+
+#### Mapping dictionaries (`.dict`)
+
+`.dict` files are the primary mapping artifacts for many current dataset and file workflows,
+including ALL ALS clinical, speech, biomarker, and NfL data, Target ALS, AbbVie Olink, and GEO
+ATAC-seq data. They map source columns and values to standardized annotation fields and can
+include `values`, `value_template`, `join`, `_views`, and `_groups` rules. The Synapse Dataset
+Manager can generate a scaffold from CSV/XLSX/ADAT metadata; targets and value translations
+must be reviewed before applying the mapping during annotation generation.
+
+Examples include:
+
+- `mapping/ASSESS_ALL_ALS_Dataset.dict`
+- `mapping/PREVENT_ALL_ALS_Dataset.dict`
+- `mapping/ASSESS_Speech.dict` and `mapping/PREVENT_Speech.dict`
+- `mapping/ALL_ALS_Biomarker.dict` and `mapping/all_als_nfl.dict`
+- `mapping/target_als.dict`
+- `mapping/Abbvie_Olink.dict`
+- `mapping/GSE126541.dict`
+
+### Mapping Workflows
+
+Generate a mapping scaffold from supported metadata files, then review and complete its targets and value translations:
+
 ```bash
-python3 mapping/transform_cpath.py cpath_data.json mapping/cpath.jsonata -s json-schemas/Dataset.json
+python synapse_dataset_manager.py generate-mapping \
+  --input /data/study.csv \
+  --output mapping/study.dict
 ```
 
-#### ALS Compute Dataset Mapping
+Apply a reviewed dictionary while creating file annotations:
+
 ```bash
-python3 mapping/transform_cpath.py als_compute_data.json mapping/als_compute.jsonata -s json-schemas/Dataset.json
+python synapse_dataset_manager.py create \
+  --staging-folder syn123456 \
+  --dataset-name "My Study" \
+  --dataset-type biomarker \
+  --mapping mapping/study.dict
 ```
 
-#### Prevent-ALS Dataset Mapping
-```bash
-python3 mapping/transform_prevent.py prevent_data.json mapping/prevent.jsonata -s json-schemas/Dataset.json
-```
-
-#### Assess Mapping
-```bash
-python3 mapping/transform_assess.py assess_data.json mapping/assess.jsonata -s json-schemas/ClinicalAssessment.json
-```
-
-#### Trehalose Mapping
-```bash
-python3 mapping/transform_trehalose.py trehalose_data.json mapping/trehalose.jsonata -s json-schemas/Dataset.json
-```
+No JSONata execution script is currently maintained in this repository. The legacy
+`mapping/cpath.jsonata` expression requires an external JSONata evaluator and should be
+reviewed against the current schema before use. Always validate generated output against the
+appropriate schema under `json-schemas/`.
 
 ### Mapping Features
 
-- **Source-specific logic** in separate JSONata files
+- **Source-specific mappings** using JSONata or reviewed `.dict` files
+- **Column and value translation** for tabular and ADAT metadata
 - **Schema validation** against generated JSON schemas
-- **Error handling** and logging for debugging
-- **Flexible field mapping** with default values and transformations
+- **View and join rules** for file-level annotation generation
+- **Error handling and reviewable mapping artifacts**
 
 ## Development
 
@@ -449,14 +483,16 @@ python3 mapping/transform_trehalose.py trehalose_data.json mapping/trehalose.jso
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd data-model_refactor
+cd data-model
 
 # Activate the conda environment
 source ~/miniforge3/etc/profile.d/conda.sh
 conda activate amp-als
 
-# Verify tools are available
-which yq retold gen-json-schema json-dereference jq
+# Verify tools used by the build are available
+which yq bb jq
+# The Makefile invokes the repository-local retold binary:
+ls retold/retold
 ```
 
 ### Build and Test Commands
@@ -471,31 +507,46 @@ make linkml_jsonld
 make Dataset
 make ClinicalDataset
 make OmicDataset
-make File
-make ClinicalFile
-make OmicFile
+make BiomarkerDataset
+make ClinicalRecordSetFile
+make ClinicalFileSetFile
+make OmicRecordSetFile
+make OmicFileSetFile
+make BiomarkerFile
 make GEODataset
 make GEOFile
 make SRADataset
 make SRAFile
 make SpeechDataset
 make SpeechFile
+make MetadataSchema
 make -B
 
 # Validate schema format
 schematic schema convert ALS.jsonld
 
-# Run tests (if added)
-pytest
-pytest mapping/test_*.py
+# Run tests
+pytest tests/
 pytest -k "test_name"
 ```
 
 ### Mapping Validation
 
+The repository does not currently include a JSONata execution script. The legacy
+`mapping/cpath.jsonata` expression requires an external JSONata evaluator and should be
+reviewed against the current schema before use.
+
+For dictionary-based workflows, generate or apply mappings through the Synapse Dataset
+Manager and review the resulting annotations against the appropriate schema:
+
 ```bash
-python3 mapping/transform_cpath.py input.json mapping/cpath.jsonata -s json-schemas/Dataset.json
-python3 mapping/transform_cpath.py input.json mapping/cpath.jsonata --strict --log-errors errors.json
+python synapse_dataset_manager.py generate-mapping \
+  --input metadata/study.csv \
+  --output mapping/study.dict
+python synapse_dataset_manager.py create \
+  --staging-folder syn123456 \
+  --dataset-name "My Study" \
+  --mapping mapping/study.dict
 ```
 
 ### Development Workflow
@@ -508,34 +559,23 @@ python3 mapping/transform_cpath.py input.json mapping/cpath.jsonata --strict --l
 
 ### Adding New Data Sources
 
-1. **Add source to enum** in `modules/entities/Subject.yaml`:
-   ```yaml
-   DataSourceEnum:
-     permissible_values:
-       new_source:
-         description: Description of new data source
-   ```
+1. **Add the source to `DataSourceEnum`** in `modules/entities/Subject.yaml`, if it is a
+   new provenance prefix.
 
-2. **Create mapping file** `mapping/new_source.jsonata`:
-   ```json
-   {
-      "globalSubjectId": "new_source" & dataset_id & subject_id,
-     "originalSubjectId": subject_id,
-     "datasetReference": dataset_id,
-     "dataSourcePrefix": "new_source"
-   }
-   ```
+2. **Choose the mapping format** based on the input and workflow:
+   - Use a `.jsonata` expression for structured JSON-to-schema transformations.
+   - Use a `.dict` mapping for tabular/ADAT metadata and Synapse Dataset Manager annotation
+     workflows. Generate a scaffold with `generate-mapping`, then review its targets and
+     value translations before applying it.
 
-3. **Test transformation**:
-   ```bash
-   python3 mapping/transform_cpath.py sample_data.json mapping/new_source.jsonata -s json-schemas/Dataset.json
-   ```
+3. **Validate the generated output** against the appropriate schema under `json-schemas/`
+   and document the new source and mapping workflow in this README and the relevant docs.
 
 ### Code Style Guidelines
 
 - **YAML**: 2-space indentation, follow LinkML schema conventions, include description fields
 - **Python**: PEP 8, use type hints, handle exceptions with try/except, import JSONata as `from jsonata import jsonata`
-- **JSONata**: Store expressions in `.jsonata` files, use conditional logic for optional fields
+- **Mappings**: Use `.jsonata` expressions for structured JSON transformations and reviewed `.dict` files for tabular/ADAT annotation workflows
 - **File naming**: snake_case for scripts, PascalCase for YAML classes
 - **Imports**: Group standard library, third-party, then local modules with blank lines
 - **Documentation**: Update README and inline docs for schema changes
@@ -544,21 +584,20 @@ python3 mapping/transform_cpath.py input.json mapping/cpath.jsonata --strict --l
 
 ### Generated and Temporary Files
 
-These are created by `make` targets or local tooling and can be deleted safely:
+Generated outputs under `ALS.jsonld`, `dist/`, and `json-schemas/` are tracked build artifacts
+and should not be deleted without rebuilding them. Temporary intermediate files that may be
+removed include:
 
-- `ALS.jsonld`
-- `dist/`
-- `json-schemas/`
 - `merged*.yaml`
 - `relevant_props.yaml`
 - `relevant_enums.yaml`
 - `temp.yaml`
 - `tmp.json`
 
-If you want to clean these manually:
+To remove only temporary intermediates:
 
 ```bash
-rm -rf ALS.jsonld dist json-schemas merged*.yaml relevant_props.yaml relevant_enums.yaml temp.yaml tmp.json
+rm -f merged*.yaml relevant_props.yaml relevant_enums.yaml temp.yaml tmp.json
 ```
 
 ### Local-Only and Sensitive Files
@@ -580,11 +619,12 @@ Keep these out of version control and store credentials outside the repo:
 
 ### CI/CD
 
-The repository includes automated testing that:
-- Validates schema syntax with LinkML
-- Builds all artifacts successfully
-- Runs schematic validation on output
-- Checks for breaking changes
+The repository CI currently:
+- Builds generated model artifacts
+- Runs schema validation with `schematic schema convert ALS.jsonld`
+
+Run the Python tests locally with `pytest tests/`; CI does not currently claim to run the full
+pytest suite or an automated breaking-change check.
 
 ## Recent Schema Changes
 
@@ -605,12 +645,13 @@ Omic schemas.
 
 **`modules/geo_sra/` (new folder)** — canonical home for all NCBI archive identifiers:
 - `geo.yaml`: slots `GSE`, `GSM` + mixins `GEODatasetMixin` (GSE), `GEOFileMixin` (GSE, GSM)
-- `sra.yaml`: slots `SRR`, `SRS`, `SRX`, `BioProject`, `BioSample` + mixins
-  `SRADatasetMixin` (BioProject), `SRAFileMixin` (SRR/SRS/SRX/BioProject/BioSample/readLength)
+- `sra.yaml`: slots `SRP`, `SRR`, `SRS`, `SRX`, `BioProject`, `BioSample` plus
+  `totalBases`, `totalReads`, `nucleicAcidSource`, `biospecimenSubtype`, `isPostMortem`,
+  and `CNSRegion`, grouped through the SRA dataset/file mixins.
 - All identifier slots are `multivalued` strings, `in_subset: [portal]`
 
 **`modules/datasets/` (new classes)**
-- `SRAFile` (`is_a: OmicFile`) / `SRADataset` (`is_a: OmicDataset`) — SRA is the base:
+- `SRAFile` (`is_a: OmicFileSetFile`) / `SRADataset` (`is_a: OmicDataset`) — SRA is the base:
   raw reads can be submitted straight to SRA/BioProject with no GEO record.
 - `GEOFile` (`is_a: SRAFile`) / `GEODataset` (`is_a: SRADataset`) — **GEO specializes SRA.**
   A sequencing GEO record is always mirrored in SRA, so a GEO entity *is* an SRA entity
@@ -627,9 +668,9 @@ Omic schemas.
   `json-schemas/GEOFileNested.json` and `SRAFileNested.json` support file-level annotation templates.
 
 **`synapse_dataset_manager.py`**
-- `GEO`/`SRA` added to `--type` choices (`generate-template`, `generate-file-templates`),
-  to `detect_file_type`/`detect_dataset_type`, and to the `dataset_type_map`/`file_type_map`
-  and `reorder-columns` type lists, making the new types usable end-to-end.
+- GEO/SRA schemas are resolved dynamically from generated schemas for template generation,
+  file-template generation, type detection, dataset creation, and column reordering; they
+  are not maintained through a fixed hand-written type allowlist.
 
 **`geo` / `sra` in `DataSourceEnum`** (`modules/entities/Subject.yaml`) already existed as
 data-source prefixes and are unchanged.
@@ -638,7 +679,7 @@ data-source prefixes and are unchanged.
 
 ### July 2026 — Slot Deduplication & DRY Cleanup
 
-The primary focus of this work was eliminating duplicate field definitions and enforcing the rule that every reusable field is defined exactly once in `props.yaml`.
+The primary focus of this work was consolidating many shared portal slots in `props.yaml` and reducing duplicate field definitions. Some mixin-local attributes remain inline where they are not shared portal slots.
 
 **`modules/shared/props.yaml`**
 - Promoted to the canonical source of truth for all cross-class fields
@@ -675,7 +716,7 @@ The primary focus of this work was eliminating duplicate field definitions and e
 
 **`modules/datasets/SpeechDataset.yaml`** (new)
 - Covers digital speech assessment datasets sourced from SDTM FT domain records
-- Fields: `dataType` (SpeechDataTypeEnum), SDTM-derived aggregates (`ftTests`, `ftTestCodes`, `ftStresuValues`), `vendor`, `collectionLocation`, `sdtmDomain`
+- Fields: `dataType` (SpeechDataTypeEnum), SDTM-derived aggregates (`assessmentTypes`, `ftTestCodes`, `ftStresuValues`), `vendor`, `collectionLocation`, `sdtmDomain`
 
 **`modules/datasets/SpeechFile.yaml`** (new)
 - Covers three entity types: sample folders, session folders, and ZIP archives
@@ -693,7 +734,7 @@ The primary focus of this work was eliminating duplicate field definitions and e
 
 See [`docs/data-model-changes/DATA_MODEL_CHANGES_JULY_2026.md`](docs/data-model-changes/DATA_MODEL_CHANGES_JULY_2026.md) §1–12 for full details. Highlights:
 
-- **`CurationLevelEnum`** unified from two divergent definitions into `common-enums.yaml`; `processingLevel` attribute merged into `curationLevel`
+- **`CurationLevelEnum`** unified from two divergent definitions into `common-enums.yaml`; core dataset/file curation semantics use `curationLevel` (some biomarker-specific processing metadata remains defined separately)
 - **`libraryStrategy` removed** — consolidated into `assay`; `modules/omics/library-strategy.yaml` deleted
 - **`funder`** given a controlled vocabulary (`FunderEnum` in `portals.yaml`)
 - **`program`** renamed from `collection` / `CollectionEnum` → `ProgramEnum`
