@@ -95,21 +95,27 @@ class SynapseOperations:
             # Pin the dataset reference to the newly stored version. Merely adding
             # a second EntityRef would leave the old version in the dataset too.
             entity = self.syn.get(target, downloadFile=False)
-            dataset = Dataset(id=plan['dataset_id']).get(synapse_client=self.syn)
-            dataset.items = [item for item in dataset.items if item.id != target]
-            dataset.add_item(EntityRef(id=target, version=entity.versionNumber), synapse_client=self.syn)
-            dataset.store(synapse_client=self.syn)
+            for dataset_id in [plan['dataset_id'], *plan.get('related_dataset_ids', [])]:
+                dataset = Dataset(id=dataset_id).get(synapse_client=self.syn)
+                dataset.items = [item for item in dataset.items if item.id != target]
+                dataset.add_item(EntityRef(id=target, version=entity.versionNumber), synapse_client=self.syn)
+                dataset.store(synapse_client=self.syn)
 
     def verify_dataset(self, plan, observed=None):
-        expected = list(plan['members'])
-        for action in plan['actions']:
-            if action['refresh_membership']:
-                target = action['target_id']
-                state = observed[target] if observed is not None else self.snapshot(target)
-                expected = [item for item in expected if item['id'] != target]
-                expected.append({'id': target, 'version': state['versionNumber']})
-        expected.sort(key=lambda item: (item['id'], str(item['version'])))
-        return [] if self.members(plan['dataset_id']) == expected else ['dataset references differ from the planned result']
+        failures = []
+        memberships = plan.get('dataset_memberships', {plan['dataset_id']: plan['members']})
+        for dataset_id, original in memberships.items():
+            expected = list(original)
+            for action in plan['actions']:
+                if action['refresh_membership']:
+                    target = action['target_id']
+                    state = observed[target] if observed is not None else self.snapshot(target)
+                    expected = [item for item in expected if item['id'] != target]
+                    expected.append({'id': target, 'version': state['versionNumber']})
+            expected.sort(key=lambda item: (item['id'], str(item['version'])))
+            if self.members(dataset_id) != expected:
+                failures.append(f'Dataset {dataset_id} references differ from the planned result')
+        return failures
 
     def verify(self, plan, action, annotations):
         target = action['target_id']
@@ -136,11 +142,12 @@ class SynapseOperations:
             not state['versionNumber'] or state['versionNumber'] <= (before['versionNumber'] or 0)
         ):
             failures.append('new version was not created')
-        members = self.members(plan['dataset_id'])
-        if not any(item['id'] == target and (
-            not action['refresh_membership'] or item['version'] == state['versionNumber']
-        ) for item in members):
-            failures.append('dataset membership/version differs')
+        for dataset_id in [plan['dataset_id'], *plan.get('related_dataset_ids', [])]:
+            members = self.members(dataset_id)
+            if not any(item['id'] == target and (
+                not action['refresh_membership'] or item['version'] == state['versionNumber']
+            ) for item in members):
+                failures.append(f'Dataset {dataset_id} membership/version differs')
         actual = dict(self.syn.get_annotations(target))
         expected = self.clean_annotations(annotations[target][action['filename']])
         for field, value in expected.items():

@@ -22,8 +22,9 @@ FILE = 'org.sagebionetworks.repo.model.FileEntity'
 class FakeBackend:
     def __init__(self):
         self.states = {}
-        for entity_id, name in [('dataset', 'Dataset'), ('a', 'a.csv'), ('b', 'b.csv'),
-                                ('source', 'source.csv'), ('release', 'Released')]:
+        for entity_id, name in [('dataset', 'Dataset'), ('related', 'Related Dataset'),
+                                ('a', 'a.csv'), ('b', 'b.csv'), ('source', 'source.csv'),
+                                ('release', 'Released')]:
             self.states[entity_id] = {
                 'id': entity_id, 'etag': '1', 'name': name, 'parentId': 'parent',
                 'versionNumber': 1, 'versionLabel': None, 'dataFileHandleId': 'handle-' + entity_id,
@@ -89,6 +90,13 @@ class PlanTests(unittest.TestCase):
         self.assertFalse(self.backend.prepared)
         self.assertEqual(self.backend.writes, [])
         return load_plan(self.path)
+
+    def test_related_dataset_memberships_are_snapshotted(self):
+        options = {**self.options, 'related_dataset_ids': ['related']}
+        plan = build_plan(self.backend, 'dataset', 'biosend_all_als', self.annotations, options)
+        self.assertEqual(plan['related_dataset_ids'], ['related'])
+        self.assertIn('related', plan['dataset_memberships'])
+        self.assertIn('related', plan['snapshots'])
 
     def test_review_then_execute(self):
         plan = self.review()

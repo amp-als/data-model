@@ -45,8 +45,13 @@ def validate_annotations(annotations):
 def build_plan(backend, dataset_id, workflow, annotations, options):
     """Compile legacy annotation artifacts into explicit, fingerprinted actions."""
     validate_annotations(annotations)
-    dataset_state = backend.snapshot(dataset_id)
-    members = backend.members(dataset_id)
+    related_ids = [item_id for item_id in dict.fromkeys(options.get('related_dataset_ids') or [])
+                   if item_id != dataset_id]
+    dataset_ids = list(dict.fromkeys([dataset_id, *related_ids]))
+    dataset_states = {item_id: backend.snapshot(item_id) for item_id in dataset_ids}
+    memberships = {item_id: backend.members(item_id) for item_id in dataset_ids}
+    dataset_state = dataset_states[dataset_id]
+    members = memberships[dataset_id]
     member_ids = {item['id'] for item in members}
     options = dict(options)
     local_dir = options.get('local_files_dir')
@@ -60,7 +65,7 @@ def build_plan(backend, dataset_id, workflow, annotations, options):
                 if key in local_files:
                     raise ValueError(f'Ambiguous local filename: {path.name}')
                 local_files[key] = str(path.resolve())
-    actions, snapshots, sources = [], {dataset_id: dataset_state}, set()
+    actions, snapshots, sources = [], dict(dataset_states), set()
     dataset_entry = annotations.get(DATASET_ANNOTATIONS_KEY)
     dataset_action = None
     if dataset_entry:
@@ -87,6 +92,10 @@ def build_plan(backend, dataset_id, workflow, annotations, options):
         if state.get('concreteType') != 'org.sagebionetworks.repo.model.FileEntity':
             raise ValueError(f'Update target {target} is not a file entity')
         if target in member_ids:
+            missing_datasets = [item_id for item_id in related_ids
+                                if target not in {item['id'] for item in memberships[item_id]}]
+            if missing_datasets:
+                raise ValueError(f'Update target {target} is not a member of related Dataset(s): ' + ', '.join(missing_datasets))
             if name != state['name']:
                 raise ValueError(f'Implicit rename of existing file {target} is not allowed')
             if source and source != target and local_dir:
@@ -133,11 +142,14 @@ def build_plan(backend, dataset_id, workflow, annotations, options):
             ):
                 raise ValueError(f'Release filename already exists: {action["filename"]}')
     # Detect a dataset changed while the plan was being collected.
-    if backend.snapshot(dataset_id) != dataset_state or backend.members(dataset_id) != members:
+    if any(backend.snapshot(item_id) != dataset_states[item_id]
+           or backend.members(item_id) != memberships[item_id]
+           for item_id in dataset_ids):
         raise ValueError('Dataset changed during planning; retry preparation')
     payload = {'format_version': FORMAT_VERSION, 'dataset_id': dataset_id,
-               'workflow': workflow, 'annotations_sha256': digest(annotations),
-               'options': options, 'members': members, 'snapshots': snapshots,
+               'related_dataset_ids': related_ids, 'workflow': workflow,
+               'annotations_sha256': digest(annotations), 'options': options,
+               'members': members, 'dataset_memberships': memberships, 'snapshots': snapshots,
                'actions': actions}
     return {**payload, 'plan_id': digest(payload)}
 

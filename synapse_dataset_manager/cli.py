@@ -3596,6 +3596,10 @@ def apply_annotations_to_files(syn, file_annotations_dict, dry_run=True, verbose
                     annos.update(cleaned)
                     syn.set_annotations(annos)
                     if entity_description:
+                        # set_annotations updates the entity etag. Re-fetch before
+                        # storing the separate description property so this write
+                        # does not use the stale pre-annotation entity revision.
+                        entity = syn.get(syn_id, downloadFile=False)
                         entity.description = entity_description
                         syn.store(entity, forceVersion=False)
 
@@ -7640,7 +7644,11 @@ def handle_update_workflow(args, config):
     # Get dataset name for config lookup
     dataset_entity = syn.get(args.dataset_id, downloadFile=False)
     dataset_name = dataset_entity.name
-    dataset_config = config.get_dataset_config(dataset_name, dataset_id=args.dataset_id)
+    configured_name = getattr(args, 'use_config', None)
+    dataset_config = (config.get_dataset_config(configured_name) if configured_name
+                      else config.get_dataset_config(dataset_name, dataset_id=args.dataset_id))
+    if configured_name and dataset_config.get('dataset_id') != args.dataset_id:
+        raise ValueError(f"Config {configured_name!r} does not match --dataset-id {args.dataset_id}")
     if dataset_config.get('dataset_type'):
         print(f"Using configured dataset type: {dataset_config['dataset_type']}")
 
@@ -7654,6 +7662,7 @@ def handle_update_workflow(args, config):
             update_options[option] = value
     workflow_name = getattr(args, 'workflow', None) or update_options.get('workflow', 'general')
     workflow = get_workflow(workflow_name)
+    uses_general_identity = bool(getattr(workflow, 'USES_GENERAL_IDENTITY', workflow_name == 'general'))
     print(f"Update policy: {workflow_name}")
     services = sys.modules[__name__]
 
@@ -7661,8 +7670,11 @@ def handle_update_workflow(args, config):
     if phase == 1:
         # ALL ALS validates every staged header against its configured dictionary
         # before any mapping or annotation artifacts are written.
-        data_dict_path = getattr(args, 'data_dict', None) or dataset_config.get('data_dict')
-        data_dict_path = resolve_data_dict_path(syn, data_dict_path)
+        if getattr(workflow, 'SKIP_DATA_DICTIONARY', False):
+            data_dict_path = None
+        else:
+            data_dict_path = getattr(args, 'data_dict', None) or dataset_config.get('data_dict')
+            data_dict_path = resolve_data_dict_path(syn, data_dict_path)
         if workflow_name == 'all_als':
             update_options['data_dict_path'] = data_dict_path
             all_als_options = update_options.setdefault('all_als', {})
@@ -7749,11 +7761,12 @@ def handle_update_workflow(args, config):
         # Step 2b: Build / load mapping dict from data dictionary (if provided)
         mapping = None
         data_dict_view = getattr(args, 'data_dict_view', None) or dataset_config.get('data_dict_view')
-        mapping_path = getattr(args, 'mapping', None) or dataset_config.get('mapping')
+        mapping_path = (None if getattr(workflow, 'SKIP_DATA_DICTIONARY', False)
+                        else (getattr(args, 'mapping', None) or dataset_config.get('mapping')))
         mapping_out = None
 
         def dictionary_mapping(path):
-            if workflow_name == 'general':
+            if uses_general_identity:
                 from synapse_dataset_manager.updates.dictionaries import build_mapping
                 if data_dict_view:
                     raise ValueError('--data-dict-view requires --workflow all_als; use --dictionary-group-column for general datasets')
@@ -7797,7 +7810,7 @@ def handle_update_workflow(args, config):
 
                 write_mapping_file(mapping_out, mapping)
 
-        if workflow_name == 'general' and mapping and view_map:
+        if uses_general_identity and mapping and view_map:
             unknown_groups = set(view_map.values()) - set(mapping.get('_groups', {}))
             if unknown_groups:
                 raise ValueError(f'Unknown dictionary groups in identity manifest: {sorted(unknown_groups)}')
@@ -7813,6 +7826,9 @@ def handle_update_workflow(args, config):
         # For each existing file, create merged template
         field_type_cache = {}  # {file_type: {field_name: json_schema_type}}
         for syn_id, file_data in existing_annotations.items():
+            if (getattr(workflow, 'MATCHED_TARGETS_ONLY', False)
+                    and syn_id not in staging_matches):
+                continue
             filename = list(file_data.keys())[0]
             old_annot = file_data[filename]
 
@@ -7882,7 +7898,7 @@ def handle_update_workflow(args, config):
 
                 if workflow_name == 'all_als' and view_name:
                     merged = apply_view_annotations(merged, view_name, mapping)
-                elif workflow_name == 'general':
+                elif uses_general_identity:
                     from synapse_dataset_manager.updates.dictionaries import apply_group_annotations
                     merged = apply_group_annotations(merged, staging_view_name, mapping)
 
@@ -7934,7 +7950,7 @@ def handle_update_workflow(args, config):
             clean_name = name_map.get(staging_syn_id, list(file_data.keys())[0])
             file_type = detect_file_type(clean_name, all_schemas=all_schemas, dataset_config=dataset_config)
             template = create_annotation_template(all_schemas, file_type)
-            if workflow_name == 'general':
+            if uses_general_identity:
                 template = merge_file_annotations_priority(
                     {}, next(iter(file_data.values())), template,
                     field_types=get_field_type_map(all_schemas, file_type),
@@ -8024,18 +8040,21 @@ def handle_update_workflow(args, config):
                     )
                     print(f'  ✓ Dataset participant_count from staged demographics: {participant_count}')
         # Save file and Dataset annotation artifacts separately for independent review.
-        output_file = os.path.join(config.ANNOTATIONS_DIR, f"{dataset_name}_update_annotations.json")
+        artifact_name = update_options.get('artifact_name') or dataset_name
+        output_file = os.path.join(config.ANNOTATIONS_DIR, f"{artifact_name}_update_annotations.json")
         dataset_output_file = os.path.join(
-            config.ANNOTATIONS_DIR, f"{dataset_name}_dataset_update_annotations.json"
+            config.ANNOTATIONS_DIR, f"{artifact_name}_dataset_update_annotations.json"
         )
         save_annotation_file(annotations_output, output_file)
-        save_annotation_file({dataset_name: dataset_annotations}, dataset_output_file)
+        if not getattr(workflow, 'SKIP_DATASET_ANNOTATIONS', False):
+            save_annotation_file({dataset_name: dataset_annotations}, dataset_output_file)
 
         print("\n" + "=" * 60)
         print("✅ PHASE 1 COMPLETE — Template generated")
         print("=" * 60)
         print(f"File annotations saved to: {output_file}")
-        print(f"Dataset annotations saved to: {dataset_output_file}")
+        if not getattr(workflow, 'SKIP_DATASET_ANNOTATIONS', False):
+            print(f"Dataset annotations saved to: {dataset_output_file}")
         print(f"Total files        : {len(annotations_output)}")
         if mapping_out:
             print(f"Mapping file       : {mapping_out}")
@@ -8143,6 +8162,9 @@ def handle_update_workflow(args, config):
         'version_label': version_label,
         'version_comment': version_comment,
         'skip_validation': skip_validation,
+        # The plan layer needs these configured release-set IDs to snapshot,
+        # refresh, and verify every related Dataset membership.
+        'related_dataset_ids': update_options.get('related_dataset_ids', []),
     }
     result = run_update(
         SynapseOperations(syn, clean_annotations_for_synapse),
@@ -11526,7 +11548,7 @@ Examples:
                                help='JSON file→view review manifest for selected general staged-tabular discovery (Phase 1 only)')
     update_parser.add_argument('--include-violation-values', action='store_true', default=None,
                                help='DANGEROUS: include raw date violations in ALL ALS terminal/report output')
-    update_parser.add_argument('--workflow', choices=['general', 'all_als'],
+    update_parser.add_argument('--workflow', choices=['general', 'all_als', 'biosend_all_als'],
                                help='Update policy (default: dataset update.workflow, then general)')
     update_parser.add_argument('--identity-manifest',
                                help='CSV mapping staging IDs/filenames to release filenames and target IDs')

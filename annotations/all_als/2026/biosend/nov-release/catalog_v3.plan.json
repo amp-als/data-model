@@ -1,0 +1,445 @@
+{
+  "actions": [
+    {
+      "destination": "syn78876822",
+      "filename": "ALL_ALS_Biospecimen_Catalog.csv",
+      "kind": "version_staging",
+      "refresh_membership": true,
+      "source_id": "syn78704655",
+      "target_id": "syn77435774"
+    }
+  ],
+  "annotations_sha256": "c441587b72fdd9feaa597b90c939e9a9037b4a9c8ef76a2312fdc1a24f03d62c",
+  "dataset_id": "syn78805407",
+  "dataset_memberships": {
+    "syn78805407": [
+      {
+        "id": "syn68905755",
+        "version": 21
+      },
+      {
+        "id": "syn68905756",
+        "version": 21
+      },
+      {
+        "id": "syn68905758",
+        "version": 21
+      },
+      {
+        "id": "syn68905759",
+        "version": 21
+      },
+      {
+        "id": "syn68905760",
+        "version": 21
+      },
+      {
+        "id": "syn68905761",
+        "version": 21
+      },
+      {
+        "id": "syn68905762",
+        "version": 21
+      },
+      {
+        "id": "syn68905763",
+        "version": 21
+      },
+      {
+        "id": "syn68905765",
+        "version": 18
+      },
+      {
+        "id": "syn68905766",
+        "version": 21
+      },
+      {
+        "id": "syn68905772",
+        "version": 21
+      },
+      {
+        "id": "syn68905773",
+        "version": 21
+      },
+      {
+        "id": "syn68905774",
+        "version": 21
+      },
+      {
+        "id": "syn68905775",
+        "version": 21
+      },
+      {
+        "id": "syn68905776",
+        "version": 17
+      },
+      {
+        "id": "syn68905777",
+        "version": 21
+      },
+      {
+        "id": "syn68905778",
+        "version": 21
+      },
+      {
+        "id": "syn68905780",
+        "version": 21
+      },
+      {
+        "id": "syn68905781",
+        "version": 21
+      },
+      {
+        "id": "syn68905782",
+        "version": 21
+      },
+      {
+        "id": "syn68905783",
+        "version": 21
+      },
+      {
+        "id": "syn68905784",
+        "version": 21
+      },
+      {
+        "id": "syn72663738",
+        "version": 12
+      },
+      {
+        "id": "syn72663740",
+        "version": 12
+      },
+      {
+        "id": "syn72663741",
+        "version": 12
+      },
+      {
+        "id": "syn72663742",
+        "version": 12
+      },
+      {
+        "id": "syn72663744",
+        "version": 12
+      },
+      {
+        "id": "syn72663745",
+        "version": 12
+      },
+      {
+        "id": "syn72663746",
+        "version": 12
+      },
+      {
+        "id": "syn72663747",
+        "version": 12
+      },
+      {
+        "id": "syn72663748",
+        "version": 12
+      },
+      {
+        "id": "syn72663750",
+        "version": 12
+      },
+      {
+        "id": "syn73806089",
+        "version": 16
+      },
+      {
+        "id": "syn74145004",
+        "version": 10
+      },
+      {
+        "id": "syn77435774",
+        "version": 2
+      },
+      {
+        "id": "syn78528665",
+        "version": 3
+      },
+      {
+        "id": "syn78528667",
+        "version": 3
+      },
+      {
+        "id": "syn78528678",
+        "version": 3
+      },
+      {
+        "id": "syn78528693",
+        "version": 3
+      },
+      {
+        "id": "syn78528703",
+        "version": 3
+      },
+      {
+        "id": "syn78528704",
+        "version": 3
+      },
+      {
+        "id": "syn78528706",
+        "version": 3
+      },
+      {
+        "id": "syn78800542",
+        "version": 12
+      },
+      {
+        "id": "syn78800543",
+        "version": 12
+      },
+      {
+        "id": "syn78800546",
+        "version": 12
+      },
+      {
+        "id": "syn78800550",
+        "version": 12
+      }
+    ]
+  },
+  "format_version": 2,
+  "members": [
+    {
+      "id": "syn68905755",
+      "version": 21
+    },
+    {
+      "id": "syn68905756",
+      "version": 21
+    },
+    {
+      "id": "syn68905758",
+      "version": 21
+    },
+    {
+      "id": "syn68905759",
+      "version": 21
+    },
+    {
+      "id": "syn68905760",
+      "version": 21
+    },
+    {
+      "id": "syn68905761",
+      "version": 21
+    },
+    {
+      "id": "syn68905762",
+      "version": 21
+    },
+    {
+      "id": "syn68905763",
+      "version": 21
+    },
+    {
+      "id": "syn68905765",
+      "version": 18
+    },
+    {
+      "id": "syn68905766",
+      "version": 21
+    },
+    {
+      "id": "syn68905772",
+      "version": 21
+    },
+    {
+      "id": "syn68905773",
+      "version": 21
+    },
+    {
+      "id": "syn68905774",
+      "version": 21
+    },
+    {
+      "id": "syn68905775",
+      "version": 21
+    },
+    {
+      "id": "syn68905776",
+      "version": 17
+    },
+    {
+      "id": "syn68905777",
+      "version": 21
+    },
+    {
+      "id": "syn68905778",
+      "version": 21
+    },
+    {
+      "id": "syn68905780",
+      "version": 21
+    },
+    {
+      "id": "syn68905781",
+      "version": 21
+    },
+    {
+      "id": "syn68905782",
+      "version": 21
+    },
+    {
+      "id": "syn68905783",
+      "version": 21
+    },
+    {
+      "id": "syn68905784",
+      "version": 21
+    },
+    {
+      "id": "syn72663738",
+      "version": 12
+    },
+    {
+      "id": "syn72663740",
+      "version": 12
+    },
+    {
+      "id": "syn72663741",
+      "version": 12
+    },
+    {
+      "id": "syn72663742",
+      "version": 12
+    },
+    {
+      "id": "syn72663744",
+      "version": 12
+    },
+    {
+      "id": "syn72663745",
+      "version": 12
+    },
+    {
+      "id": "syn72663746",
+      "version": 12
+    },
+    {
+      "id": "syn72663747",
+      "version": 12
+    },
+    {
+      "id": "syn72663748",
+      "version": 12
+    },
+    {
+      "id": "syn72663750",
+      "version": 12
+    },
+    {
+      "id": "syn73806089",
+      "version": 16
+    },
+    {
+      "id": "syn74145004",
+      "version": 10
+    },
+    {
+      "id": "syn77435774",
+      "version": 2
+    },
+    {
+      "id": "syn78528665",
+      "version": 3
+    },
+    {
+      "id": "syn78528667",
+      "version": 3
+    },
+    {
+      "id": "syn78528678",
+      "version": 3
+    },
+    {
+      "id": "syn78528693",
+      "version": 3
+    },
+    {
+      "id": "syn78528703",
+      "version": 3
+    },
+    {
+      "id": "syn78528704",
+      "version": 3
+    },
+    {
+      "id": "syn78528706",
+      "version": 3
+    },
+    {
+      "id": "syn78800542",
+      "version": 12
+    },
+    {
+      "id": "syn78800543",
+      "version": 12
+    },
+    {
+      "id": "syn78800546",
+      "version": 12
+    },
+    {
+      "id": "syn78800550",
+      "version": 12
+    }
+  ],
+  "options": {
+    "local_files_dir": null,
+    "release_folder": "syn78876822",
+    "skip_validation": false,
+    "version_comment": "November 2026 Release",
+    "version_label": "v3-NOV"
+  },
+  "plan_id": "066c31a8d2bfde4682f821ba9b2ef653a3e9d696e7176f042b51372d98af543e",
+  "related_dataset_ids": [],
+  "snapshots": {
+    "syn77435774": {
+      "annotations_sha256": "17e2e1a501f2152afd10bdac232b304beacdaee4299e347df954896764206cc4",
+      "concreteType": "org.sagebionetworks.repo.model.FileEntity",
+      "dataFileHandleId": "179834368",
+      "etag": "655e2417-077c-434b-909a-df3bf21e775b",
+      "id": "syn77435774",
+      "name": "ALL_ALS_Biospecimen_Catalog.csv",
+      "parentId": "syn78876822",
+      "versionLabel": "v2-OCT",
+      "versionNumber": 2
+    },
+    "syn78704655": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "concreteType": "org.sagebionetworks.repo.model.FileEntity",
+      "dataFileHandleId": "179381436",
+      "etag": "0ed83f3c-8783-4404-b779-766016603934",
+      "id": "syn78704655",
+      "name": "ALL_ALS_catalog_2026-11-14.csv",
+      "parentId": "syn78897165",
+      "versionLabel": "1",
+      "versionNumber": 1
+    },
+    "syn78805407": {
+      "annotations_sha256": "aabed54372bf109b6f37869900c2b9a75d972f5929d198bd10365d1b22ef89d0",
+      "concreteType": "org.sagebionetworks.repo.model.table.Dataset",
+      "dataFileHandleId": null,
+      "etag": "35f4de72-fcad-4f64-bc73-c21249abfa74",
+      "id": "syn78805407",
+      "name": "ASSESS ALL ALS Clinical Dataset",
+      "parentId": "syn68702804",
+      "versionLabel": "in progress",
+      "versionNumber": 13
+    },
+    "syn78876822": {
+      "annotations_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "concreteType": "org.sagebionetworks.repo.model.Folder",
+      "dataFileHandleId": null,
+      "etag": "bf461b37-81df-4fa8-853c-1f587eea80fa",
+      "id": "syn78876822",
+      "name": "BioSend Release",
+      "parentId": "syn68885183",
+      "versionLabel": null,
+      "versionNumber": null
+    }
+  },
+  "workflow": "biosend_all_als"
+}

@@ -96,6 +96,21 @@ datasets:
     subject_file_type: "multi"
 
 
+  # Standalone BioSEND inventory-catalog release workflow. This uses ASSESS
+  # only as the primary Dataset anchor; it does not inherit ASSESS form settings.
+  BIOSEND_ALL_ALS_CATALOG:
+    dataset_id: "syn78805407"
+    dataset_type: "Clinical"
+    release_folder: "syn78876822"
+    update:
+      workflow: biosend_all_als
+      artifact_name: "BioSEND_ALL_ALS_Catalog"
+      canonical_catalog_entity_id: "syn77435774"
+      related_dataset_ids:
+        - "syn78805407"
+        - "syn78845021"
+        - "syn78805596"
+
   # ALS_Compute_Dataset:
   #   staging_folder: "syn68753414"
   #   release_folder: "syn73686161"

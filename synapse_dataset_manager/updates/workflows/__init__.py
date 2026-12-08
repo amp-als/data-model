@@ -1,8 +1,12 @@
 """Explicit registry of trusted update workflows."""
 
-from . import general, all_als
+from . import all_als, biosend_all_als, general
 
-WORKFLOWS = {'general': general, 'all_als': all_als}
+WORKFLOWS = {
+    'general': general,
+    'all_als': all_als,
+    'biosend_all_als': biosend_all_als,
+}
 
 
 def get_workflow(name):

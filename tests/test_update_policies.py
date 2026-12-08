@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from synapse_dataset_manager import cli
-from synapse_dataset_manager.updates.workflows import get_workflow, general
+from synapse_dataset_manager.updates.workflows import biosend_all_als, get_workflow, general
 from synapse_dataset_manager.updates.dictionaries import build_mapping, apply_group_annotations
 
 
@@ -147,8 +147,36 @@ class IdentityTests(unittest.TestCase):
 
     def test_registry_explicit(self):
         self.assertIs(get_workflow('general'), general)
+        self.assertIs(get_workflow('biosend_all_als'), biosend_all_als)
         with self.assertRaises(ValueError):
             get_workflow('/tmp/custom.py')
+
+    def test_biosend_all_als_requires_explicit_existing_targets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'identity.csv'
+            with self.assertRaisesRegex(ValueError, 'related_dataset_ids'):
+                biosend_all_als.prepare(None, files(source='catalog.csv'), directory, {}, Mock())
+            with self.assertRaisesRegex(ValueError, 'identity-manifest'):
+                biosend_all_als.prepare(None, files(source='catalog.csv'), directory,
+                                         {'related_dataset_ids': ['related']}, Mock())
+            path.write_text('source_synapse_id,target_synapse_id\nsource,target\n')
+            names, paths, groups, targets = biosend_all_als.prepare(
+                None, files(source='catalog.csv'), directory,
+                {'identity_manifest': str(path), 'related_dataset_ids': ['related']}, Mock(),
+            )
+            self.assertEqual((names, paths, groups, targets),
+                             ({'source': 'catalog.csv'}, {}, {}, {'source': 'target'}))
+            self.assertEqual(
+                biosend_all_als.match(files(target='released.csv'), files(source='catalog.csv'),
+                                       names, groups, targets, Mock()),
+                {'target': 'source'},
+            )
+            with self.assertRaisesRegex(ValueError, 'canonical_catalog_entity_id'):
+                biosend_all_als.prepare(
+                    None, files(source='catalog.csv'), directory,
+                    {'identity_manifest': str(path), 'related_dataset_ids': ['related'],
+                     'canonical_catalog_entity_id': 'other'}, Mock(),
+                )
 
 
 class FileTypeTests(unittest.TestCase):

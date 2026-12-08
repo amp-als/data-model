@@ -1,0 +1,26 @@
+{
+  "plan_id": "066c31a8d2bfde4682f821ba9b2ef653a3e9d696e7176f042b51372d98af543e",
+  "status": "complete",
+  "actions": [
+    {
+      "destination": "syn78876822",
+      "filename": "ALL_ALS_Biospecimen_Catalog.csv",
+      "kind": "version_staging",
+      "refresh_membership": true,
+      "source_id": "syn78704655",
+      "target_id": "syn77435774",
+      "status": "verified",
+      "observed_state": {
+        "id": "syn77435774",
+        "etag": "5c44cde6-9521-44e0-9234-085dbc835e18",
+        "name": "ALL_ALS_Biospecimen_Catalog.csv",
+        "parentId": "syn78876822",
+        "versionNumber": 3,
+        "versionLabel": "v3-NOV",
+        "dataFileHandleId": "179834400",
+        "concreteType": "org.sagebionetworks.repo.model.FileEntity",
+        "annotations_sha256": "2287cf46540c5c978b58292af5c11a900039154824dc71c4d37b4d7e7a258948"
+      }
+    }
+  ]
+}

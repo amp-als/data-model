@@ -1,0 +1,82 @@
+{
+  "syn77435774": {
+    "ALL_ALS_Biospecimen_Catalog.csv": {
+      "_file_type": "ClinicalRecordSetFile",
+      "_schema_source": "json-schema",
+      "_created_timestamp": "2026-12-07T22:50:12.991066+00:00",
+      "title": [
+        "ALL_ALS_catalog_2026-11-14.csv"
+      ],
+      "vendor": [
+        "BioSEND"
+      ],
+      "creator": [
+        "Access for All in ALS (ALL ALS)"
+      ],
+      "disease": [
+        "ALS"
+      ],
+      "program": [
+        "ALL ALS"
+      ],
+      "species": [
+        "Homo sapiens"
+      ],
+      "dataType": [
+        "clinical",
+        "metadata"
+      ],
+      "keywords": [
+        "ALL ALS",
+        "biospecimen inventory",
+        "clinical metadata",
+        "sample availability",
+        "biorepository"
+      ],
+      "studyType": [
+        "aggregate"
+      ],
+      "fileFormat": [
+        "csv"
+      ],
+      "repository": [
+        "ALL ALS"
+      ],
+      "contributor": [
+        "Access for All in ALS (ALL ALS)"
+      ],
+      "description": "Aggregate inventory of ALL ALS biospecimens, including sample collection and visit information, biorepository availability, DNA/RNA concentration and quality metrics, and inventory dates.",
+      "keyMeasures": [
+        "biospecimen inventory",
+        "biorepository availability",
+        "DNA/RNA concentration",
+        "sample quality metrics"
+      ],
+      "recordCount": [
+        24942
+      ],
+      "alternateName": [
+        "ALL ALS Biospecimen Inventory Catalog"
+      ],
+      "analysisTypes": [
+        "biospecimen_tracking"
+      ],
+      "clinicalDomain": [
+        "biospecimen_collection"
+      ],
+      "biospecimenType": [
+        "serum",
+        "plasma",
+        "blood",
+        "PBMC",
+        "csf"
+      ],
+      "subjectIdColumn": [
+        "GUID"
+      ],
+      "participant_count": 1998,
+      "hasLongitudinalData": false,
+      "_staging_id": "syn78704655"
+    }
+  }
+}

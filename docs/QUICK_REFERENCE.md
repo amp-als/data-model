@@ -505,7 +505,35 @@ mamba run -n amp-als python -m synapse_dataset_manager update \
 # ALL ALS must now be selected explicitly
 mamba run -n amp-als python -m synapse_dataset_manager -c configs/config.yaml update \
   --use-config ALL_ALS_ASSESS --workflow all_als
+
+# BioSEND ALL ALS catalog releases: every staging source must explicitly target
+# an existing canonical Dataset member; additions and filename-derived matching
+# are rejected.
+mamba run -n amp-als python -m synapse_dataset_manager -c configs/config.yaml update \
+  --use-config BIOSEND_ALL_ALS_CATALOG \
+  --staging-folder syn12345 \
+  --identity-manifest annotations/biosend_catalog_identity.csv
 ```
+
+`biosend_all_als` is intended for recurring BioSEND ALL ALS catalog version releases. Its
+identity manifest must provide both `source_synapse_id` and `target_synapse_id` for every
+staged file, and every target must already be a member of `--dataset-id` and every configured
+related Dataset. Configure a standalone catalog profile (rather than reusing an
+ASSESS/PREVENT profile):
+
+```yaml
+update:
+  workflow: biosend_all_als
+  artifact_name: BioSEND_ALL_ALS_Catalog
+  related_dataset_ids: [syn78805407, syn78845021, syn78805596]
+```
+
+The plan snapshots, refreshes, and verifies every configured Dataset reference after a single
+canonical file-version upload. It is file-level only: Phase 1 emits only explicitly
+manifest-mapped catalog targets and never generates or applies Dataset annotation artifacts. This workflow intentionally ignores inherited ALL ALS form
+`data_dict` and `mapping` settings; use the reviewed catalog annotation artifact instead. It
+reuses the reviewed-plan workflow: create a plan without `--execute`, review it, then replay
+that plan with `--execute`. It never proposes an addition or guesses a target by filename.
 
 Identity manifests are CSV files, separate from annotation-value `.dict` mappings:
 
