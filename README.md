@@ -408,21 +408,24 @@ source workflow and the shape of the input data:
 
 ```mermaid
 graph LR
-    SOURCE["Source data or metadata"] --> METHOD{"Mapping method"}
-    METHOD --> JSONATA["JSONata expressions\n(mapping/*.jsonata)"]
-    METHOD --> DICT["Mapping dictionaries\n(mapping/*.dict)"]
-    JSONATA --> SCHEMA["Standardized LinkML schema"]
-    DICT --> ANNOTATIONS["Dataset/file annotations"]
-    SCHEMA --> OUTPUT["Validated portal artifacts"]
-    ANNOTATIONS --> OUTPUT
+    MODEL["LinkML source model\n(modules/*.yaml)"] --> SCHEMA["Generated schemas\n(json-schemas/)"]
+    SOURCE["Source data or metadata"] --> METHOD{"Optional mapping method"}
+    METHOD --> JSONATA["JSONata expression\nC-Path only"]
+    METHOD --> DICT["Mapping dictionary\n(mapping/*.dict)"]
+    JSONATA --> ANNOTATIONS["Dataset/file annotations"]
+    DICT --> ANNOTATIONS
+    SCHEMA --> VALIDATE["Schema validation"]
+    ANNOTATIONS --> VALIDATE
+    VALIDATE --> OUTPUT["Validated portal artifacts"]
 ```
 
-#### JSONata mappings
+#### JSONata mapping for C-Path
 
-JSONata files are used for source-to-schema transformations where the input is a structured
-JSON document. The repository currently includes `mapping/cpath.jsonata`; the transformation
-scripts and JSONata files should be treated as source-specific tooling rather than a universal
-mapping requirement.
+`mapping/cpath.jsonata` is used exclusively by the [C-Path ORCA workflow](https://github.com/Sage-Bionetworks-Workflows/orca-recipes/tree/als-kp-dag-refactor)
+to pull and transform data from C-Path. It is not required for the LinkML model or for other
+repository workflows. The LinkML source model under `modules/` is compiled into schemas
+independently, and mapped output from any workflow should be validated against those generated
+schemas.
 
 #### Mapping dictionaries (`.dict`)
 
@@ -439,9 +442,6 @@ Examples include:
 - `mapping/PREVENT_ALL_ALS_Dataset.dict`
 - `mapping/ASSESS_Speech.dict` and `mapping/PREVENT_Speech.dict`
 - `mapping/ALL_ALS_Biomarker.dict` and `mapping/all_als_nfl.dict`
-- `mapping/target_als.dict`
-- `mapping/Abbvie_Olink.dict`
-- `mapping/GSE126541.dict`
 
 ### Mapping Workflows
 
@@ -463,10 +463,9 @@ python synapse_dataset_manager.py create \
   --mapping mapping/study.dict
 ```
 
-No JSONata execution script is currently maintained in this repository. The legacy
-`mapping/cpath.jsonata` expression requires an external JSONata evaluator and should be
-reviewed against the current schema before use. Always validate generated output against the
-appropriate schema under `json-schemas/`.
+The LinkML model and generated schemas are independent of the mapping format. Whether annotations
+are produced by the C-Path JSONata workflow or by a reviewed `.dict` mapping, validate the
+resulting output against the appropriate schema under `json-schemas/`.
 
 ### Mapping Features
 
