@@ -61,6 +61,11 @@ def family_rows(rows):
     return families
 
 
+def top_categories(counts, limit=5):
+    """Return the most common tags with deterministic ordering for tied counts."""
+    return sorted(counts.items(), key=lambda item: (-item[1], item[0].casefold()))[:limit]
+
+
 def canonical_family_metrics(members):
     """Use the largest reported study/cohort count once per confirmed family."""
     def maximum(field):
@@ -126,12 +131,12 @@ def main():
     print(f"Studies: {dedup_studies} deduplicated ({raw_studies} raw per-entity sum)")
     print(f"Cohorts: {dedup_cohorts} deduplicated ({raw_cohorts} raw per-entity sum)")
     print()
-    print("DEDUPLICATED STUDY TYPE COMPOSITION (family tags)")
-    for value, count in study_types.most_common():
+    print("TOP 5 DEDUPLICATED STUDY TYPES (family tags)")
+    for value, count in top_categories(study_types):
         print(f"{value}: {count}")
     print()
-    print("DEDUPLICATED COHORT TYPE COMPOSITION (family tags)")
-    for value, count in cohort_types.most_common():
+    print("TOP 5 DEDUPLICATED COHORT TYPES (family tags)")
+    for value, count in top_categories(cohort_types):
         print(f"{value}: {count}")
     print()
     print("CONFIRMED DEDUPLICATION GROUPS")
