@@ -728,14 +728,6 @@
       "title": "Species",
       "type": "array"
     },
-    "subject": {
-      "description": "Applicable subject term(s) for cataloging; use the Library of Congress Subject Headings (LCSH) scheme.",
-      "items": {
-        "type": "string"
-      },
-      "title": "Subject",
-      "type": "array"
-    },
     "suppLoc": {
       "description": "Location where the speech session was recorded (SDTM SUPPLOC). Typically Clinical_Site for clinic-based collection or Remote/Home for remote collection.\n",
       "title": "Collection Location (SUPPLOC)",

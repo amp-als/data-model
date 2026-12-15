@@ -21,18 +21,12 @@ Non-negotiable highlights (the full rules live in that doc):
   emitted unconstrained.
 - **Always rebuild and verify** after a change (see §8 of the rules doc).
 
-## synapse_dataset_manager.py changes — REQUIRED documentation
+## Synapse Dataset Manager
 
-**Whenever you add a new command/subcommand, flag, or otherwise user-facing feature to
-`synapse_dataset_manager.py`, you MUST document it in
-[`docs/QUICK_REFERENCE.md`](docs/QUICK_REFERENCE.md) in the same change — no exceptions.**
-
-- Add a new numbered section (or extend an existing one) with a runnable example command
-  and a short explanation of what it does and its key flags.
-- Add the new subcommand to the `--help` examples list at the bottom of that doc.
-- If the feature is substantial enough to need a deeper writeup, add a dedicated doc under
-  `docs/` (see `docs/UPLOAD_LOCAL_WORKFLOW.md`, `docs/RENAME_FILES.md` for examples) and
-  link it from the `QUICK_REFERENCE.md` entry.
+The Synapse Dataset Manager is maintained in the
+[`amp-als/synapse_dataset_manager`](https://github.com/amp-als/synapse_dataset_manager)
+repository. Do not add manager code or manager-specific operational documentation here.
+This repository supplies the LinkML model and generated JSON Schemas that the manager consumes.
 
 ## Annotation verification
 
@@ -40,11 +34,10 @@ For annotation-generation work, **do not verify mappings, counts, or annotation 
 
 ## Build environment
 
-All build/CLI commands run through the `amp-als` env:
+All data-model build commands run through the `amp-als` env:
 
 ```bash
 mamba run -n amp-als make <Target>     # e.g. OmicDataset, ClinicalFile, all
-mamba run -n amp-als python synapse_dataset_manager.py <command> ...
 ```
 
 ## More repo guidance

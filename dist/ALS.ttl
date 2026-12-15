@@ -8,18 +8,18 @@
 <https://w3id.org/synapse/amp-als/vocab/metadata-schema> a linkml:SchemaDefinition ;
     dcterms:license "https://creativecommons.org/publicdomain/zero/1.0/" ;
     dcterms:title "Metadata Schema Template" ;
-    sh:declare [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+    sh:declare [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+            sh:prefix "prov" ],
+        [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
             sh:prefix "skos" ],
-        [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
-            sh:prefix "rdfs" ],
         [ sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
             sh:prefix "linkml" ],
+        [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+            sh:prefix "rdfs" ],
         [ sh:namespace "http://schema.org/"^^xsd:anyURI ;
             sh:prefix "schema" ],
         [ sh:namespace "https://w3id.org/synapse/amp-als/vocab/"^^xsd:anyURI ;
-            sh:prefix "als" ],
-        [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
-            sh:prefix "prov" ] ;
+            sh:prefix "als" ] ;
     linkml:classes <https://w3id.org/synapse/amp-als/vocab/ALSFRSAssessment>,
         <https://w3id.org/synapse/amp-als/vocab/AdverseEvent>,
         <https://w3id.org/synapse/amp-als/vocab/AssessmentAdministration>,
@@ -245,7 +245,7 @@
         <https://w3id.org/synapse/amp-als/vocab/WithdrawalReasonEnum>,
         <https://w3id.org/synapse/amp-als/vocab/WorkflowEnum>,
         <https://w3id.org/synapse/amp-als/vocab/WorkingDistanceUnitEnum> ;
-    linkml:generation_date "2026-12-07T23:34:14"^^xsd:dateTime ;
+    linkml:generation_date "2026-12-12T17:31:12"^^xsd:dateTime ;
     linkml:id "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:imports "linkml:types"^^xsd:anyURI ;
     linkml:metamodel_version "1.7.0" ;
@@ -464,7 +464,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/comorbidity__comorbidityId>,
         <https://w3id.org/synapse/amp-als/vocab/comorbidity__conditionName>,
@@ -945,8 +944,8 @@
         <https://w3id.org/synapse/amp-als/vocab/visit__visitStatus>,
         <https://w3id.org/synapse/amp-als/vocab/visit__visitType> ;
     linkml:source_file "ALS.yaml" ;
-    linkml:source_file_date "2026-12-07T23:34:11"^^xsd:dateTime ;
-    linkml:source_file_size 407360 ;
+    linkml:source_file_date "2026-12-12T17:31:08"^^xsd:dateTime ;
+    linkml:source_file_size 407066 ;
     linkml:types <https://w3id.org/synapse/amp-als/vocab/boolean>,
         <https://w3id.org/synapse/amp-als/vocab/curie>,
         <https://w3id.org/synapse/amp-als/vocab/date>,
@@ -1560,7 +1559,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -2017,7 +2015,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -2068,7 +2065,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -7760,12 +7756,6 @@
 
 <https://w3id.org/synapse/amp-als/vocab/study_management> linkml:description "Study management metadata" .
 
-<https://w3id.org/synapse/amp-als/vocab/subject> a linkml:SlotDefinition ;
-    dcterms:title "Subject" ;
-    linkml:description "Applicable subject term(s) for cataloging; use the Library of Congress Subject Headings (LCSH) scheme." ;
-    linkml:multivalued true ;
-    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> .
-
 <https://w3id.org/synapse/amp-als/vocab/subjectCooperation> a linkml:SlotDefinition ;
     dcterms:title "Subject Cooperation" ;
     linkml:description "Level of subject cooperation during assessment" ;
@@ -9199,7 +9189,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -9248,7 +9237,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -13810,11 +13798,11 @@
     dcterms:title "Sex" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:any_of [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/NotApplicableEnum> ],
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/SexEnum> ],
         [ a linkml:AnonymousSlotExpression ;
             linkml:range <https://w3id.org/synapse/amp-als/vocab/UnknownEnum> ],
         [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/SexEnum> ] ;
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/NotApplicableEnum> ] ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/sex"^^xsd:anyURI ;
     linkml:description "Biological sex of subject.",
         "Phenotypic expression of chromosomal makeup that defines a study subject as male, female, or other." ;
@@ -15247,7 +15235,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/completenessLevel>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
@@ -15945,7 +15932,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/completenessLevel>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
@@ -17105,7 +17091,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -17603,7 +17588,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -18166,7 +18150,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -18385,7 +18368,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -18526,7 +18508,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/completenessLevel>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
@@ -18655,9 +18636,9 @@
     dcterms:title "Data Type" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:any_of [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/Data> ],
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/Metadata> ],
         [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/Metadata> ] ;
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/Data> ] ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/dataType"^^xsd:anyURI ;
     linkml:description "Biomarker data types and processing levels contained in this file.",
         "Biomarker data types and processing levels included in this dataset.",
@@ -18737,7 +18718,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -18784,7 +18764,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/completenessLevel>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
@@ -18833,7 +18812,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -18872,7 +18850,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -18923,7 +18900,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -19006,7 +18982,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -19329,17 +19304,6 @@
     linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/sameAs"^^xsd:anyURI .
 
-<https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject> a linkml:SlotDefinition ;
-    dcterms:title "Subject" ;
-    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
-    skos:prefLabel "subject" ;
-    linkml:description "Applicable subject term(s) for cataloging; use the Library of Congress Subject Headings (LCSH) scheme." ;
-    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin> ;
-    linkml:multivalued true ;
-    linkml:owner <https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin> ;
-    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
-    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/subject"^^xsd:anyURI .
-
 <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url> a linkml:SlotDefinition ;
     dcterms:title "URL" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
@@ -19402,6 +19366,28 @@
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__sampleType>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__software>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__standardizationLevel> .
+
+<https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin> a linkml:ClassDefinition ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/alternateName>,
+        <https://w3id.org/synapse/amp-als/vocab/program>,
+        <https://w3id.org/synapse/amp-als/vocab/sameAs>,
+        <https://w3id.org/synapse/amp-als/vocab/url> ;
+    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin"^^xsd:anyURI ;
+    linkml:description "Mixin for metadata attributes shared across all file and dataset types" ;
+    linkml:mixin true ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/synapse/amp-als/vocab/citation>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
+        <https://w3id.org/synapse/amp-als/vocab/contributor>,
+        <https://w3id.org/synapse/amp-als/vocab/creator>,
+        <https://w3id.org/synapse/amp-als/vocab/description>,
+        <https://w3id.org/synapse/amp-als/vocab/repository>,
+        <https://w3id.org/synapse/amp-als/vocab/species> .
 
 <https://w3id.org/synapse/amp-als/vocab/Phenoconversion> a linkml:ClassDefinition ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
@@ -19609,30 +19595,6 @@
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__nihguid>,
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__originalSubjectId>,
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__sampleType> .
-
-<https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin> a linkml:ClassDefinition ;
-    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
-    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/alternateName>,
-        <https://w3id.org/synapse/amp-als/vocab/program>,
-        <https://w3id.org/synapse/amp-als/vocab/sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/subject>,
-        <https://w3id.org/synapse/amp-als/vocab/url> ;
-    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin"^^xsd:anyURI ;
-    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin"^^xsd:anyURI ;
-    linkml:description "Mixin for metadata attributes shared across all file and dataset types" ;
-    linkml:mixin true ;
-    linkml:slot_usage [ ] ;
-    linkml:slots <https://w3id.org/synapse/amp-als/vocab/citation>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
-        <https://w3id.org/synapse/amp-als/vocab/contributor>,
-        <https://w3id.org/synapse/amp-als/vocab/creator>,
-        <https://w3id.org/synapse/amp-als/vocab/description>,
-        <https://w3id.org/synapse/amp-als/vocab/repository>,
-        <https://w3id.org/synapse/amp-als/vocab/species> .
 
 <https://w3id.org/synapse/amp-als/vocab/Comorbidity> a linkml:ClassDefinition ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
@@ -20158,7 +20120,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,
@@ -20278,7 +20239,6 @@
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__subject>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
         <https://w3id.org/synapse/amp-als/vocab/contributor>,
         <https://w3id.org/synapse/amp-als/vocab/creator>,

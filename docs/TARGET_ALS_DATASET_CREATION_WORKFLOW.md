@@ -1,6 +1,6 @@
 # Target ALS Dataset Creation Workflow
 
-This guide documents the complete workflow for creating a Target ALS dataset in Synapse using the mapping-based annotation system.
+This guide documents the data-model requirements for creating a Target ALS dataset in Synapse using the mapping-based annotation system. The CLI workflows are maintained in the [Synapse Dataset Manager repository](https://github.com/amp-als/synapse_dataset_manager); run the commands below from that checkout against JSON Schemas generated from this repository.
 
 ## Overview
 

@@ -3,8 +3,8 @@
 > **Implementation status:** This is an operational plan/roadmap, not a currently implemented
 > workflow. The standalone transfer script, SQLite state store, and several provenance/QC steps
 > described below are not present in `scripts/`. Do not treat the commands as runnable until
-> those components are implemented and linked here. Current repository-supported preflight,
-> staging, and annotation commands are documented in `QUICK_REFERENCE.md`.
+> those components are implemented and linked here. Current manager preflight, staging, and
+> annotation commands are documented in the [Synapse Dataset Manager quick reference](https://github.com/amp-als/synapse_dataset_manager/blob/main/docs/QUICK_REFERENCE.md).
 
 ## Agent execution directive
 
@@ -18,7 +18,7 @@ Your responsibilities are to:
 4. Run the mandatory read-only preflight and resolve ordinary setup/tooling problems found by it.
 5. Present the preflight go/no-go report and stop before any raw-read action if it contains a no-go item.
 6. After preflight approval, execute the bounded pilot through FASTQ preparation and validation, but stop before upload for user file review and explicit approval.
-7. After the user records approval for a study, perform that study's approved serial upload work, generate/fill/validate the standard `synapse_dataset_manager` templates, apply annotations, verify uploads, and report the result.
+7. After the user records approval for a study, perform that study's approved serial upload work, generate/fill/validate standard templates with the [Synapse Dataset Manager](https://github.com/amp-als/synapse_dataset_manager), apply annotations, verify uploads, and report the result.
 8. Continue study by study until this four-study scope is complete, stopping only at the explicit user-review/approval gates or on a documented hard failure.
 
 Do not ask for confirmation for routine implementation choices. Make conservative, reproducible choices consistent with this document, record them in provenance, and report them. Do not start raw-read retrieval, create FASTQ upload folders, or upload FASTQs before the stated preflight and user-approval gates. Reference-genome selection, alignment, quantification, and all downstream analysis are out of scope.

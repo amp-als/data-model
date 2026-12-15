@@ -81,8 +81,8 @@ Every generated file schema has a corresponding `{Type}Nested.json` wrapper.
 
 ## Automatic `$schema` Injection
 
-When generating new templates via `synapse_dataset_manager.py`, the `$schema` key is automatically
-added based on the schema resolved from `--type` (see the rules above):
+When generating templates with the [Synapse Dataset Manager](https://github.com/amp-als/synapse_dataset_manager),
+the `$schema` key is automatically added based on the schema resolved from `--type` (see the rules above). Run the manager from its repository and point it at this repository's generated `json-schemas/` directory:
 
 ```bash
 # Dataset template — 'clinical' resolves to ClinicalDataset.json

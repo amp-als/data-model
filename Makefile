@@ -1,6 +1,6 @@
 FILE_SCHEMA_TYPES = File ClinicalFile ClinicalRecordSetFile ClinicalFileSetFile OmicFile OmicRecordSetFile OmicFileSetFile BiomarkerFile GEOFile SRAFile SpeechFile
 
-all: ALS.jsonld dist/ALS.yaml ALS.ttl Dataset ClinicalDataset OmicDataset BiomarkerDataset $(FILE_SCHEMA_TYPES) NestedSchemas GEODataset GEOFile SRADataset SRAFile SpeechDataset SpeechFile MetadataSchema
+all: ALS.jsonld dist/ALS.yaml dist/ALS.json ALS.ttl Dataset ClinicalDataset OmicDataset BiomarkerDataset $(FILE_SCHEMA_TYPES) NestedSchemas GEODataset GEOFile SRADataset SRAFile SpeechDataset SpeechFile MetadataSchema
 
 NestedSchemas: $(addsuffix Nested,$(FILE_SCHEMA_TYPES))
 
@@ -25,6 +25,9 @@ dist/ALS.yaml: $(SOURCES)
 	yq 'del(.. | select(has("enum_range")).enum_range)' merged_no_extra_meta.yaml > merged_no_inlined_range.yaml
 	yq 'del(.. | select(has("in_subset")).in_subset)' merged_no_inlined_range.yaml > dist/ALS.yaml
 	rm -f merged*.yaml
+
+dist/ALS.json: dist/ALS.yaml
+	yq -o=json dist/ALS.yaml > dist/ALS.json
 
 ALS.ttl: dist/ALS.yaml
 	gen-rdf dist/ALS.yaml > dist/ALS.ttl

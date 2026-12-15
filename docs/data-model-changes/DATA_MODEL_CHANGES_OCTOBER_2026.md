@@ -22,7 +22,7 @@ Commits `46d0f16` and `de4cfd8` added and refined AbbVie Olink biomarker annotat
 
 ## Related Tooling Changes
 
-October also modularized the Synapse Dataset Manager into a package and introduced reviewed plans, preflight workflows, schema-aware annotation exports, and direct schema-column merging. These changes are documented separately in the Dataset Manager documentation.
+October also modularized the Synapse Dataset Manager into a package and introduced reviewed plans, preflight workflows, schema-aware annotation exports, and direct schema-column merging. These changes are documented in the [Synapse Dataset Manager repository](https://github.com/amp-als/synapse_dataset_manager).
 
 ## Verification
 

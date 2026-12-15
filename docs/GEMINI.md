@@ -24,7 +24,7 @@ The project uses a `Makefile` to automate the build process. The following comma
 
 To run the build process, you'll need to have the required tools installed, including `yq`, `retold`, `gen-json-schema`, and `json-dereference`.
 
-The `synapse_dataset_manager.py` script is used to manage Synapse datasets. It provides a unified workflow for creating, updating, and annotating datasets. To use this script, you'll need to have the `synapseclient` library installed and configured with your Synapse credentials.
+Synapse dataset creation, updates, and annotation workflows are maintained in the [Synapse Dataset Manager repository](https://github.com/amp-als/synapse_dataset_manager). This repository provides the LinkML model and generated JSON Schemas consumed by that tool.
 
 ## Development Conventions
 

@@ -11,6 +11,7 @@ A LinkML-based data model for the AMP-ALS Knowledge Portal, designed to harmoniz
 - [Multi-Source Support](#multi-source-support)
 - [Build Artifacts](#build-artifacts)
 - [Data Mappings](#data-mappings)
+- [Dataset Indexing](#dataset-indexing)
 - [Development](#development)
 - [Repository Hygiene](#repository-hygiene)
 - [Contributing](#contributing)
@@ -28,8 +29,8 @@ This repository contains a comprehensive data model for ALS (Amyotrophic Lateral
 
 ### Prerequisites
 
-- Conda/Miniconda installed
-- Access to the `amp-als` conda environment (contains all required tools)
+- [Micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html), Mamba, or Conda installed
+- Git (the setup script clones the repository-local `retold` build tool when needed)
 
 ### Basic Usage
 
@@ -365,6 +366,7 @@ The data model is compiled into multiple formats for different use cases:
 | `ALS.jsonld` | Main output in schematic-compatible JSON-LD format | Distribution, schematic, Data Curator |
 | `json-schemas/*.json` | JSON Schema serializations for entities | Synapse platform, validation |
 | `dist/ALS.yaml` | Single LinkML-valid YAML file | LinkML tooling, development |
+| `dist/ALS.json` | JSON serialization of the merged LinkML model | LinkML tooling, development |
 | `dist/ALS.ttl` | Turtle RDF format | Linked data applications, SPARQL queries |
 | `dist/ALS_linkml.jsonld` | LinkML JSON-LD output | LinkML tooling |
 
@@ -445,23 +447,10 @@ Examples include:
 
 ### Mapping Workflows
 
-Generate a mapping scaffold from supported metadata files, then review and complete its targets and value translations:
-
-```bash
-python synapse_dataset_manager.py generate-mapping \
-  --input /data/study.csv \
-  --output mapping/study.dict
-```
-
-Apply a reviewed dictionary while creating file annotations:
-
-```bash
-python synapse_dataset_manager.py create \
-  --staging-folder syn123456 \
-  --dataset-name "My Study" \
-  --dataset-type biomarker \
-  --mapping mapping/study.dict
-```
+The Synapse Dataset Manager has moved to the
+[Synapse Dataset Manager repository](https://github.com/amp-als/synapse_dataset_manager).
+Use its documented workflows to generate or apply reviewed `.dict` mappings against schemas
+built by this repository.
 
 The LinkML model and generated schemas are independent of the mapping format. Whether annotations
 are produced by the C-Path JSONata workflow or by a reviewed `.dict` mapping, validate the
@@ -475,6 +464,14 @@ resulting output against the appropriate schema under `json-schemas/`.
 - **View and join rules** for file-level annotation generation
 - **Error handling and reviewable mapping artifacts**
 
+## Dataset Indexing
+
+The [Synapse Dataset Manager](https://github.com/amp-als/synapse_dataset_manager) uses this
+repository's generated JSON Schemas to create schema-aware Synapse Dataset tables and
+staging-folder entity views—the queryable indexes for datasets and their files. See
+[Dataset indexing with Synapse Dataset Manager](docs/DATASET_INDEXING.md) for the model-to-manager
+handoff and links to the manager's operational workflow.
+
 ## Development
 
 ### Environment Setup
@@ -484,8 +481,11 @@ resulting output against the appropriate schema under `json-schemas/`.
 git clone <repository-url>
 cd data-model
 
-# Activate the conda environment
-source ~/miniforge3/etc/profile.d/conda.sh
+# Create the environment, or update it and prune removed dependencies.
+# Re-run this command to take compatible dependency upgrades.
+bash local_setup/setup.sh
+
+# Activate the environment
 conda activate amp-als
 
 # Verify tools used by the build are available
@@ -493,6 +493,8 @@ which yq bb jq
 # The Makefile invokes the repository-local retold binary:
 ls retold/retold
 ```
+
+The environment tracks compatible Synapse client 4.x releases (`synapseclient>=4.15.0,<5`). Version 5 is intentionally excluded until legacy Synapse client APIs in the repository notebooks are migrated.
 
 ### Build and Test Commands
 
@@ -524,9 +526,6 @@ make -B
 # Validate schema format
 schematic schema convert ALS.jsonld
 
-# Run tests
-pytest tests/
-pytest -k "test_name"
 ```
 
 ### Mapping Validation
@@ -535,18 +534,8 @@ The repository does not currently include a JSONata execution script. The legacy
 `mapping/cpath.jsonata` expression requires an external JSONata evaluator and should be
 reviewed against the current schema before use.
 
-For dictionary-based workflows, generate or apply mappings through the Synapse Dataset
-Manager and review the resulting annotations against the appropriate schema:
-
-```bash
-python synapse_dataset_manager.py generate-mapping \
-  --input metadata/study.csv \
-  --output mapping/study.dict
-python synapse_dataset_manager.py create \
-  --staging-folder syn123456 \
-  --dataset-name "My Study" \
-  --mapping mapping/study.dict
-```
+For dictionary-based workflows, use the [Synapse Dataset Manager](https://github.com/amp-als/synapse_dataset_manager)
+to generate or apply mappings, then review its resulting annotations against the appropriate schema.
 
 ### Development Workflow
 
@@ -564,8 +553,8 @@ python synapse_dataset_manager.py create \
 2. **Choose the mapping format** based on the input and workflow:
    - Use a `.jsonata` expression for structured JSON-to-schema transformations.
    - Use a `.dict` mapping for tabular/ADAT metadata and Synapse Dataset Manager annotation
-     workflows. Generate a scaffold with `generate-mapping`, then review its targets and
-     value translations before applying it.
+     workflows. See the [manager repository](https://github.com/amp-als/synapse_dataset_manager)
+     for its current commands and review requirements.
 
 3. **Validate the generated output** against the appropriate schema under `json-schemas/`
    and document the new source and mapping workflow in this README and the relevant docs.
@@ -666,10 +655,10 @@ Omic schemas.
   additionally merge the SRA source files so the `is_a SRA…` chain resolves. Nested wrappers
   `json-schemas/GEOFileNested.json` and `SRAFileNested.json` support file-level annotation templates.
 
-**`synapse_dataset_manager.py`**
-- GEO/SRA schemas are resolved dynamically from generated schemas for template generation,
-  file-template generation, type detection, dataset creation, and column reordering; they
-  are not maintained through a fixed hand-written type allowlist.
+**Synapse Dataset Manager**
+- GEO/SRA schemas are consumed dynamically by the external
+  [Synapse Dataset Manager repository](https://github.com/amp-als/synapse_dataset_manager)
+  for template generation, type detection, dataset creation, and column reordering.
 
 **`geo` / `sra` in `DataSourceEnum`** (`modules/entities/Subject.yaml`) already existed as
 data-source prefixes and are unchanged.

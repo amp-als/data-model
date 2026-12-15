@@ -1372,14 +1372,6 @@
       "title": "Study Type",
       "type": "array"
     },
-    "subject": {
-      "description": "Applicable subject term(s) for cataloging; use the Library of Congress Subject Headings (LCSH) scheme.",
-      "items": {
-        "type": "string"
-      },
-      "title": "Subject",
-      "type": "array"
-    },
     "title": {
       "items": {
         "type": "string"

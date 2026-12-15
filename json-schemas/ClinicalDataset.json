@@ -1088,14 +1088,6 @@
       "title": "Study Count",
       "type": "integer"
     },
-    "subject": {
-      "description": "Applicable subject term(s) for cataloging; use the Library of Congress Subject Headings (LCSH) scheme.",
-      "items": {
-        "type": "string"
-      },
-      "title": "Subject",
-      "type": "array"
-    },
     "title": {
       "description": "Title of a resource.",
       "title": "Title",

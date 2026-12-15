@@ -2843,7 +2843,6 @@ enums:
         title: Open Data Commons Public Domain Dedication and License
         description: >
           This license is one of the Open Data Commons licenses and is like a public domain dedication. The copyright holder surrenders rights in a dataset using this license.
-
         source: https://opendatacommons.org/licenses/pddl/
       CC-BY:
         title: Creative Commons Attribution 4.0 International
@@ -2857,37 +2856,31 @@ enums:
         title: Open Data Commons Open Database License
         description: >
           This license is one of the Open Data Commons licenses and allows users to share and adapt the dataset as long as they give credit to the copyright holder and distribute any additions, transformation or changes to the dataset.
-
         source: https://opendatacommons.org/licenses/odbl/
       CC BY-SA:
         title: Creative Commons Attribution-ShareAlike 4.0 International
         description: >
           This license is one of the open Creative Commons licenses and allows users to share and adapt the dataset as long as they give credit to the copyright holder and distribute any additions, transformations or changes to the dataset under this same https://creativecommons.org/licenses/by/4.0/
-
         source: https://creativecommons.org/licenses/by-nc-sa/4.0/
       CC BY-NC:
         title: Creative Commons Attribution-NonCommercial 4.0 International
         description: >
           This license is one of the Creative Commons licenses and allows users to share and adapt the dataset if they give credit to the copyright holder and do not use the dataset for any commercial purposes.
-
         source: https://creativecommons.org/licenses/by-nc/4.0/
       CC BY-ND:
         title: Creative Commons Attribution-NoDerivatives 4.0 International
         description: >
           This license is one of the Creative Commons licenses and allows users to share the dataset if they give credit to copyright holder, but they cannot make any additions, transformations or changes to the dataset under this license.
-
         source: https://creativecommons.org/licenses/by-nd/4.0/
       CC BY-NC-SA:
         title: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
         description: >
           This license is one of the Creative Commons licenses and allows users to share the dataset only if they (1) give credit to the copyright holder, (2) do not use the dataset for any commercial purposes, and (3) distribute any additions, transformations or changes to the dataset under this same license.
-
         source: https://creativecommons.org/licenses/by-nc-sa/4.0/
       CC BY-NC-ND:
         title: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
         description: >
           This license is one of the Creative Commons licenses and allows users to use only your unmodified dataset if they give credit to the copyright holder and do not share it for commercial purposes. Users cannot make any additions, transformations or changes to the dataset under this license.
-
         source: https://creativecommons.org/licenses/by-nc-nd/4.0/
   StudyLevelEnum:
     permissible_values:
@@ -3138,12 +3131,10 @@ enums:
       'Child Behavior Checklist for Ages 1.5-5':
         description: >
           "A standardized measure designed to detect behavioral and emotional problems in children 1.5-5 years old.  The forms obtain parents', daycare providers', and teachers' ratings of 99 problem items plus descriptions of problems, disabilities,  what concerns respondents most about the child, and the best things about the child. [ NCI ]".
-
         meaning: http://purl.obolibrary.org/obo/NCIT_C165712
       'Child Behavior Checklist for Ages 6-18':
         description: >
           "A standardized measure designed to detect behavioral and emotional problems in children and adolescents.  It is completed by the parent/caretaker who spends the most time with the child and provides ratings for 20 competence and 120 problem items. [ NCI ]"
-
         meaning: http://purl.obolibrary.org/obo/NCIT_C165711
       CODEX:
         description: CODEX imaging.
@@ -3153,15 +3144,14 @@ enums:
       confocal microscopy:
         description: >
           Confocal microscopy has advantages over widefield optical microscopy, including the ability to eliminate or reduce background information away from the focal plane and collect serial optical sections from thick specimens.  It uses point illumination and a spatial pinhole to eliminate out-of-focus light in specimens that are thicker than the focal plane.
-
         meaning: http://www.bioassayontology.org/bao#BAO_0000453
       Corsi blocks:
-        description: "A visuospatial counterpart to the verbal-memory span task (Milner, 1971). Over the years, it has frequently been used to assess visuospatial short-term memory performance in adults  (e.g. Smyth & Scholey, 1992), children (e.g. Orsini, Schiappa, & Grossi, 1981), and patients with neuropsychological deficits. \n"
+        description: >
+          A visuospatial counterpart to the verbal-memory span task (Milner, 1971). Over the years, it has frequently been used to assess visuospatial short-term memory performance in adults  (e.g. Smyth & Scholey, 1992), children (e.g. Orsini, Schiappa, & Grossi, 1981), and patients with neuropsychological deficits. 
         meaning: https://www.cognitiveatlas.org/task/id/trm_4da881dace79c/
       current clamp assay:
         description: >
           The current clamp technique records the membrane potential by injecting current into a cell through the recording electrode.  Unlike in the voltage clamp mode, where the membrane potential is held at a level determined by the experimenter, in "current clamp" mode the membrane potential is free to vary,  and the amplifier records whatever voltage the cell generates on its own or as a result of stimulation.  This technique is used to study how a cell responds when electric current enters a cell; this is important for instance for understanding how neurons respond to neurotransmitters that act by opening membrane ion channels.
-
         meaning: http://purl.obolibrary.org/obo/OBI_0002185
       DART-seq:
         description: Digital analysis of RNA targeting sequencing (DART-seq) enables transcriptome-wide detection and quantification of adenosine-to-inosine RNA editing events through computational analysis of RNA sequencing data.
@@ -3172,7 +3162,6 @@ enums:
       distortion product otoacoustic emissions:
         description: >
           DPOAE evaluates cochlear (outer hair cell) function and helps identify hearing loss due to cochlear dysfunction.Measures the sound waves generated by the inner ear (cochlea) in response to two simultaneous tones of different frequencies.  A probe with a microphone and speaker is placed in the ear canal to deliver sounds and capture the cochlear response.
-
       DNA optical mapping:
         description: Fluorescent imaging of linearly extended DNA molecules to probe information patterns along the molecules
         meaning: https://doi.org/10.1016/j.copbio.2013.01.009
@@ -3191,22 +3180,18 @@ enums:
       FLIPR high-throughput cellular screening:
         description: >
           An imaging-based system that allows measurement and analysis of peaks of human-derived induced pluripotent stem cells (hiPSCs),  differentiated into cardiomyocytes and neurons,  up to 100 times per second and quickly cherry pick events such as Early-After-Depolarization-like events (EAD-like events), fibrillation, and irregular beating.
-
         source: https://www.moleculardevices.com/products/flipr-penta-high-throughput-cellular-screening-system
       Fluorescence In Situ Hybridization:
         description: >
           A physical mapping approach that uses fluorescent tags to detect hybridization of probes within metaphase chromosomes or less condensed somatic interphase chromatin.  This technique can be used for identification of chromosomal abnormalities and for gene mapping.
-
         meaning: http://purl.obolibrary.org/obo/NCIT_C17563
       Focus group:
         description: >
           A small, usually diverse group of people whose response to something is studied to determine the response that can be expected from a larger population.  It is used especially in market research and political analysis.
-
         meaning: http://purl.obolibrary.org/obo/NCIT_C154589
       FTIR spectroscopy:
         description: >
           Fourier transform infrared (FTIR) spectroscopy is a technique used to obtain an infrared spectrum of absorption or emission of a solid, liquid or gas.  An FTIR spectrometer simultaneously collects high-resolution spectral data over a wide spectral range.
-
         meaning: http://purl.obolibrary.org/obo/CHMO_0000636
       HI-C:
         description: Chromatin interactions detected by HI-C protocol
@@ -3214,7 +3199,6 @@ enums:
       HPLC:
         description: >
           Frequently referred to simply as HPLC, this form of column chromatography is used frequently in biochemistry.  The analyte is forced through a column by liquid at high pressure, which decreases the time the separated components remain on the stationary phase.
-
         meaning: http://purl.obolibrary.org/obo/NCIT_C16434
       Interview:
         description: A conversation with an individual regarding his or her background and other personal and professional details, opinions on specific subjects posed by the interviewer, etc.
@@ -3276,7 +3260,6 @@ enums:
       TIDE:
         description: >
           Tracking of Indels by Decomposition (TIDE) is a simple and accurate assay to precisely determine the spectrum and frequency of targeted mutations generated  in a pool of cells by genome editing tools such as CRISPR/Cas9, TALENs and ZFNs.
-
         source: https://tide.nki.nl/
       TMT quantitation:
         description: An isobaric labeling technique that uses tags containing four regions with the same total molecular weights and structure, so that during chromatographic or electrophoretic separation and in single MS mode, molecules labelled with different tags are indistinguishable.
@@ -3389,7 +3372,6 @@ enums:
       FACE-Q Appearance-related Distress:
         description: >
           This 8-item scale measures appearance-related distress in people seeking cosmetic treatments for the body or the face.  Item ask someone to agree/disagree with statements about feelings (e.g., unhappy, stressed, down) and behaviors, such as avoiding being around people.
-
         meaning: https://qportfolio.org/wp-content/uploads/2021/11/FACE-Q-AESTHETICS-USERS-GUIDE.pdf
       FACS:
         description: Fluorescence-Activated Cell Sorting (FACS) isolates specific cell populations based on fluorescent markers using flow cytometry, often combined with downstream RNA sequencing for cell-type-specific transcriptomic analysis.
@@ -3407,12 +3389,10 @@ enums:
       gait measurement:
         description: >
           Quantification of some aspect of a person's gait such as rhythm, variability or step length
-
         meaning: http://www.ebi.ac.uk/efo/EFO_0007680
       gel filtration chromatography:
         description: >
           'Gel filtration chromatography (synonym: gel permeation chromatography - GPC) is a type of size-exclusion chromatography (SEC), that separates analytes on the basis of size, typically in organic solvents.  The technique is often used for the analysis of polymers.'
-
         meaning: http://purl.obolibrary.org/obo/CHMO_0001011
       gel permeation chromatography:
         description: AKA size exclusion chromatography (GPC/SEC), this assay is a type of high performance liquid chromatography used to determine the molecular weight distributions of polymers.
@@ -3453,7 +3433,6 @@ enums:
       jumping library:
         description: >
           Jumping libraries are created to bypass difficult to align/map regions, such as those containing repetitive DNA sequences. Briefly, the DNA of interest is identified, cut into fragments either with restriction enzymes or by shearing.  The size-selected fragments are ligated to adapters for bead-capture and circularized. After bead-capture, the DNA is linearized via restriction enzymes, and can be sequenced using adapter primers facing in outward [reverse/forward (RF)] directions.  These library inserts are considered jumping because the ends originate from distal genomic DNA sequences and are ligated adjacent to one another during circularization.
-
         source: https://gatk.broadinstitute.org/hc/en-us/articles/360035890751-Jumping-libraries
       LCM:
         description: Laser Capture Microdissection (LCM) precisely isolates specific cells or tissue regions from histological sections using laser technology, enabling spatially-resolved molecular analysis when combined with sequencing approaches.
@@ -3506,7 +3485,6 @@ enums:
       Magnetization-Prepared Rapid Gradient Echo MRI:
         description: >
           A magnetic resonance imaging modality that offers rapid imaging time, easy reconstruction of any plane, and three-dimensional surface contour rendering with cut away postprocessing.  Especially useful for imaging brain, MP-RAGE captures high tissue contrast and provides high spatial resolution with whole brain coverage in a short scan time.
-
         meaning: http://purl.obolibrary.org/obo/NCIT_C118462
       mass spectrometry:
         description: A generic mass spectrometry assay that allows identification and amount of peptide or protein materials.
@@ -3537,7 +3515,6 @@ enums:
       multi-electrode array:
         description: >
           A multi-electrode array is a grid of tightly spaced microscopic electrodes embedded in the bottom of each well in a multi-well MEA plate.  Cells, such as cardiomyocytes or neurons, which are electrically active, can be cultured over the electrodes creating a cohesive network.  The functional behavior or electrical activity of this network can be recorded.
-
         source: https://www.axionbiosystems.com/multielectrode-array
       nanoparticle tracking analysis:
         description: Particle sizing technique based on Brownian motion and scattered light.
@@ -3564,12 +3541,10 @@ enums:
       optical tomography:
         description: >
           Optical tomography is a form of computed tomography that creates a digital volumetric model of an object by reconstructing images made from light transmitted and scattered through an object. Subtypes are diffuse optical tomography, time-of-flight diffuse optical tomography, fluorescence molecular tomography, confocal diffuse tomography, optical coherence tomography.
-
         source: https://en.wikipedia.org/wiki/Optical_tomography
       optical coherence tomography:
         description: >
           Optical Coherence Tomography (OCT) combines the principles of ultrasound with the imaging performance of a microscope.  OCT uses infrared light waves that reflect off the internal microstructure within the biological tissues.  The frequencies and bandwidths of infrared light are orders of magnitude higher than medical ultrasound signals, resulting in greatly increased image resolution, 8-25 times greater than any existing modality.  In addition to providing high-level resolutions for the evaluation of microanatomic structures OCT is also able to provide information regarding tissue composition. OCT is most widely used in ophthalmology.
-
         meaning: http://purl.obolibrary.org/obo/NCIT_C20828
         source: https://en.wikipedia.org/wiki/Optical_coherence_tomography
       optokinetic reflex assay:
@@ -3593,7 +3568,6 @@ enums:
       pharmocokinetic ADME assay:
         description: >
           Any one or more ADME assays used to assess absorption, distribution, metabolism, and excretion, for evaluation of drug candidates and other pharmaceuticals.
-
       phase-contrast microscopy:
         description: A simple non-quantitative form of interference microscopy of great utility in visualising live cells. Small differences in optical path length due to differences in refractive index and thickness of structures are visualised as differences in light intensity.
         meaning: http://purl.obolibrary.org/obo/NCIT_C16857
@@ -3642,7 +3616,6 @@ enums:
       reporter gene assay:
         description: >
           Reporter gene assay measures the gene expression from a reporter gene. The reporter gene is inserted under the control of a foreign promoter or an artificial regulatory element of interest.  Reporters include luciferase, beta galactosidase, beta lactamase, chloramphenicol acetyl transferase, or a fluorescent protein.
-
         meaning: http://purl.obolibrary.org/obo/OBI_0002082
       rheometry:
         description: 'The study of the flow of fluids which cannot be defined by a single value of viscosity. Rheometry (synonym: rheology) is the measurement of the relationship between deformation and stress for these liquids. [ https://orcid.org/0000-0002-0640-0422 ]'
@@ -3850,7 +3823,6 @@ enums:
       genomicVariants:
         description: >
           Genomic alterations, including single nucleotide polymorphisms, short indels and structural variants. Use more specific term if possible, esp. if data is only of one specific subset.
-
         meaning: http://edamontology.org/operation_3227
       genomicFeatures:
         description: Data of sequence feature (continuous extent of biological sequence) that is of genomic origin.
@@ -4490,7 +4462,8 @@ enums:
         description: PHILIPS / FEI Tecnai 12 is a scanning electron microscope (SEM) designed to provide high performance imaging, boasting high resolution and contrast.
         source: https://caeonline.com/buy/scanning-electron-microscopes/philips-fei-tecnai-12/293646081
       Philips Intera Achieva 3T:
-        description: "A Philips Intera Achieva is a model that has been upgraded to the Achieva.  The Philips Intera Achievas are ones usually manufactured between 2000-2005, while the true Achievas were manufactured between 2005-2009. \n"
+        description: >
+          A Philips Intera Achieva is a model that has been upgraded to the Achieva.  The Philips Intera Achievas are ones usually manufactured between 2000-2005, while the true Achievas were manufactured between 2005-2009. 
         source: https://www.atlantisworldwide.com/atlantis_products/philips-intera-achieva/
       Philips Ingenia 1.5T:
         source: https://www.philips.co.uk/healthcare/product/HC781341/ingenia-15t-mr-system
@@ -4637,7 +4610,6 @@ enums:
       Structural Metadata:
         description: >
           Metadata about containers of data and indicates how compound objects are put together, for example, how pages are ordered to form chapters.  It describes the types, versions, relationships, and other characteristics of digital materials.
-
       Administrative Metadata:
         description: Information to help manage a resource, like resource type, permissions, and when and how it was created.
       Reference Metadata:
@@ -4657,14 +4629,12 @@ enums:
       Mapping File:
         description: >
           A file that maps source data columns and/or values to target data-model fields and enum values, used to drive automated annotation.
-
         comments: Covers the mapping/*.dict crosswalk files used in this repo.
       Data Dictionary:
         description: Data dictionary file describing variable definitions, codings, and metadata for a dataset.
       Aggregate Metadata:
         description: >
           Subject- or sample-level metadata that combines identifiers/crosswalk keys (e.g., subject ID, NeuroSTAMPs) with aggregate or summary measures (e.g., per-subject averages for specific tests).
-
   UnknownEnum:
     permissible_values:
       Unknown:
@@ -4818,7 +4788,6 @@ enums:
       docker image:
         description: >
           A Docker image is a file, comprised of multiple layers, that is used to execute code in a Docker container.  An image is essentially built from the instructions for a complete and executable version of an application, which relies on the host OS kernel
-
         meaning: http://edamontology.org/format_3973
       dup:
         description: output of the Picard MarkDuplicates tool.
@@ -4861,7 +4830,6 @@ enums:
       hdf5:
         description: >
           HDF5 is the new version, according to the HDF group, a completely different technology (https://support.hdfgroup.org/products/hdf4/ compared to HDF.   An HDF5 file appears to the user as a directed graph. The nodes of this graph are the higher-level HDF5 objects that are exposed by the HDF5 APIs:  Groups, Datasets, Named datatypes.  Currently supported by the Python MDTraj package. HDF5 is a data model, library, and file format for storing and managing data, based on Hierarchical Data Format (HDF).
-
         meaning: http://edamontology.org/format_3590
         notes:
           - This file format encompasses/includes the h5ad anndata format commonly used for scRNAseq data sharing.
@@ -5321,7 +5289,6 @@ classes:
         range: string
         description: >
           Stable dataset code (lowercase letters, digits, and underscores; excludes version dates). For C-Path datasets, use the standardized convention combining data model type and dataset identifier, e.g. sdtm_als1003, omop_als1001 (prefixes: src, omop, sdtm, send, adam). Other datasets without an established standard may use a descriptive code, e.g. als_compute.
-
         required: false
         pattern: "^[a-z0-9_]+$"
       portalRelease:
@@ -7377,7 +7344,6 @@ classes:
     mixins: [SpecimenTypeMixin, BiomarkerDataMixin]
     description: >
       Dataset containing aggregate-level ALS biomarker data generated by one or more vendors or laboratories.
-
     slots:
       - assay
       - assayTarget
@@ -7400,7 +7366,6 @@ classes:
     mixins: [FileAnnotationsMixin, RecordSetFileMixin, SpecimenTypeMixin, BiomarkerDataMixin]
     description: >
       Aggregate-level file containing biomarker measurements for multiple subjects or specimens, such as total tau results or raw intensity matrices.
-
     slots:
       - fileFormat
       - assay
@@ -7476,7 +7441,6 @@ classes:
     mixins: [ClinicalFileMixin]
     description: >
       Abstract base for files containing clinical data such as assessments, visits, treatments, or medical history. Shared by the aggregate (ClinicalRecordSetFile) and individual (ClinicalFileSetFile) variants below.
-
     slots:
       - fileFormat
       - vendor
@@ -7502,7 +7466,6 @@ classes:
     mixins: [RecordSetFileMixin, SpecimenTypeMixin]
     description: >
       Clinical file that aggregates records across many subjects in a single file (e.g. a tabular assessment export or dataset-level CSV/TSV extract with one row per subject/visit), rather than one file per subject.
-
     attributes:
       subjectIdColumn:
         title: Subject ID Column
@@ -7515,19 +7478,16 @@ classes:
     mixins: [FileSetFileMixin]
     description: >
       Clinical file scoped to a single subject (e.g. a per-subject case report form export or single-subject longitudinal record), rather than a multi-subject table.
-
   GEODataset:
     is_a: SRADataset
     mixins: [GEODatasetMixin]
     description: >
       Dataset containing omic data sourced from NCBI GEO (Gene Expression Omnibus), identified by a GEO Series (GSE) accession. Specializes SRADataset, inheriting the NCBI BioProject identifier and all omic dataset fields.
-
   GEOFile:
     is_a: SRAFile
     mixins: [GEOFileMixin]
     description: >
       File containing omic data sourced from NCBI GEO (Gene Expression Omnibus), annotated with GEO Series (GSE) and Sample (GSM) accessions. Specializes SRAFile, inheriting all SRA/NCBI identifiers and omic file fields.
-
   OmicDataset:
     is_a: BaseDataset
     mixins: [OmicDatasetMixin]
@@ -7548,7 +7508,6 @@ classes:
     mixins: [OmicFileMixin]
     description: >
       Abstract base for files containing omic data such as sequencing, expression, or proteomics data. Shared by the aggregate (OmicRecordSetFile) and individual (OmicFileSetFile) variants below.
-
     slots:
       - fileFormat
       - platform
@@ -7577,7 +7536,6 @@ classes:
     mixins: [RecordSetFileMixin]
     description: >
       Omic file that aggregates data across many samples in a single file (e.g. an expression/count matrix or a multi-sample VCF), rather than one file per sample.
-
     attributes:
       sampleIdColumn:
         title: Sample ID Column
@@ -7589,7 +7547,6 @@ classes:
     mixins: [FileSetFileMixin, SpecimenTypeMixin, SubjectDemographicsMixin]
     description: >
       Omic file scoped to a single sample/specimen (e.g. a per-sample BAM, FASTQ, or single-sample VCF), rather than a multi-sample matrix.
-
     attributes:
       collectionDate:
         title: Collection Date
@@ -7617,18 +7574,15 @@ classes:
     mixins: [SRADatasetMixin]
     description: >
       Dataset containing omic data sourced from NCBI SRA (Sequence Read Archive), identified by an NCBI BioProject accession. Inherits all OmicDataset fields.
-
   SRAFile:
     is_a: OmicFileSetFile
     mixins: [SRAFileMixin]
     description: >
       File containing omic data sourced from NCBI SRA (Sequence Read Archive), annotated with SRA Run (SRR), Sample (SRS), and Experiment (SRX) accessions, NCBI BioProject/BioSample accessions, and sequencing read length. Inherits all OmicFileSetFile fields, since SRA records are always per-sample/per-run.
-
   SpeechDataset:
     is_a: BaseDataset
     description: >
       Dataset containing digital speech assessment data including raw audio files organized by subject (sample) and session, with metrics derived from SDTM FT domain records. Subjects are identified by NIH GUID, NeuroStamps, and NeuroGUID; metrics are mapped per subject using the NeuroStamps column from SDTM source files.
-
     slots:
       - vendor
     attributes:
@@ -7652,7 +7606,6 @@ classes:
         range: string
         description: >
           Short codes for all speech functional tests in this dataset, sourced from the SDTM FTTESTCD column.
-
         multivalued: true
         required: false
       ftStresuValues:
@@ -7660,7 +7613,6 @@ classes:
         range: string
         description: >
           All standard units of measurement used for test results across this dataset, sourced from the SDTM FTSTRESU column.
-
         multivalued: true
         required: false
       collectionLocation:
@@ -7668,7 +7620,6 @@ classes:
         range: AdministrationLocationEnum
         description: >
           Setting where speech data was collected (SDTM SUPPLOC), e.g. Clinical_Site or Remote/Home collection.
-
         required: false
       sdtmDomain:
         title: SDTM Domain
@@ -7680,7 +7631,6 @@ classes:
     mixins: [SubjectIdentifierMixin]
     description: >
       File or folder containing speech assessment data. Covers sample-level folders (subject annotations), session-level folders (per-test SDTM annotations), and compressed audio archives (zip files of raw WAV recordings).
-
     slots:
       - fileFormat
       - vendor
@@ -7728,7 +7678,6 @@ classes:
         range: string
         description: >
           Reference identifier; SessionID when measurement is Aggregate, STEPID when measurement is Step-level (SDTM FTREFID)
-
         multivalued: true
         required: false
       ftTstDtl:
@@ -7736,7 +7685,6 @@ classes:
         range: FTMeasurementDetailEnum
         description: >
           Indicates whether the measurement is Aggregate (summary across all steps) or Step-level (individual step within the test) (SDTM FTTSTDTL)
-
         multivalued: true
         required: false
       ftDtc:
@@ -7765,21 +7713,18 @@ classes:
         range: string
         description: >
           Completion status of the test. Set to "Not Done" when the test was not completed; leave empty or null when completed (SDTM FTSTAT).
-
         required: false
       ftReasnd:
         title: Reason Not Done (FTREASND)
         range: string
         description: >
           Reason the test was not completed. Only applicable when ftStat = "Not Done" (SDTM FTREASND).
-
         required: false
       suppLoc:
         title: Collection Location (SUPPLOC)
         range: AdministrationLocationEnum
         description: >
           Location where the speech session was recorded (SDTM SUPPLOC). Typically Clinical_Site for clinic-based collection or Remote/Home for remote collection.
-
         required: false
       sdtmDomain:
         title: SDTM Domain (DOMAIN)
@@ -7791,7 +7736,6 @@ classes:
         range: string
         description: >
           Session identifier used to link this session folder or archive to the corresponding SDTM FT record (corresponds to FTREFID when Aggregate).
-
         required: false
   Biospecimen:
     description: Biological specimen information including sample collection, processing, and storage details
@@ -7808,7 +7752,6 @@ classes:
         range: string
         description: >
           Globally unique identifier for a biospecimen across all data sources. Format: {data_source_prefix}{dataset_id}{subject_id}{biospecimen_id}
-
         required: false
         pattern: "^[a-zA-Z0-9_-]+$"
       originalBiospecimenId:
@@ -8492,7 +8435,6 @@ classes:
         range: string
         description: >
           Globally unique identifier for a subject across all data sources. Format: {data_source_prefix}{dataset_id}{original_subject_id}
-
         required: false
         pattern: "^[a-zA-Z0-9_-]+$"
       originalSubjectId:
@@ -8645,12 +8587,6 @@ classes:
         range: string
         multivalued: true
         required: false
-      subject:
-        title: Subject
-        range: string
-        description: Applicable subject term(s) for cataloging; use the Library of Congress Subject Headings (LCSH) scheme.
-        multivalued: true
-        required: false
       program:
         title: Program
         range: ProgramEnum
@@ -8741,7 +8677,6 @@ classes:
     mixin: true
     description: >
       Mixin for aggregate ("record set") files that contain data for many subjects/samples in a single file (e.g. tabular exports, expression matrices) rather than one file per subject/sample.
-
     slots:
       - participant_count
       - recordCount
@@ -8754,7 +8689,6 @@ classes:
     mixin: true
     description: >
       Mixin for individual ("file set") files scoped to a single subject or sample (one file per entity) rather than a multi-subject/sample record set.
-
     mixins: [SubjectIdentifierMixin]
   Dataset:
     is_a: BaseDataset
@@ -8840,7 +8774,6 @@ slots:
     title: Assay Target
     description: >
       Gene, gene product, or biomarker targeted by the assay (for example, TDP-43, HDGFL2-CE, or Total Tau).
-
     range: AssayTargetEnum
     multivalued: true
     required: false
@@ -8853,7 +8786,6 @@ slots:
   auxiliaryAsset:
     description: >
       URI to supplemental asset(s), e.g. QC reports or other auxiliary files to support the processing, analysis, or interpretation of the current entity.
-
     required: false
   batchID:
     description: Batch identifier, can be used in any context where added batch information is helpful, such as different sequencing runs or collection times.
@@ -8919,14 +8851,12 @@ slots:
       - range: Metadata
     description: >
       Links an entity to data types that the entity represents/contains. This is closely tied to the assay property. For example, a file of dataType `genomicVariants` might have an assay value of `whole genome sequencing`.
-
     multivalued: true
     required: false
   dataSubtype:
     title: Data Subtype
     description: >
       Finer-grained classification of the data type. Dependent on dataType (see the requiresDependency annotation on dataType).
-
     range: string
     multivalued: true
     required: false
@@ -9018,7 +8948,6 @@ slots:
   specimenID:
     description: >
       A unique identifier (non-PII) that represents the subspecimen (subsample) from which the data came,  e.g. an ID that distinguishes between different parts of the same parent tumor specimen.
-
     required: true
   specimenIDSource:
     description: Optional annotation describing where the specimen ID source derived from, e.g. the biobank providing samples or a providing lab.
@@ -9060,7 +8989,6 @@ slots:
     title: Total Reads
     description: >
       Total number of sequencing reads. Derived as totalBases / readLength (i.e. Bases / AvgSpotLen from SRA run metadata).
-
     range: integer
     required: false
   libraryLayout:
@@ -9219,7 +9147,6 @@ slots:
     title: GEO Series (GSE)
     description: >
       NCBI Gene Expression Omnibus Series accession(s) the entity belongs to (e.g. GSE126541).
-
     range: string
     multivalued: true
     required: false
@@ -9227,7 +9154,6 @@ slots:
     title: GEO Sample (GSM)
     description: >
       NCBI Gene Expression Omnibus Sample accession(s) for the sample this file represents (e.g. GSM3603249).
-
     range: string
     multivalued: true
     required: false
@@ -9235,7 +9161,6 @@ slots:
     title: SRA Study (SRP)
     description: >
       NCBI Sequence Read Archive Study accession(s) the entity belongs to (e.g. SRP186450).
-
     range: string
     multivalued: true
     required: false
@@ -9243,7 +9168,6 @@ slots:
     title: SRA Run (SRR)
     description: >
       NCBI Sequence Read Archive Run accession(s) for the sequencing run this file represents (e.g. SRR8571953).
-
     range: string
     multivalued: true
     required: false
@@ -9251,7 +9175,6 @@ slots:
     title: SRA Sample (SRS)
     description: >
       NCBI Sequence Read Archive Sample accession(s) associated with the entity (e.g. SRS4361197).
-
     range: string
     multivalued: true
     required: false
@@ -9259,7 +9182,6 @@ slots:
     title: SRA Experiment (SRX)
     description: >
       NCBI Sequence Read Archive Experiment accession(s) associated with the entity (e.g. SRX5373084).
-
     range: string
     multivalued: true
     required: false
@@ -9267,7 +9189,6 @@ slots:
     title: BioProject
     description: >
       NCBI BioProject accession(s) the entity belongs to (e.g. PRJNA522296).
-
     range: string
     multivalued: true
     required: false
@@ -9275,7 +9196,6 @@ slots:
     title: BioSample
     description: >
       NCBI BioSample accession(s) associated with the sample this file represents (e.g. SAMN10926465).
-
     range: string
     multivalued: true
     required: false

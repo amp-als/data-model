@@ -170,12 +170,6 @@ classes:
         range: string
         multivalued: true
         required: false
-      subject:
-        title: Subject
-        range: string
-        description: Applicable subject term(s) for cataloging; use the Library of Congress Subject Headings (LCSH) scheme.
-        multivalued: true
-        required: false
       program:
         title: Program
         range: ProgramEnum

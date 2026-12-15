@@ -29,7 +29,7 @@ The corresponding Makefile targets and generated schemas were updated.
 
 ## Related Repository Changes
 
-August also introduced substantial schema-aware annotation and mapping updates for ALL ALS releases, plus Synapse Dataset Manager support for staged-version uploads and deletion workflows.
+August also introduced substantial schema-aware annotation and mapping updates for ALL ALS releases, plus [Synapse Dataset Manager](https://github.com/amp-als/synapse_dataset_manager) support for staged-version uploads and deletion workflows.
 
 ## Verification
 
