@@ -606,9 +606,9 @@
       "type": "string"
     },
     "program": {
-      "description": "Research consortium(s) or program(s) that produced or funded this resource.",
+      "description": "Research consortium or initiative that coordinates, generates, or maintains this resource; distinct from its funder.",
       "items": {
-        "description": "Research consortium or program that produced or funded the dataset.",
+        "description": "Research consortium or initiative that coordinates, generates, or maintains a dataset; distinct from its funder.",
         "title": "ProgramEnum",
         "type": "string",
         "anyOf": [
@@ -649,6 +649,9 @@
               "Gene Expression Omnibus",
               "dbGaP",
               "ALS Compute",
+              "Target ALS Data Engine",
+              "Answer ALS Neuromine Data Portal",
+              "NHGRI AnVIL",
               "Critical Path Institute",
               "Target ALS",
               "Answer ALS",

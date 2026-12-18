@@ -53,7 +53,7 @@ enums:
       experimental study: 
         description: scientific investigation where researchers deliberately manipulate one or more independent variables to observe their effect on dependent variables
   ProgramEnum:
-    description: Research consortium or program that produced or funded the dataset.
+    description: Research consortium or initiative that coordinates, generates, or maintains a dataset; distinct from its funder.
     permissible_values:
       ALS Knowledge Portal:
         description: Default collection
@@ -64,7 +64,7 @@ enums:
       National Institutes of Health:
       Project MinE:
       Target ALS:
-        description: Target ALS consortium 
+        description: Target ALS consortium
       AMP ALS:
         description: AMP-ALS Knowledge Portal
       ALL ALS:
@@ -72,7 +72,7 @@ enums:
       Critical Path Institute:
         description: Critical Path Institute
       ALS Compute:
-        description: ALS Compute Portal
+        description: ALS Compute initiative
   FunderEnum:
     description: Organization(s) that funded the dataset or study.
     permissible_values:
@@ -181,7 +181,13 @@ enums:
       dbGaP:
         description: NCBI Database of Genotypes and Phenotypes (ncbi.nlm.nih.gov/gap)
       ALS Compute:
-        description: ALS Compute AnVIL portal (anvilproject.org)
+        description: Legacy repository label; use NHGRI AnVIL and/or dbGaP for new annotations.
+      Target ALS Data Engine:
+        description: Target ALS data repository powered by DNAstack Omics AI.
+      Answer ALS Neuromine Data Portal:
+        description: Answer ALS data repository.
+      NHGRI AnVIL:
+        description: NHGRI Analysis, Visualization, and Informatics Lab-space data repository.
       Critical Path Institute:
         description: Critical Path Institute data platform (c-path.org)
       Target ALS:

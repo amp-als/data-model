@@ -4371,7 +4371,7 @@
       }
     },
     "ProgramEnum": {
-      "description": "Research consortium or program that produced or funded the dataset.",
+      "description": "Research consortium or initiative that coordinates, generates, or maintains a dataset; distinct from its funder.",
       "permissible_values": {
         "ALS Knowledge Portal": {
           "description": "Default collection"
@@ -4395,7 +4395,7 @@
           "description": "Critical Path Institute"
         },
         "ALS Compute": {
-          "description": "ALS Compute Portal"
+          "description": "ALS Compute initiative"
         }
       }
     },
@@ -4558,7 +4558,16 @@
           "description": "NCBI Database of Genotypes and Phenotypes (ncbi.nlm.nih.gov/gap)"
         },
         "ALS Compute": {
-          "description": "ALS Compute AnVIL portal (anvilproject.org)"
+          "description": "Legacy repository label; use NHGRI AnVIL and/or dbGaP for new annotations."
+        },
+        "Target ALS Data Engine": {
+          "description": "Target ALS data repository powered by DNAstack Omics AI."
+        },
+        "Answer ALS Neuromine Data Portal": {
+          "description": "Answer ALS data repository."
+        },
+        "NHGRI AnVIL": {
+          "description": "NHGRI Analysis, Visualization, and Informatics Lab-space data repository."
         },
         "Critical Path Institute": {
           "description": "Critical Path Institute data platform (c-path.org)"
@@ -7384,7 +7393,7 @@
         "program": {
           "title": "Program",
           "range": "ProgramEnum",
-          "description": "Research consortium(s) or program(s) that produced or funded this resource.",
+          "description": "Research consortium or initiative that coordinates, generates, or maintains this resource; distinct from its funder.",
           "multivalued": true,
           "required": false
         },
@@ -7575,6 +7584,18 @@
           "title": "Date Published",
           "description": "Date data were published/available on Synapse.",
           "range": "date",
+          "required": false
+        },
+        "source": {
+          "title": "Source",
+          "range": "string",
+          "description": "Immediate provider or platform from which AMP ALS acquired the dataset.",
+          "required": false
+        },
+        "collection": {
+          "title": "Collection",
+          "range": "string",
+          "description": "Named grouping of related datasets based on a shared program or source collection.",
           "required": false
         },
         "dataset_code": {
@@ -11532,7 +11553,7 @@
         "program": {
           "title": "Program",
           "range": "ProgramEnum",
-          "description": "Research consortium(s) or program(s) that produced or funded this resource.",
+          "description": "Research consortium or initiative that coordinates, generates, or maintains this resource; distinct from its funder.",
           "multivalued": true,
           "required": false
         },

@@ -23,6 +23,12 @@ This document records the BioSEND catalog and related data-model/schema-generati
 - Generated wrappers for concrete record-set and file-set schemas, including `ClinicalRecordSetFileNested.json`.
 - Updated JSON Schema LSP documentation to reference wrappers in `json-schemas/`, rather than annotation directories.
 
+## Dataset Discovery Metadata
+
+- Added optional Dataset-level `source` and `collection` attributes in `modules/base/BaseDataset.yaml`. `source` identifies the immediate provider or platform from which AMP ALS acquired a dataset; `collection` identifies a named grouping of related datasets based on a shared program or source collection.
+- Clarified `program` in `modules/mixins/CommonMixins.yaml`, `modules/shared/metadata-schema-template.yaml`, and `ProgramEnum`: it identifies the consortium or initiative that coordinates, generates, or maintains a dataset, and is distinct from `funder`.
+- Added `Target ALS Data Engine`, `Answer ALS Neuromine Data Portal`, and `NHGRI AnVIL` to `RepositoryEnum`. Retained `ALS Compute` as a legacy repository value for backward compatibility while new annotations use the platform-specific labels.
+
 ## Verification
 
 Affected schemas and generated artifacts were rebuilt with `mamba run -n amp-als make -B all`. The BioSEND clinical catalog annotation template validates against `ClinicalRecordSetFileNested.json`.

@@ -8,18 +8,18 @@
 <https://w3id.org/synapse/amp-als/vocab/metadata-schema> a linkml:SchemaDefinition ;
     dcterms:license "https://creativecommons.org/publicdomain/zero/1.0/" ;
     dcterms:title "Metadata Schema Template" ;
-    sh:declare [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
-            sh:prefix "prov" ],
-        [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
-            sh:prefix "skos" ],
+    sh:declare [ sh:namespace "http://schema.org/"^^xsd:anyURI ;
+            sh:prefix "schema" ],
         [ sh:namespace "https://w3id.org/linkml/"^^xsd:anyURI ;
             sh:prefix "linkml" ],
-        [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
-            sh:prefix "rdfs" ],
-        [ sh:namespace "http://schema.org/"^^xsd:anyURI ;
-            sh:prefix "schema" ],
+        [ sh:namespace "http://www.w3.org/2004/02/skos/core#"^^xsd:anyURI ;
+            sh:prefix "skos" ],
+        [ sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ;
+            sh:prefix "prov" ],
         [ sh:namespace "https://w3id.org/synapse/amp-als/vocab/"^^xsd:anyURI ;
-            sh:prefix "als" ] ;
+            sh:prefix "als" ],
+        [ sh:namespace "http://www.w3.org/2000/01/rdf-schema#"^^xsd:anyURI ;
+            sh:prefix "rdfs" ] ;
     linkml:classes <https://w3id.org/synapse/amp-als/vocab/ALSFRSAssessment>,
         <https://w3id.org/synapse/amp-als/vocab/AdverseEvent>,
         <https://w3id.org/synapse/amp-als/vocab/AssessmentAdministration>,
@@ -245,7 +245,7 @@
         <https://w3id.org/synapse/amp-als/vocab/WithdrawalReasonEnum>,
         <https://w3id.org/synapse/amp-als/vocab/WorkflowEnum>,
         <https://w3id.org/synapse/amp-als/vocab/WorkingDistanceUnitEnum> ;
-    linkml:generation_date "2026-12-12T17:31:12"^^xsd:dateTime ;
+    linkml:generation_date "2026-12-18T20:50:17"^^xsd:dateTime ;
     linkml:id "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:imports "linkml:types"^^xsd:anyURI ;
     linkml:metamodel_version "1.7.0" ;
@@ -317,11 +317,13 @@
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__collection>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__source>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
         <https://w3id.org/synapse/amp-als/vocab/baseFile__dataType>,
         <https://w3id.org/synapse/amp-als/vocab/baseFile__title>,
@@ -944,8 +946,8 @@
         <https://w3id.org/synapse/amp-als/vocab/visit__visitStatus>,
         <https://w3id.org/synapse/amp-als/vocab/visit__visitType> ;
     linkml:source_file "ALS.yaml" ;
-    linkml:source_file_date "2026-12-12T17:31:08"^^xsd:dateTime ;
-    linkml:source_file_size 407066 ;
+    linkml:source_file_date "2026-12-18T20:50:13"^^xsd:dateTime ;
+    linkml:source_file_size 407908 ;
     linkml:types <https://w3id.org/synapse/amp-als/vocab/boolean>,
         <https://w3id.org/synapse/amp-als/vocab/curie>,
         <https://w3id.org/synapse/amp-als/vocab/date>,
@@ -1176,6 +1178,8 @@
         <https://w3id.org/synapse/amp-als/vocab/pathway_enrichment>,
         <https://w3id.org/synapse/amp-als/vocab/protein_pathway>,
         <https://w3id.org/synapse/amp-als/vocab/signaling_pathway> .
+
+<https://w3id.org/synapse/amp-als/vocab/Answer%20ALS%20Neuromine%20Data%20Portal> linkml:description "Answer ALS data repository." .
 
 <https://w3id.org/synapse/amp-als/vocab/Anxiety%20for%20ALS> linkml:description "Subject presenting with anxiety about ALS without confirmed diagnosis" .
 
@@ -2005,11 +2009,13 @@
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__collection>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__source>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
         <https://w3id.org/synapse/amp-als/vocab/citation>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
@@ -2772,6 +2778,8 @@
 <https://w3id.org/synapse/amp-als/vocab/NEK1%20Family> linkml:description "Family member with NEK1 variant" .
 
 <https://w3id.org/synapse/amp-als/vocab/NEK1-ALS> linkml:description "NEK1 ALS" .
+
+<https://w3id.org/synapse/amp-als/vocab/NHGRI%20AnVIL> linkml:description "NHGRI Analysis, Visualization, and Informatics Lab-space data repository." .
 
 <https://w3id.org/synapse/amp-als/vocab/NIA> linkml:description "National Institute on Aging" .
 
@@ -3614,6 +3622,8 @@
 <https://w3id.org/synapse/amp-als/vocab/TUBA4A-ALS> linkml:description "TUBA4A ALS" .
 
 <https://w3id.org/synapse/amp-als/vocab/Takara%20SMARTer%20Stranded%20Total%20RNA-seq%20Pico-Input%20v2> linkml:description "Takara SMARTer stranded total RNA-seq library prep for low input samples" .
+
+<https://w3id.org/synapse/amp-als/vocab/Target%20ALS%20Data%20Engine> linkml:description "Target ALS data repository powered by DNAstack Omics AI." .
 
 <https://w3id.org/synapse/amp-als/vocab/Taubman%20Institute> linkml:description "A. Alfred Taubman Medical Research Institute" .
 
@@ -4503,6 +4513,11 @@
     linkml:description "Number of cohorts in this dataset." ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/integer> ;
     linkml:required true .
+
+<https://w3id.org/synapse/amp-als/vocab/collection> a linkml:SlotDefinition ;
+    dcterms:title "Collection" ;
+    linkml:description "Named grouping of related datasets based on a shared program or source collection." ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> .
 
 <https://w3id.org/synapse/amp-als/vocab/collectionLocation> a linkml:SlotDefinition ;
     dcterms:title "Collection Location (SUPPLOC)" ;
@@ -7575,6 +7590,11 @@
 <https://w3id.org/synapse/amp-als/vocab/sorbitol%20dehydrogenase%20activity%20level%20assay> linkml:description "An enzymatic activity level assay that measures the activity of sorbitol dehydrogenase in a sample." ;
     linkml:meaning "http://purl.obolibrary.org/obo/OBI_0003434"^^xsd:anyURI .
 
+<https://w3id.org/synapse/amp-als/vocab/source> a linkml:SlotDefinition ;
+    dcterms:title "Source" ;
+    linkml:description "Immediate provider or platform from which AMP ALS acquired the dataset." ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> .
+
 <https://w3id.org/synapse/amp-als/vocab/sparqlpath> a linkml:TypeDefinition ;
     dcterms:conformsTo "https://www.w3.org/TR/sparql11-query/#propertypaths" ;
     skos:editorialNote "If you are authoring schemas in LinkML YAML, the type is referenced with the lower case \"sparqlpath\"." ;
@@ -8280,8 +8300,8 @@
 <https://w3id.org/synapse/amp-als/vocab/ALL%20ALS> linkml:description "ALL ALS collection sites",
         "ALL ALS consortium" .
 
-<https://w3id.org/synapse/amp-als/vocab/ALS%20Compute> linkml:description "ALS Compute AnVIL portal (anvilproject.org)",
-        "ALS Compute Portal" .
+<https://w3id.org/synapse/amp-als/vocab/ALS%20Compute> linkml:description "ALS Compute initiative",
+        "Legacy repository label; use NHGRI AnVIL and/or dbGaP for new annotations." .
 
 <https://w3id.org/synapse/amp-als/vocab/ALS-FTD> linkml:description "Amyotrophic Lateral Sclerosis with Frontotemporal Dementia",
         "Combined ALS and FTD" .
@@ -9146,12 +9166,15 @@
     linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/ALL%20ALS>,
         <https://w3id.org/synapse/amp-als/vocab/ALS%20Compute>,
         <https://w3id.org/synapse/amp-als/vocab/Answer%20ALS>,
+        <https://w3id.org/synapse/amp-als/vocab/Answer%20ALS%20Neuromine%20Data%20Portal>,
         <https://w3id.org/synapse/amp-als/vocab/Critical%20Path%20Institute>,
         <https://w3id.org/synapse/amp-als/vocab/Gene%20Expression%20Omnibus>,
         <https://w3id.org/synapse/amp-als/vocab/Linus%20Health>,
+        <https://w3id.org/synapse/amp-als/vocab/NHGRI%20AnVIL>,
         <https://w3id.org/synapse/amp-als/vocab/Sequencing%20Read%20Archive>,
         <https://w3id.org/synapse/amp-als/vocab/Synapse>,
         <https://w3id.org/synapse/amp-als/vocab/Target%20ALS>,
+        <https://w3id.org/synapse/amp-als/vocab/Target%20ALS%20Data%20Engine>,
         <https://w3id.org/synapse/amp-als/vocab/dbGaP> .
 
 <https://w3id.org/synapse/amp-als/vocab/Resolved> linkml:description "Condition has resolved",
@@ -9179,11 +9202,13 @@
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__collection>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__source>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
         <https://w3id.org/synapse/amp-als/vocab/citation>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
@@ -13298,7 +13323,7 @@
     dcterms:title "Program" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     skos:prefLabel "program" ;
-    linkml:description "Research consortium(s) or program(s) that produced or funded this resource." ;
+    linkml:description "Research consortium or initiative that coordinates, generates, or maintains this resource; distinct from its funder." ;
     linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/MetadataSchema> ;
     linkml:multivalued true ;
     linkml:owner <https://w3id.org/synapse/amp-als/vocab/MetadataSchema> ;
@@ -13542,7 +13567,7 @@
 
 <https://w3id.org/synapse/amp-als/vocab/program> a linkml:SlotDefinition ;
     dcterms:title "Program" ;
-    linkml:description "Research consortium(s) or program(s) that produced or funded this resource." ;
+    linkml:description "Research consortium or initiative that coordinates, generates, or maintains this resource; distinct from its funder." ;
     linkml:multivalued true ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/ProgramEnum> .
 
@@ -13798,11 +13823,11 @@
     dcterms:title "Sex" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:any_of [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/SexEnum> ],
-        [ a linkml:AnonymousSlotExpression ;
             linkml:range <https://w3id.org/synapse/amp-als/vocab/UnknownEnum> ],
         [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/NotApplicableEnum> ] ;
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/NotApplicableEnum> ],
+        [ a linkml:AnonymousSlotExpression ;
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/SexEnum> ] ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/sex"^^xsd:anyURI ;
     linkml:description "Biological sex of subject.",
         "Phenotypic expression of chromosomal makeup that defines a study subject as male, female, or other." ;
@@ -16624,7 +16649,7 @@
 
 <https://w3id.org/synapse/amp-als/vocab/ProgramEnum> skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/ProgramEnum"^^xsd:anyURI ;
-    linkml:description "Research consortium or program that produced or funded the dataset." ;
+    linkml:description "Research consortium or initiative that coordinates, generates, or maintains a dataset; distinct from its funder." ;
     linkml:permissible_values <https://w3id.org/synapse/amp-als/vocab/ALL%20ALS>,
         <https://w3id.org/synapse/amp-als/vocab/ALS%20Compute>,
         <https://w3id.org/synapse/amp-als/vocab/ALS%20Knowledge%20Portal>,
@@ -17081,11 +17106,13 @@
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__collection>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__source>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
         <https://w3id.org/synapse/amp-als/vocab/citation>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
@@ -17577,11 +17604,13 @@
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__collection>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__source>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
         <https://w3id.org/synapse/amp-als/vocab/citation>,
         <https://w3id.org/synapse/amp-als/vocab/clinicalDomain>,
@@ -18028,6 +18057,16 @@
     linkml:required true ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/cohort_count"^^xsd:anyURI .
 
+<https://w3id.org/synapse/amp-als/vocab/baseDataset__collection> a linkml:SlotDefinition ;
+    dcterms:title "Collection" ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    skos:prefLabel "collection" ;
+    linkml:description "Named grouping of related datasets based on a shared program or source collection." ;
+    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/BaseDataset> ;
+    linkml:owner <https://w3id.org/synapse/amp-als/vocab/BaseDataset> ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
+    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/collection"^^xsd:anyURI .
+
 <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory> a linkml:SlotDefinition ;
     dcterms:title "Data Category" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
@@ -18083,6 +18122,16 @@
     linkml:owner <https://w3id.org/synapse/amp-als/vocab/BaseDataset> ;
     linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/portalRelease"^^xsd:anyURI .
+
+<https://w3id.org/synapse/amp-als/vocab/baseDataset__source> a linkml:SlotDefinition ;
+    dcterms:title "Source" ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    skos:prefLabel "source" ;
+    linkml:description "Immediate provider or platform from which AMP ALS acquired the dataset." ;
+    linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/BaseDataset> ;
+    linkml:owner <https://w3id.org/synapse/amp-als/vocab/BaseDataset> ;
+    linkml:range <https://w3id.org/synapse/amp-als/vocab/string> ;
+    linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/source"^^xsd:anyURI .
 
 <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count> a linkml:SlotDefinition ;
     dcterms:title "Study Count" ;
@@ -18346,11 +18395,13 @@
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__collection>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__source>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__adatVersion>,
         <https://w3id.org/synapse/amp-als/vocab/biomarkerDataMixin__assayKitCatalogNumber>,
@@ -18636,9 +18687,9 @@
     dcterms:title "Data Type" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:any_of [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/Metadata> ],
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/Data> ],
         [ a linkml:AnonymousSlotExpression ;
-            linkml:range <https://w3id.org/synapse/amp-als/vocab/Data> ] ;
+            linkml:range <https://w3id.org/synapse/amp-als/vocab/Metadata> ] ;
     linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/dataType"^^xsd:anyURI ;
     linkml:description "Biomarker data types and processing levels contained in this file.",
         "Biomarker data types and processing levels included in this dataset.",
@@ -18890,11 +18941,13 @@
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__collection>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__source>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
         <https://w3id.org/synapse/amp-als/vocab/citation>,
         <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
@@ -18964,11 +19017,13 @@
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__collection>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__source>,
         <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
         <https://w3id.org/synapse/amp-als/vocab/citation>,
         <https://w3id.org/synapse/amp-als/vocab/clinicalDataset__assessmentTypes>,
@@ -19287,7 +19342,7 @@
     dcterms:title "Program" ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     skos:prefLabel "program" ;
-    linkml:description "Research consortium(s) or program(s) that produced or funded this resource." ;
+    linkml:description "Research consortium or initiative that coordinates, generates, or maintains this resource; distinct from its funder." ;
     linkml:domain_of <https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin> ;
     linkml:multivalued true ;
     linkml:owner <https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin> ;
@@ -20205,55 +20260,6 @@
     linkml:range <https://w3id.org/synapse/amp-als/vocab/SampleTypeEnum> ;
     linkml:slot_uri "https://w3id.org/synapse/amp-als/vocab/sampleType"^^xsd:anyURI .
 
-<https://w3id.org/synapse/amp-als/vocab/BaseDataset> a linkml:ClassDefinition ;
-    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
-    linkml:abstract true ;
-    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/acknowledgementStatement>,
-        <https://w3id.org/synapse/amp-als/vocab/cohort>,
-        <https://w3id.org/synapse/amp-als/vocab/cohortType>,
-        <https://w3id.org/synapse/amp-als/vocab/cohort_count>,
-        <https://w3id.org/synapse/amp-als/vocab/dataCategory>,
-        <https://w3id.org/synapse/amp-als/vocab/dataUseModifiers>,
-        <https://w3id.org/synapse/amp-als/vocab/dataset_code>,
-        <https://w3id.org/synapse/amp-als/vocab/datePublished>,
-        <https://w3id.org/synapse/amp-als/vocab/portalRelease>,
-        <https://w3id.org/synapse/amp-als/vocab/study_count> ;
-    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/BaseDataset"^^xsd:anyURI ;
-    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/BaseDataset"^^xsd:anyURI ;
-    linkml:description "Base schema for all dataset types with common metadata attributes" ;
-    linkml:mixins <https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin>,
-        <https://w3id.org/synapse/amp-als/vocab/DiseaseMixin> ;
-    linkml:slot_usage [ ] ;
-    linkml:slots <https://w3id.org/synapse/amp-als/vocab/BaseDataset_keywords>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__acknowledgementStatement>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
-        <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
-        <https://w3id.org/synapse/amp-als/vocab/citation>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
-        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
-        <https://w3id.org/synapse/amp-als/vocab/contributor>,
-        <https://w3id.org/synapse/amp-als/vocab/creator>,
-        <https://w3id.org/synapse/amp-als/vocab/curationLevel>,
-        <https://w3id.org/synapse/amp-als/vocab/description>,
-        <https://w3id.org/synapse/amp-als/vocab/diseaseMixin__disease>,
-        <https://w3id.org/synapse/amp-als/vocab/diseaseMixin__diseaseSubtype>,
-        <https://w3id.org/synapse/amp-als/vocab/funder>,
-        <https://w3id.org/synapse/amp-als/vocab/hosting>,
-        <https://w3id.org/synapse/amp-als/vocab/participant_count>,
-        <https://w3id.org/synapse/amp-als/vocab/repository>,
-        <https://w3id.org/synapse/amp-als/vocab/species>,
-        <https://w3id.org/synapse/amp-als/vocab/studyType>,
-        <https://w3id.org/synapse/amp-als/vocab/title> .
-
 <https://w3id.org/synapse/amp-als/vocab/AssessmentAdministration> a linkml:ClassDefinition ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
     linkml:attributes <https://w3id.org/synapse/amp-als/vocab/administrationComplete>,
@@ -20308,6 +20314,59 @@
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__nihguid>,
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__originalSubjectId>,
         <https://w3id.org/synapse/amp-als/vocab/subjectIdentifierMixin__sampleType> .
+
+<https://w3id.org/synapse/amp-als/vocab/BaseDataset> a linkml:ClassDefinition ;
+    skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;
+    linkml:abstract true ;
+    linkml:attributes <https://w3id.org/synapse/amp-als/vocab/acknowledgementStatement>,
+        <https://w3id.org/synapse/amp-als/vocab/cohort>,
+        <https://w3id.org/synapse/amp-als/vocab/cohortType>,
+        <https://w3id.org/synapse/amp-als/vocab/cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/collection>,
+        <https://w3id.org/synapse/amp-als/vocab/dataCategory>,
+        <https://w3id.org/synapse/amp-als/vocab/dataUseModifiers>,
+        <https://w3id.org/synapse/amp-als/vocab/dataset_code>,
+        <https://w3id.org/synapse/amp-als/vocab/datePublished>,
+        <https://w3id.org/synapse/amp-als/vocab/portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/source>,
+        <https://w3id.org/synapse/amp-als/vocab/study_count> ;
+    linkml:class_uri "https://w3id.org/synapse/amp-als/vocab/BaseDataset"^^xsd:anyURI ;
+    linkml:definition_uri "https://w3id.org/synapse/amp-als/vocab/BaseDataset"^^xsd:anyURI ;
+    linkml:description "Base schema for all dataset types with common metadata attributes" ;
+    linkml:mixins <https://w3id.org/synapse/amp-als/vocab/CommonMetadataMixin>,
+        <https://w3id.org/synapse/amp-als/vocab/DiseaseMixin> ;
+    linkml:slot_usage [ ] ;
+    linkml:slots <https://w3id.org/synapse/amp-als/vocab/BaseDataset_keywords>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__acknowledgementStatement>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohortType>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__cohort_count>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__collection>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataCategory>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataUseModifiers>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__dataset_code>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__datePublished>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__portalRelease>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__source>,
+        <https://w3id.org/synapse/amp-als/vocab/baseDataset__study_count>,
+        <https://w3id.org/synapse/amp-als/vocab/citation>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__alternateName>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__program>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__sameAs>,
+        <https://w3id.org/synapse/amp-als/vocab/commonMetadataMixin__url>,
+        <https://w3id.org/synapse/amp-als/vocab/contributor>,
+        <https://w3id.org/synapse/amp-als/vocab/creator>,
+        <https://w3id.org/synapse/amp-als/vocab/curationLevel>,
+        <https://w3id.org/synapse/amp-als/vocab/description>,
+        <https://w3id.org/synapse/amp-als/vocab/diseaseMixin__disease>,
+        <https://w3id.org/synapse/amp-als/vocab/diseaseMixin__diseaseSubtype>,
+        <https://w3id.org/synapse/amp-als/vocab/funder>,
+        <https://w3id.org/synapse/amp-als/vocab/hosting>,
+        <https://w3id.org/synapse/amp-als/vocab/participant_count>,
+        <https://w3id.org/synapse/amp-als/vocab/repository>,
+        <https://w3id.org/synapse/amp-als/vocab/species>,
+        <https://w3id.org/synapse/amp-als/vocab/studyType>,
+        <https://w3id.org/synapse/amp-als/vocab/title> .
 
 <https://w3id.org/synapse/amp-als/vocab/Eligibility> a linkml:ClassDefinition ;
     skos:inScheme "https://amp-als.org/schemas/MetadataSchema"^^xsd:anyURI ;

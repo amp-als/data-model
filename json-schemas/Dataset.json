@@ -539,6 +539,11 @@
       "title": "Cohort Count",
       "type": "integer"
     },
+    "collection": {
+      "description": "Named grouping of related datasets based on a shared program or source collection.",
+      "title": "Collection",
+      "type": "string"
+    },
     "contributor": {
       "description": "Institution or person responsible for collecting and managing the files and records in the resource.",
       "items": {
@@ -1137,9 +1142,9 @@
       "type": "array"
     },
     "program": {
-      "description": "Research consortium(s) or program(s) that produced or funded this resource.",
+      "description": "Research consortium or initiative that coordinates, generates, or maintains this resource; distinct from its funder.",
       "items": {
-        "description": "Research consortium or program that produced or funded the dataset.",
+        "description": "Research consortium or initiative that coordinates, generates, or maintains a dataset; distinct from its funder.",
         "title": "ProgramEnum",
         "type": "string",
         "anyOf": [
@@ -1180,6 +1185,9 @@
               "Gene Expression Omnibus",
               "dbGaP",
               "ALS Compute",
+              "Target ALS Data Engine",
+              "Answer ALS Neuromine Data Portal",
+              "NHGRI AnVIL",
               "Critical Path Institute",
               "Target ALS",
               "Answer ALS",
@@ -1199,6 +1207,11 @@
     "sameAs": {
       "description": "Another platform's URI or compact URI for this same resource. See https://www.w3.org/TR/owl-ref/#sameAs-def.",
       "title": "Same As",
+      "type": "string"
+    },
+    "source": {
+      "description": "Immediate provider or platform from which AMP ALS acquired the dataset.",
+      "title": "Source",
       "type": "string"
     },
     "species": {

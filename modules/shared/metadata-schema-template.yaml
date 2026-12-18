@@ -41,7 +41,7 @@ classes:
       program:
         title: Program
         range: ProgramEnum
-        description: Research consortium(s) or program(s) that produced or funded this resource.
+        description: Research consortium or initiative that coordinates, generates, or maintains this resource; distinct from its funder.
         multivalued: true
         required: false
       schemaName:

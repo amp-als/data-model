@@ -32,6 +32,16 @@ classes:
         description: Date data were published/available on Synapse.
         range: date
         required: false
+      source:
+        title: Source
+        range: string
+        description: Immediate provider or platform from which AMP ALS acquired the dataset.
+        required: false
+      collection:
+        title: Collection
+        range: string
+        description: Named grouping of related datasets based on a shared program or source collection.
+        required: false
       dataset_code:
         title: Dataset Code
         range: string

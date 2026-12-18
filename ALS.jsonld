@@ -1433,6 +1433,10 @@
     }, {
       "@id" : "bts:datePublished"
     }, {
+      "@id" : "bts:source"
+    }, {
+      "@id" : "bts:collection"
+    }, {
       "@id" : "bts:dataset_code"
     }, {
       "@id" : "bts:portalRelease"
@@ -5148,7 +5152,7 @@
   }, {
     "@id" : "bts:ProgramEnum",
     "@type" : "rdfs:Class",
-    "rdfs:comment" : "Research consortium or program that produced or funded the dataset.",
+    "rdfs:comment" : "Research consortium or initiative that coordinates, generates, or maintains a dataset; distinct from its funder.",
     "rdfs:label" : "ProgramEnum",
     "rdfs:subClassOf" : [ ],
     "schema:isPartOf" : {
@@ -6367,6 +6371,12 @@
       "@id" : "bts:dbGaP"
     }, {
       "@id" : "bts:ALSCompute"
+    }, {
+      "@id" : "bts:TargetALSDataEngine"
+    }, {
+      "@id" : "bts:AnswerALSNeuromineDataPortal"
+    }, {
+      "@id" : "bts:NHGRIAnVIL"
     }, {
       "@id" : "bts:CriticalPathInstitute"
     }, {
@@ -14270,6 +14280,17 @@
       "@id" : "http://schema.biothings.io/"
     },
     "sms:displayName" : "single-nucleus",
+    "sms:required" : "sms:false"
+  }, {
+    "@id" : "bts:TargetALSDataEngine",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "TargetALSDataEngine",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "Target ALS Data Engine",
     "sms:required" : "sms:false"
   }, {
     "@id" : "bts:summary_level",
@@ -22665,6 +22686,17 @@
     "sms:displayName" : "Electronic_Form",
     "sms:required" : "sms:false"
   }, {
+    "@id" : "bts:AnswerALSNeuromineDataPortal",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "AnswerALSNeuromineDataPortal",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "Answer ALS Neuromine Data Portal",
+    "sms:required" : "sms:false"
+  }, {
     "@id" : "bts:CherryImagingTRACEPlatform",
     "@type" : "rdfs:Class",
     "rdfs:comment" : "TBD",
@@ -26656,6 +26688,17 @@
       "@id" : "http://schema.biothings.io/"
     },
     "sms:displayName" : "single nucleus",
+    "sms:required" : "sms:false"
+  }, {
+    "@id" : "bts:NHGRIAnVIL",
+    "@type" : "rdfs:Class",
+    "rdfs:comment" : "TBD",
+    "rdfs:label" : "NHGRIAnVIL",
+    "rdfs:subClassOf" : [ ],
+    "schema:isPartOf" : {
+      "@id" : "http://schema.biothings.io/"
+    },
+    "sms:displayName" : "NHGRI AnVIL",
     "sms:required" : "sms:false"
   }, {
     "@id" : "bts:Decreased",
